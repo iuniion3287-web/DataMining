@@ -42,6 +42,7 @@ ANALYSIS = [
     ("e07_sensitivity",         "반례 점검: 약한 연결을 빼면 바뀌는가"),
     ("e08_aop_mechanism",       "AOP 도달 등급과 '같은 기전' 정의 3종 비교"),
     ("e10_multiplicity",        "유형 분류 다중비교 보정 (BH / Bonferroni)"),
+    ("e11_ctd_dependence",      "CTD 한 DB 의존도와 문헌 편향 점검"),
     ("e04_figures",             "그림 1-4"),
     ("e06_figures_validation",  "그림 5-7"),
     ("e09_figure_mechanism_defs", "그림 9"),

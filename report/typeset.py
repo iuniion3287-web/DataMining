@@ -433,6 +433,17 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
 
     b.heading("6 Limitations")
     b.body(sec.get("s6", ""))
+    b.table([r for r in rd(TAB / "ctd_dependence.csv")
+             if not r["node_set"].startswith("literature-bias")],
+            [("node_set", "Node set"), ("spearman_rho_vs_omega", "ρ vs Ω"),
+             ("p_vs_omega", "p"), ("auc_synergy", "AUC"),
+             ("spearman_rho_vs_full_ranking", "ρ vs full ranking"),
+             ("top20_shared_with_full", "Top-20 kept"), ("top_pair", "Top pair")],
+            "Dependence on one database. CTD supplies 69.5% of distinct nodes but 19.0% of "
+            "the score, because most CTD genes attach to a single substance and never "
+            "become a shared node. Removing CTD leaves the main correlation unchanged; CTD "
+            "alone does not reproduce it.",
+            limit=3, widths=[1.0, 0.65, 0.6, 0.5, 0.95, 0.65, 1.5])
 
     b.heading("References")
     for r in lit:

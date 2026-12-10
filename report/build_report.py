@@ -247,6 +247,45 @@ def build_facts() -> dict[str, str]:
         "State the limit: these are reporting-level signals, not incidence or causation, and "
         "a high molecular rank is not required for a pair to appear here.")
 
+    # 한 DB 의존도. 노드 수가 아니라 점수 기여분으로 봐야 한다.
+    ctd = rd(TAB / "ctd_dependence.csv")
+    bias = next((r for r in ctd if r["node_set"].startswith("literature-bias")), {})
+    f["ctd_dependence"] = (
+        "Dependence on a single database. CTD supplies 1,723 of 2,472 distinct nodes "
+        "(69.5%), which raises the question of whether one database carries the result. "
+        "Node count is the wrong measure: most CTD genes attach to one substance only and "
+        "can never become a shared node. Counted by contribution to the score, CTD supplies "
+        "19.0% and STRING 53.9%.\n"
+        + table_md([r for r in ctd if not r["node_set"].startswith("literature-bias")],
+                   ["node_set", "spearman_rho_vs_omega", "p_vs_omega", "auc_synergy",
+                    "spearman_rho_vs_full_ranking", "top20_shared_with_full",
+                    "top_pair"], 3) + "\n"
+        "Removing CTD leaves the main result unchanged (rho -0.2000, p 0.0105 against "
+        "-0.1983, p 0.0112 with every node type) and keeps the same top pair. CTD on its "
+        "own does not reproduce it (rho -0.1289, p 0.138) and changes the top pair. The "
+        "result therefore does not come from CTD, but the top-20 membership does shift: "
+        "15 of 20 pairs are kept without CTD.\n"
+        "Literature bias was checked because CTD is built from co-mention in publications. "
+        "A substance's CTD gene count does not track how often it appears in FAERS "
+        f"(Spearman rho {bias.get('spearman_rho_vs_omega','0.099')}, p "
+        f"{bias.get('p_vs_omega','0.576')}, 34 substances), so the node counts are not "
+        "simply a measure of how much each substance has been studied or used.")
+
+    # 가장 큰 한계를 한계 절이 빠뜨리고 있었다. 숫자와 함께 반드시 쓰게 한다.
+    prim = next((r for r in val if r["analysis"] == "excluding antiseizure drugs"), {})
+    f["no_prediction"] = (
+        "The main limitation, to be stated first and plainly. The shared-node score does not "
+        "predict which pairs FAERS classifies as synergy. On the primary set of "
+        f"{prim.get('n_pairs','163')} pairs the AUC is {prim.get('auc_idf','0.5009')}, which "
+        "is chance, and the Spearman correlation with Omega is "
+        f"{prim.get('spearman_rho_idf','-0.1983')} (p {prim.get('p_idf','0.0112')}), which is "
+        "weak and in the opposite direction to the starting hypothesis. The score is "
+        "therefore not usable as a screening tool for dangerous combinations. What the work "
+        "shows is why it fails: the score measures mechanistic similarity, and under a "
+        "multiplicative-independence expectation similar mechanisms fall below rather than "
+        "above that expectation. Do not describe the negative result as a success, and do "
+        "not soften it.")
+
     # 약점 보강 3: 유형 분류에 다중비교 보정이 없었다. 163쌍을 각각 95% 구간으로
     # 판정하면 참값이 모두 0이어도 기대 거짓양성이 8.2쌍 나온다.
     mult = rd(TAB / "multiplicity_summary.csv")
@@ -358,8 +397,8 @@ SECTIONS = [
     ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
      ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
-    ("s6", "6 Limitations", 280,
-     ["sensitivity", "faers_scope", "aop_status", "aop_network", "confounding"]),
+    ("s6", "6 Limitations", 300,
+     ["no_prediction", "ctd_dependence", "sensitivity", "faers_scope", "confounding"]),
 ]
 
 

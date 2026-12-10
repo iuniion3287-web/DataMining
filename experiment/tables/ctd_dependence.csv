@@ -1,0 +1,5 @@
+﻿node_set,n_node_types,spearman_rho_vs_omega,p_vs_omega,auc_synergy,spearman_rho_vs_full_ranking,top20_shared_with_full,top_pair
+all node types,6,-0.1983,0.0112,0.5004,1.0,20,FENTANYL + METHADONE
+without CTD,5,-0.2,0.0105,0.5067,0.9574,15,FENTANYL + METHADONE
+CTD only,1,-0.1289,0.138,0.5048,0.5765,7,COCAINE + PHENOBARBITAL
+literature-bias check (CTD gene count vs FAERS reports),34,0.0993,0.576,,,,

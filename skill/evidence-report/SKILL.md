@@ -104,6 +104,11 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   바뀌는지 `tables/sensitivity.csv` 로 확인하고 결과를 적는다.
 - FAERS 결과가 분자 점수와 **맞지 않아도 그대로 보고한다.** 음성 결과는 결과다.
   맞추기 위해 기준을 바꾸지 않는다.
+- **한계 절의 첫 항목은 가장 큰 한계다.** 이 연구에서는 '공통 노드 점수가
+  상승작용을 예측하지 못한다'(AUC 0.50, 우연 수준)는 사실이다. 숫자와 함께 먼저 쓰고
+  완곡하게 돌리지 않는다. 음성 결과를 성과처럼 쓰지 않는다.
+- **한 DB 의존도는 노드 수가 아니라 점수 기여분으로 적는다**(`tables/ctd_dependence.csv`).
+  노드 수 비중과 점수 비중이 다르면 둘 다 적는다.
 - 자발 보고 자료로 발생률·인과를 주장하지 않는다. "reported more often than expected"
   까지만 쓴다.
 
@@ -124,7 +129,7 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   | 3 Results (3.1~3.7) | 6 |
   | 4 Extra analyses (psychiatric, inter-individual) | 1.5 |
   | 5 Attempts, mistakes and improvements | 2 |
-  | 6 Limitations | 1 |
+  | 6 Limitations | 1.5 |
   | References | 1 |
 
 - **표가 이미 보여주는 수치를 본문에서 되풀이하지 않는다.** 표를 가리키고 해석 한두
