@@ -246,6 +246,24 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "different event identifiers (E613, E1344), so they share no node; the dotted "
              "red link is the analyst's join.", 6.5)
 
+    reach = rd(TAB / "aop_reach.csv")
+    ev = {}
+    for r in reach:
+        d = ev.setdefault(r["event_id"], {"event_id": r["event_id"], "aop_id": r["aop_id"],
+                                          "role": r["role"], "event_title": r["event_title"],
+                                          "direct": 0, "one_step": 0, "lit": 0})
+        d[r["reach_tier"]] += 1
+    for d in ev.values():
+        d["substances"] = d["direct"] + d["one_step"] + d["lit"]
+    b.table(sorted(ev.values(), key=lambda r: -r["substances"]),
+            [("event_id", "Event"), ("aop_id", "AOP"), ("role", "Role"),
+             ("event_title", "Title"), ("substances", "Substances"),
+             ("direct", "Direct"), ("one_step", "1 STRING step"), ("lit", "CTD lit.")],
+            "How substances reach each AOP event. 'Direct' is a ChEMBL target of the "
+            "substance and counts as observed; the other two columns are analyst-inferred "
+            "and are kept separate so the weaker evidence is never hidden inside a total.",
+            limit=8, widths=[0.55, 0.4, 0.4, 2.0, 0.75, 0.5, 0.75, 0.55])
+
     b.heading("3.2 Breaking the tie", 10)
     b.body(sec.get("s3b", ""))
     b.figure("fig3_tie_breaking.png",
@@ -315,6 +333,21 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "Same mechanism class against complementary mechanisms. Pairs containing a drug "
             "with an antiseizure indication are excluded.",
             limit=4, widths=[1.1, 1.1, 0.5, 1.1, 0.5, 0.6, 0.9])
+
+    b.figure("fig9_mechanism_definitions.png",
+             "Left: the antagonism rate under three definitions of 'same mechanism'. The "
+             "pharmacological class label, sharing a ChEMBL target and sharing an AOP entry "
+             "event all point the same way, so the result does not rest on the label. "
+             "Right: how many substances reach each AOP event, split by evidence tier.", 6.6)
+    b.table(rd(TAB / "mechanism_definitions.csv"),
+            [("definition", "Definition of 'same mechanism'"),
+             ("same_n", "Same n"), ("same_antagonism_pct", "Antag. %"),
+             ("different_n", "Diff. n"), ("different_antagonism_pct", "Antag. %"),
+             ("odds_ratio_antagonism", "OR"), ("fisher_p", "p")],
+            "The same test under three definitions. The class label gives the largest odds "
+            "ratio, so it overstates the effect; the two molecular definitions are smaller "
+            "but still below p 0.01.",
+            limit=3, widths=[2.1, 0.5, 0.65, 0.5, 0.65, 0.5, 0.75])
 
     # 과제 필수 내용 3: 최종 조합과 상승작용 가능성의 근거.
     b.heading("3.7 Final combinations and why synergy is plausible", 10)

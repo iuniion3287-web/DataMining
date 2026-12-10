@@ -1,0 +1,74 @@
+﻿ids_code,incb_name,group,aop_id,event_id,role,event_title,reach_tier,link_type,anchor_genes,n_anchor_genes_total,db,source_url
+PA 004,ALPRAZOLAM,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",direct,observed,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PA 003,AMFETAMINE,STIMULANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PC 018,CARISOPRODOL,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+NC 004,COCAINE,STIMULANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PD 006,DIAZEPAM,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",direct,observed,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PF 002,FLUNITRAZEPAM,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",direct,observed,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PM 011,MDMA,STIMULANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PM 005,METAMFETAMINE,STIMULANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PP 002,PENTOBARBITAL,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",lit,inferred,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PT 005,TRIAZOLAM,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",direct,observed,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PZ 002,ZOLPIDEM,DEPRESSANT,10,E64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",direct,observed,GABRA1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/64
+PA 004,ALPRAZOLAM,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",direct,observed,GABRA1;GABRA2;GABRA3;GABRA5,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PA 003,AMFETAMINE,STIMULANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PC 018,CARISOPRODOL,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRB2;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+NC 004,COCAINE,STIMULANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRB2;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PD 006,DIAZEPAM,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",direct,observed,GABRA1;GABRA2;GABRA3;GABRA5,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PF 002,FLUNITRAZEPAM,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",direct,observed,GABRA1;GABRA5,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PM 011,MDMA,STIMULANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRB2;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PM 005,METAMFETAMINE,STIMULANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PP 002,PENTOBARBITAL,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",lit,inferred,GABRA1;GABRB1;GABRB3;GABRG2,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PT 005,TRIAZOLAM,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",direct,observed,GABRA1;GABRA5,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PZ 002,ZOLPIDEM,DEPRESSANT,10,E667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",direct,observed,GABRA1;GABRA2;GABRA3,8,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/667
+PL 002,(+)-LYSERGIDE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PA 003,AMFETAMINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",lit,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+NC 004,COCAINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PD 002,DEXAMFETAMINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+ND 004,DEXTROPROPOXYPHENE,OPIOID,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+NF 001,FENTANYL,OPIOID,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 011,MDMA,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 005,METAMFETAMINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",lit,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+NM 002,METHADONE,OPIOID,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 007,METHYLPHENIDATE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 016,MIDAZOLAM,DEPRESSANT,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+NP 001,PETHIDINE,OPIOID,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PP 005,PHENCYCLIDINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PP 013,PSILOCYBINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 014,TENAMFETAMINE,STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PT 005,TRIAZOLAM,DEPRESSANT,223,E1397,MIE,"Increased, serotonin transporter activity",one_step,inferred,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PM 022,"mephedrone, 4-methylmethcathinone",STIMULANT,223,E1397,MIE,"Increased, serotonin transporter activity",direct,observed,SLC6A4,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1397
+PL 002,(+)-LYSERGIDE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+NC 004,COCAINE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PD 002,DEXAMFETAMINE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+ND 004,DEXTROPROPOXYPHENE,OPIOID,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+NH 004,HYDROMORPHONE,OPIOID,223,E1401,KE,"Decreased, 5-HT3",lit,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PM 011,MDMA,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PM 007,METHYLPHENIDATE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+NP 001,PETHIDINE,OPIOID,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PP 005,PHENCYCLIDINE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PP 013,PSILOCYBINE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+NS 001,SUFENTANIL,OPIOID,223,E1401,KE,"Decreased, 5-HT3",lit,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PM 014,TENAMFETAMINE,STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PT 005,TRIAZOLAM,DEPRESSANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PM 022,"mephedrone, 4-methylmethcathinone",STIMULANT,223,E1401,KE,"Decreased, 5-HT3",one_step,inferred,HTR3A,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1401
+PB 006,BUPRENORPHINE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NC 004,COCAINE,STIMULANT,233,E1425,MIE,Mu Opioid Receptor Agonism,lit,inferred,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NC 005,CODEINE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+ND 004,DEXTROPROPOXYPHENE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NF 001,FENTANYL,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NH 002,HYDROCODONE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NH 004,HYDROMORPHONE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+PM 005,METAMFETAMINE,STIMULANT,233,E1425,MIE,Mu Opioid Receptor Agonism,lit,inferred,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NM 002,METHADONE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NM 009,MORPHINE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NO 002,OXYCODONE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NO 003,OXYMORPHONE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+PP 014,PENTAZOCINE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NP 001,PETHIDINE,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NS 001,SUFENTANIL,OPIOID,233,E1425,MIE,Mu Opioid Receptor Agonism,direct,observed,OPRM1,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1425
+NC 004,COCAINE,STIMULANT,233,E1427,KE,Opening of G protein gated inward rectifying K channels,lit,inferred,KCNJ6,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1427
+PC 004,CLOBAZAM,DEPRESSANT,234,E1429,KE,Inhibition of N-type Ca ion channels,one_step,inferred,CACNA1B,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1429
+NC 005,CODEINE,OPIOID,234,E1429,KE,Inhibition of N-type Ca ion channels,one_step,inferred,CACNA1B,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1429
+NH 002,HYDROCODONE,OPIOID,234,E1429,KE,Inhibition of N-type Ca ion channels,one_step,inferred,CACNA1B,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1429
+PM 016,MIDAZOLAM,DEPRESSANT,234,E1429,KE,Inhibition of N-type Ca ion channels,one_step,inferred,CACNA1B,1,AOP-Wiki + ChEMBL/STRING/CTD,https://aopwiki.org/events/1429

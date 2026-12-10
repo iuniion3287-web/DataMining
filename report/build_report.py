@@ -247,6 +247,47 @@ def build_facts() -> dict[str, str]:
         "State the limit: these are reporting-level signals, not incidence or causation, and "
         "a high molecular rank is not required for a pair to appear here.")
 
+    # 약점 보강 1: AOP 가 결과에 기여하지 않던 문제. 닿는 방식을 등급으로 나눴다.
+    reach = rd(TAB / "aop_reach.csv")
+    ev_cov: dict[str, dict] = {}
+    for r in reach:
+        d = ev_cov.setdefault(r["event_id"], {"event": r["event_id"], "aop": r["aop_id"],
+                                              "role": r["role"], "title": r["event_title"],
+                                              "direct": 0, "one_step": 0, "lit": 0})
+        d[r["reach_tier"]] += 1
+    for d in ev_cov.values():
+        d["substances"] = d["direct"] + d["one_step"] + d["lit"]
+    f["aop_reach"] = (
+        "How each substance reaches an AOP event. The first mapping connected a substance to "
+        "an event only when one of the event's anchor genes was itself a ChEMBL target of "
+        "that substance. Under that rule only 4 events connected and removing the AOP node "
+        "type left the ranking unchanged (Spearman rho 1.0), so the AOP layer contributed "
+        "nothing. Reach is now recorded in three tiers and the tier is always reported: "
+        "'direct' is a ChEMBL target of the substance (observed); 'one_step' is a STRING "
+        "neighbour of a substance target (inferred); 'lit' is a CTD literature association "
+        "(inferred). Seven of the 7 mapped events now connect.\n"
+        + table_md(sorted(ev_cov.values(), key=lambda r: -r["substances"]),
+                   ["event", "aop", "role", "title", "substances", "direct", "one_step",
+                    "lit"], 8))
+
+    # 약점 보강 2: '같은 기전'을 약리군 라벨로만 판정하던 문제. 정의 셋으로 나눠 검정했다.
+    mdefs = rd(TAB / "mechanism_definitions.csv")
+    f["mechanism_definitions"] = (
+        "Robustness of the mechanism result. The pharmacological class label is a coarse "
+        "proxy for 'same mechanism', so the test was repeated under two further definitions "
+        "that do not use the label: sharing at least one ChEMBL target, and sharing an AOP "
+        "entry event. All three are computed on the same 163 pairs.\n"
+        + table_md(mdefs, ["definition", "same_n", "same_antagonism_pct", "different_n",
+                           "different_antagonism_pct", "odds_ratio_antagonism",
+                           "fisher_p"], 4) + "\n"
+        "All three definitions point the same way with p below 0.01, so the finding does not "
+        "depend on the class label. The odds ratio is largest for the class label and smaller "
+        "for the two molecular definitions, so the label overstates the effect size.\n"
+        "One attempt failed and is reported as such: separating pairs that enter the same AOP "
+        "through different anchor genes gave only 1 pair, because the 4 AOPs carry 13 anchor "
+        "genes in total and substances reaching one event almost always reach the others. "
+        "The AOP layer is too coarse for that comparison.")
+
     anti = rd(DATA / "map_antiseizure_indication.csv")
     f["confounding"] = (
         "Confounding by indication: "
@@ -277,13 +318,14 @@ SECTIONS = [
      ["scope", "db_inventory", "aop_status", "faers_scope"]),
     ("s2", "2 How the databases were joined", 240,
      ["db_inventory", "aop_network", "scope"]),
-    ("s3a", "3.1 AOP structure", 200, ["aop_status", "aop_network"]),
+    ("s3a", "3.1 AOP structure and how substances reach it", 250,
+     ["aop_status", "aop_network", "aop_reach"]),
     ("s3b", "3.2 Breaking the tie", 220, ["ties"]),
     ("s3c", "3.3 Ranked pairs", 190, ["top_pairs", "permutation", "sensitivity"]),
     ("s3d", "3.4 Validation against FAERS", 190, ["faers_scope", "validation"]),
     ("s3e", "3.5 Interaction type", 170, ["interaction_counts", "interaction_top"]),
-    ("s3f", "3.6 What the shared-node score actually measures", 320,
-     ["mechanism", "validation", "interaction_counts"]),
+    ("s3f", "3.6 What the shared-node score actually measures", 300,
+     ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
      ["final_combinations", "mechanism"]),
     ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
@@ -416,6 +458,38 @@ def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
 
 ATTEMPT_COLS = ["n", "attempt", "result", "learned", "fix", "status"]
 
+# check_report.py 의 금지 표현과 같은 목록. 시도 기록표를 영문으로 옮길 때도
+# 본문과 같은 문체 규칙을 적용해야 한다. 예전에는 번역된 표만 검사를 빠져나가
+# 'robust' 가 보고서에 들어갔다.
+BANNED_WORDS = [
+    "significantly", "proves", "clearly demonstrates", "novel", "comprehensive",
+    "robust", "crucial", "it is important to note", "delve", "leverage",
+    "underscore", "cutting-edge", "state-of-the-art", "paradigm", "holistic",
+    "seamless", "unprecedented", "game-chang", "pivotal", "myriad",
+]
+
+
+def _known_substances() -> set[str]:
+    out: set[str] = set()
+    for r in rd(DATA / "substances.csv"):
+        for c in ("incb_name", "faers_generic_name"):
+            v = (r.get(c) or "").strip().lower()
+            if v.isalpha() and len(v) >= 6:
+                out.add(v)
+    return out
+
+
+def style_problems(text: str, known: set[str]) -> list[str]:
+    """금지 표현과 물질명 오타를 찾는다. check_report.py 와 같은 규칙이다."""
+    import difflib
+    low = text.lower()
+    bad = [w for w in BANNED_WORDS if w in low]
+    for w in sorted({m.lower() for m in re.findall(r"[A-Za-z]{6,}", text)} - known):
+        near = difflib.get_close_matches(w, known, n=1, cutoff=0.9)
+        if near and near[0] != w:
+            bad.append(f"{w} (should be {near[0]})")
+    return bad
+
 
 def parse_attempt_log(md: str) -> list[dict]:
     """attempt_log.md 의 표를 읽는다. 작업 기록은 한국어로 둔다(과제 허용)."""
@@ -444,6 +518,8 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
               "Return JSON only: {\"rows\": [{\"n\": ..., \"attempt\": ..., \"result\": ..., "
               "\"learned\": ..., \"fix\": ..., \"status\": ...}, ...]}")
     import re as _re
+
+    known = _known_substances()
 
     def korean(s: str) -> int:
         # 역따옴표 안은 파일명·식별자이므로 번역 대상이 아니다.
@@ -482,6 +558,21 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
             best = fixed
             print(f"[{r['n']}번 칸 단위 번역{' 실패' if korean(json.dumps(best, ensure_ascii=False)) else ''}]",
                   end=" ")
+        # 번역된 칸도 본문과 같은 문체 규칙을 지켜야 한다.
+        for c in ("attempt", "result", "learned", "fix"):
+            for _ in range(2):
+                bad = style_problems(best.get(c, ""), known)
+                if not bad:
+                    break
+                best[c] = call_solar(
+                    "You rewrite one sentence of an English engineering note. "
+                    "Keep every number, identifier, file path and statistic exactly. "
+                    "Keep the meaning. Return the text only.",
+                    f"Fix these problems: {'; '.join(bad)}. "
+                    "Replace each banned word with a plain word and spell every substance "
+                    f"name correctly.\n\n{best[c]}", api_key).strip().strip('"')
+            if style_problems(best.get(c, ""), known):
+                print(f"[{r['n']}번 {c} 문체 교정 실패]", end=" ")
         out.append(best)
     return out
 

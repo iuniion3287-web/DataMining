@@ -1,0 +1,4 @@
+﻿definition,same_n,same_antagonism,same_antagonism_pct,same_synergy,different_n,different_antagonism,different_antagonism_pct,different_synergy,odds_ratio_antagonism,fisher_p
+group (pharmacological class label),65,32,49.2,7,98,19,19.4,17,4.032,0.000119
+target (shares >=1 ChEMBL target),86,35,40.7,12,77,16,20.8,12,2.616,0.00698
+"aop_entry (same AOP, same entry event)",63,28,44.4,8,100,23,23.0,16,2.678,0.00542
