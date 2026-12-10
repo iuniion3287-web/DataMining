@@ -134,6 +134,20 @@ def main() -> int:
         if not ok:
             fails.append(f"필수 절 누락: {label}")
 
+    # 5-a 영어로 풀어 쓴 수. 'two hundred twenty-two' 가 'twenty-two' 로 바뀐 적이 있다.
+    # one~ten 은 일상 표현이라 막지 않는다. 표 칸과 캡션은 제외한다(본문 규칙).
+    num_re = re.compile(
+        r"\b(?:eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+        r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)\b",
+        re.I)
+    spelled = sorted({m.group(0).lower() for p in paras for m in num_re.finditer(p)})
+    print(f"  spelled-out numbers      {len(spelled):>4}        "
+          f"{'OK' if not spelled else 'FAIL'}")
+    if spelled:
+        print(f"      {', '.join(spelled[:8])}")
+        fails.append(f"수를 영어 단어로 풀어 씀 {len(spelled)}종: {', '.join(spelled[:5])}. "
+                     "SKILL.md 6절(수는 아라비아 숫자)을 확인한다.")
+
     # 5-b 물질 이름 철자. 생성 모델이 ALPRAZOLAM 을 'Alprrazolam' 으로 쓴 적이 있다.
     # 틀린 물질 이름은 보고서를 추적 불가능하게 만들므로 FAIL 로 본다.
     import csv as _csv

@@ -242,7 +242,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path) -> None:
     b.body(sec.get("s3c", ""))
     b.figure("fig4_pair_landscape.png",
              "Left: shared-node score by pharmacological pairing; the black bar is the "
-             "median. Right: the fifteen highest-scoring pairs, coloured by group.", 6.5)
+             "median. Right: the 15 highest-scoring pairs, coloured by group.", 6.5)
     b.table(pairs, [("rank", "#"), ("name_a", "Substance A"), ("name_b", "Substance B"),
                     ("group_pair", "Groups"), ("shared_count", "Shared nodes"),
                     ("shared_idf", "Score"), ("top_shared_nodes", "Highest-weight shared nodes")],

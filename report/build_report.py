@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -289,6 +290,42 @@ def long_paragraphs(txt: str, limit: int = 3) -> int:
     return n
 
 
+# 영어로 풀어 쓴 수. 이것을 허용했더니 222 가 'twenty-two' 로 바뀐 적이 있다.
+# one~ten 은 'one of the pairs' 처럼 일상 표현으로 쓰이므로 막지 않는다.
+_NUM_WORDS = (r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+              r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million")
+_NUM_RE = re.compile(rf"\b(?:{_NUM_WORDS})\b", re.I)
+
+
+def spelled_numbers(txt: str) -> list[str]:
+    return sorted({m.group(0) for m in _NUM_RE.finditer(txt)})
+
+
+def digitise(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
+    """영어로 풀어 쓴 수를 아라비아 숫자로 바꾼다. 다른 글자는 건드리지 않는다."""
+    sysmsg = ("You rewrite English prose so that every number is written as digits. "
+              "Replace spelled-out numbers with the digits they denote: "
+              "'forty-six' -> '46', 'two hundred twenty-two' -> '222', "
+              "'thirty-four of thirty-six' -> '34 of 36'. "
+              "Change nothing else: no rewording, no reordering, no new or removed "
+              "sentences, no change to any value. Output the prose only.")
+    out = txt
+    for _ in range(tries):
+        bad = spelled_numbers(out)
+        if not bad:
+            return out
+        cand = call_solar(sysmsg, f"Section '{heading}'. Spelled-out numbers found: "
+                                  f"{', '.join(bad)}.\n\n{out}", api_key)
+        # 문단 수와 숫자가 아닌 글의 길이가 크게 달라지면 재작성으로 본다.
+        if abs(len(cand.split()) - len(out.split())) > max(6, len(out.split()) * 0.15):
+            print("[숫자 변환 거부: 글이 바뀌었다]", end=" ")
+            return out
+        out = cand
+    if spelled_numbers(out):
+        print(f"[풀어 쓴 수 남음: {', '.join(spelled_numbers(out))}]", end=" ")
+    return out
+
+
 def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
     """문단을 3문장 이하로 다시 나눈다. **단어와 수는 한 글자도 바꾸지 않는다.**
 
@@ -471,13 +508,17 @@ def main() -> int:
         if first.strip().lower().rstrip(".") in {heading.lower(),
                                                  heading.split(" ", 1)[-1].lower()}:
             txt = rest.strip()
+        before_num = spelled_numbers(txt)
+        txt = digitise(txt, heading, key)      # 수를 먼저 고치고
         before_long = long_paragraphs(txt)
-        txt = reflow(txt, heading, key)
+        txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
         written[key_name] = txt
         log["sections"].append({"section": heading, "target_words": words,
                                 "returned_words": len(txt.split()),
                                 "long_paragraphs_before_reflow": before_long,
                                 "long_paragraphs_after_reflow": long_paragraphs(txt),
+                                "spelled_numbers_before": before_num,
+                                "spelled_numbers_after": spelled_numbers(txt),
                                 "facts_used": needed})
         print(f"{len(txt.split())} words  (long paras {before_long} -> "
               f"{long_paragraphs(txt)})")
