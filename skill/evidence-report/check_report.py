@@ -1,0 +1,193 @@
+"""생성된 보고서가 SKILL.md 의 분량·문체·구조 규칙을 지키는지 점검한다.
+
+    python skill/evidence-report/check_report.py report/report.docx
+
+보고서 문장을 사람이 직접 고치는 대신, 이 점검에 걸린 항목을 SKILL.md 의 규칙으로
+되먹여 다시 생성하는 것이 이 프로젝트의 규칙이다.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+MAX_PAGES = 20
+MAX_SENTENCES_PER_PARA = 3
+MAX_WORDS_PER_SENTENCE = 25
+
+BANNED = [
+    "significantly", "proves", "clearly demonstrates", "novel", "comprehensive",
+    "robust", "crucial", "it is important to note", "delve", "leverage",
+    "underscore", "cutting-edge", "state-of-the-art", "paradigm", "holistic",
+    "seamless", "unprecedented", "game-chang", "pivotal", "myriad",
+]
+REQUIRED_SECTIONS = [
+    ("databases", r"database"),
+    ("joining method", r"join|link|integrat"),
+    ("results", r"result"),
+    ("attempts/mistakes", r"attempt|mistake|improve"),
+    ("limitations", r"limitation"),
+    ("references", r"reference"),
+]
+
+
+def load(path: Path) -> tuple[list[str], list[str], int]:
+    """(본문 문단, 표 칸 글자, 추정 쪽수)"""
+    if path.suffix.lower() == ".docx":
+        from docx import Document
+        doc = Document(str(path))
+        paras = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+        # 표 안의 글자도 분량에 들어간다
+        cells = [c.text.strip() for t in doc.tables for r in t.rows for c in r.cells]
+        tbl_chars = sum(len(c) for c in cells)
+        # 표 칸의 글자도 금지표현·영문 여부 점검 대상이다. 예전에는 본문만 보느라
+        # 한글로 된 시도 기록표가 그대로 들어간 것을 놓쳤다. 다만 문단 길이 규칙은
+        # 산문에만 적용하므로, 표 칸은 뒤에서 is_prose 가 걸러낸다.
+        cell_paras = [c for c in cells if c]
+        body = sum(len(p) for p in paras) + tbl_chars
+        n_imgs = len(doc.inline_shapes)
+        # 10.5pt 본문 기준 한 쪽에 약 3200자, 그림 한 장은 약 0.33쪽
+        pages = body / 3200 + n_imgs * 0.33
+        return paras, cell_paras, max(1, round(pages + 0.5))
+    text = path.read_text(encoding="utf-8", errors="replace")
+    paras = [p.strip() for p in text.split("\n\n") if p.strip()]
+    return paras, [], max(1, round(len(text) / 3200 + 0.5))
+
+
+def sentences(p: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", p) if s.strip()]
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print("usage: python skill/evidence-report/check_report.py report/report.docx")
+        return 2
+    path = Path(sys.argv[1])
+    if not path.is_absolute():
+        path = ROOT / path
+    if not path.exists():
+        print(f"FAIL: 보고서 파일이 없다: {path}")
+        return 1
+
+    paras, cells, pages = load(path)
+    # 금지표현·영문 여부는 표 칸까지 본다. 문단 길이 규칙은 본문 산문에만 적용한다.
+    text = "\n".join(paras + cells)
+    low = text.lower()
+    fails, warns = [], []
+
+    print("=" * 70)
+    print(f"report: {path.name}")
+    print("=" * 70)
+
+    # 1 분량
+    status = "OK" if pages <= MAX_PAGES else "FAIL"
+    print(f"  pages (estimated)        {pages:>4}  / {MAX_PAGES}   {status}")
+    if pages > MAX_PAGES:
+        fails.append(f"분량 초과 (약 {pages}쪽). SKILL.md 6절의 쪽 예산을 줄인다.")
+
+    # 2 금지 표현
+    hits = [w for w in BANNED if w in low]
+    print(f"  banned expressions       {len(hits):>4}        {'OK' if not hits else 'FAIL'}")
+    for w in hits:
+        n = low.count(w)
+        print(f"      '{w}' x{n}")
+    if hits:
+        fails.append(f"금지 표현 {len(hits)}종. SKILL.md 6절 금지 목록을 확인한다.")
+
+    # 3 문단 길이 — '3문장 이하' 는 본문 산문에 대한 규칙이다.
+    # 캡션(Figure n. / Table n.)과 참고문헌 항목(저자 (연도). 제목.)은 본문이 아니므로 뺀다.
+    def is_prose(p: str) -> bool:
+        if re.match(r"^(Figure|Table)\s+\d+\.", p):
+            return False
+        if re.match(r"^[A-Z][^()]{0,200}\(\d{4}\)\.", p):   # 참고문헌 항목
+            return False
+        return True
+
+    body_paras = [p for p in paras if is_prose(p)]
+    longp = [p for p in body_paras
+             if len(sentences(p)) > MAX_SENTENCES_PER_PARA and len(p) > 160]
+    n_skipped = len(paras) - len(body_paras)
+    print(f"  (captions/references excluded from the paragraph rule: {n_skipped})")
+    print(f"  paragraphs > {MAX_SENTENCES_PER_PARA} sentences {len(longp):>4}        "
+          f"{'OK' if not longp else 'WARN'}")
+    for p in longp[:3]:
+        print(f"      {p[:88]}…")
+    if longp:
+        warns.append(f"{len(longp)} paragraphs exceed {MAX_SENTENCES_PER_PARA} sentences")
+
+    # 4 문장 길이
+    longs = [s for p in paras for s in sentences(p) if len(s.split()) > MAX_WORDS_PER_SENTENCE]
+    print(f"  sentences > {MAX_WORDS_PER_SENTENCE} words     {len(longs):>4}        "
+          f"{'OK' if len(longs) <= 5 else 'WARN'}")
+    for s in longs[:3]:
+        print(f"      {s[:88]}…")
+    if len(longs) > 5:
+        warns.append(f"{len(longs)} sentences exceed {MAX_WORDS_PER_SENTENCE} words")
+
+    # 5 필수 절
+    print("  required sections")
+    for label, pat in REQUIRED_SECTIONS:
+        ok = re.search(pat, low) is not None
+        print(f"      {label:20} {'OK' if ok else 'MISSING'}")
+        if not ok:
+            fails.append(f"필수 절 누락: {label}")
+
+    # 5-b 물질 이름 철자. 생성 모델이 ALPRAZOLAM 을 'Alprrazolam' 으로 쓴 적이 있다.
+    # 틀린 물질 이름은 보고서를 추적 불가능하게 만들므로 FAIL 로 본다.
+    import csv as _csv
+    import difflib
+    sub_path = ROOT / "data" / "substances.csv"
+    if sub_path.exists():
+        with open(sub_path, encoding="utf-8-sig") as f:
+            known = {r[c].strip().lower()
+                     for r in _csv.DictReader(f)
+                     for c in ("incb_name", "faers_generic_name")
+                     if r.get(c, "").strip()}
+        known = {n for n in known if n.isalpha() and len(n) >= 6}
+        seen = {w.lower() for w in re.findall(r"[A-Za-z]{6,}", text)}
+        typos = []
+        for w in sorted(seen - known):
+            near = difflib.get_close_matches(w, known, n=1, cutoff=0.9)
+            if near and near[0] != w:
+                typos.append((w, near[0]))
+        print(f"  substance-name typos     {len(typos):>4}        "
+              f"{'OK' if not typos else 'FAIL'}")
+        for w, n in typos[:5]:
+            print(f"      '{w}' -> '{n}'")
+        if typos:
+            fails.append(f"물질 이름 철자 오류 {len(typos)}건: "
+                         + ", ".join(f"{w}->{n}" for w, n in typos[:5]))
+
+    # 6 출처 없는 주장 신호
+    if "http" not in low:
+        fails.append("URL 이 하나도 없다. 참고문헌에 출처 URL 을 넣는다.")
+    print(f"  URLs present             {'OK' if 'http' in low else 'FAIL'}")
+
+    # 7 영문 여부
+    # 역따옴표 안은 파일명·식별자다. 수업 자료 파일명(INCB_PubChem_대조표.xlsx)처럼
+    # 한국어 이름을 그대로 적어야 추적이 되므로 영문 여부 점검에서 뺀다.
+    # 역따옴표를 **문단·표칸마다 따로** 지운다. 이어붙인 글 전체에 한 번에 적용하면
+    # 한 칸의 역따옴표와 다음 칸의 역따옴표가 짝지어져 그 사이 내용이 통째로 사라진다.
+    hangul = sum(len(re.findall(r"[가-힣]", re.sub(r"`[^`]*`", "", s)))
+                 for s in paras + cells)
+    print(f"  Korean characters        {hangul:>4}        {'OK' if hangul == 0 else 'FAIL'}")
+    if hangul:
+        fails.append(f"보고서에 한글 {hangul}자. 보고서는 영문이어야 한다.")
+
+    print("=" * 70)
+    if fails:
+        print(f"RESULT: FAIL ({len(fails)})")
+        for s in fails:
+            print("  ! " + s)
+        print("\n보고서를 직접 고치지 말고 SKILL.md 의 규칙을 고쳐 다시 생성한다.")
+    else:
+        print("RESULT: PASS")
+    for s in warns:
+        print("  - " + s)
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

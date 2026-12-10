@@ -1,0 +1,18 @@
+ids_code,incb_name,faers_name,antiseizure_indication,role,basis,curator
+PC 004,CLOBAZAM,clobazam,yes,"antiepileptic (adjunctive, Lennox-Gastaut)","Clobazam is an approved antiepileptic drug. In FAERS 30.6% of its reports carry a seizure-type term, which reflects the population it is given to, not an adverse effect of the drug.",analyst
+PP 008,PHENOBARBITAL,phenobarbital,yes,antiepileptic,"Phenobarbital is a long-established antiepileptic. 19.4% of its FAERS reports carry a seizure-type term.",analyst
+PP 002,PENTOBARBITAL,pentobarbital,yes,refractory status epilepticus,"Barbiturate used to induce coma in refractory status epilepticus. Only 93 reports, so it is excluded from the signal analysis anyway.",analyst
+PM 016,MIDAZOLAM,midazolam,yes,status epilepticus rescue,"Benzodiazepine used as first-line rescue treatment for status epilepticus. 10.3% of FAERS reports carry a seizure-type term.",analyst
+PD 006,DIAZEPAM,diazepam,yes,status epilepticus rescue,"Benzodiazepine used as rescue treatment for acute repetitive seizures and status epilepticus.",analyst
+PL 004,LORAZEPAM,lorazepam,yes,status epilepticus first line,"Benzodiazepine used as first-line treatment for status epilepticus.",analyst
+PC 005,CLONAZEPAM,clonazepam,yes,antiepileptic,"Benzodiazepine with an approved seizure indication.",analyst
+PN 002,NITRAZEPAM,nitrazepam,yes,infantile spasms,"Used for infantile spasms in several countries. No FAERS generic_name mapping, so it does not enter the signal analysis.",analyst
+PA 004,ALPRAZOLAM,alprazolam,no,anxiolytic,"GABA-A positive modulator but not approved as an antiseizure drug. Still expected to raise seizure threshold pharmacologically; this is a drug effect, not confounding by indication.",analyst
+PT 005,TRIAZOLAM,triazolam,no,hypnotic,"GABA-A positive modulator; hypnotic indication only.",analyst
+PT 003,TEMAZEPAM,temazepam,no,hypnotic,"GABA-A positive modulator; hypnotic indication only.",analyst
+PO 001,OXAZEPAM,oxazepam,no,anxiolytic,"GABA-A positive modulator; anxiolytic indication only.",analyst
+PC 003,CHLORDIAZEPOXIDE,chlordiazepoxide,no,"anxiolytic, alcohol withdrawal","GABA-A positive modulator; used in alcohol withdrawal where seizure prophylaxis is part of the purpose, so partial confounding cannot be excluded.",analyst
+PZ 002,ZOLPIDEM,zolpidem,no,hypnotic,"GABA-A alpha-1 selective hypnotic; no seizure indication.",analyst
+PG 002,GAMMA-HYDROXYBUTIRIC ACID,sodium oxybate,no,narcolepsy,"Approved for cataplexy and excessive daytime sleepiness in narcolepsy; no seizure indication.",analyst
+PC 018,CARISOPRODOL,carisoprodol,no,muscle relaxant,"No seizure indication.",analyst
+PM 003,MEPROBAMATE,meprobamate,no,anxiolytic,"No seizure indication.",analyst

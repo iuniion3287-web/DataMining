@@ -1,0 +1,1 @@
+{"url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name.exact:%22CODEINE%22&count=patient.drug.openfda.generic_name.exact&limit=1000", "body": null, "retrieved": "2026-12-09", "payload": null}

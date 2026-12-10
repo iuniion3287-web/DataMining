@@ -1,0 +1,1 @@
+{"url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL613373.json", "body": null, "retrieved": "2026-12-09", "payload": {"cross_references": [], "organism": "Homo sapiens", "pref_name": "Liver microsomes", "species_group_flag": false, "target_chembl_id": "CHEMBL613373", "target_components": [], "target_type": "SUBCELLULAR", "tax_id": 9606}}

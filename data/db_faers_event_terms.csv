@@ -1,0 +1,9 @@
+﻿meddra_pt,n_reports,present_in_faers,db,record_id,source_url,retrieved
+Seizure,115623,yes,openFDA FAERS,Seizure,https://open.fda.gov/apis/drug/event/,2026-12-09
+Generalised tonic-clonic seizure,16565,yes,openFDA FAERS,Generalised tonic-clonic seizure,https://open.fda.gov/apis/drug/event/,2026-12-09
+Status epilepticus,11302,yes,openFDA FAERS,Status epilepticus,https://open.fda.gov/apis/drug/event/,2026-12-09
+Partial seizures,5244,yes,openFDA FAERS,Partial seizures,https://open.fda.gov/apis/drug/event/,2026-12-09
+Seizure cluster,829,yes,openFDA FAERS,Seizure cluster,https://open.fda.gov/apis/drug/event/,2026-12-09
+Myoclonic epilepsy,1519,yes,openFDA FAERS,Myoclonic epilepsy,https://open.fda.gov/apis/drug/event/,2026-12-09
+Epilepsy,30602,yes,openFDA FAERS,Epilepsy,https://open.fda.gov/apis/drug/event/,2026-12-09
+Convulsion,57245,yes,openFDA FAERS,Convulsion,https://open.fda.gov/apis/drug/event/,2026-12-09

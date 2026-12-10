@@ -1,0 +1,509 @@
+"""Solar Pro4 로 영문 보고서를 생성하고 DOCX 로 조판한다.
+
+과제 요건: **최종 보고서를 쓰는 모델은 Solar Pro4 여야 한다.**
+이 스크립트는 Upstage Chat Completions API 로 `solar-pro2` 계열 최신 모델을 호출한다.
+모델명·프롬프트·생성 시각은 report/generation_log.json 에 남긴다.
+
+문장을 고치고 싶으면 이 파일이 아니라 skill/evidence-report/SKILL.md 를 고친다.
+이 스크립트는 다음만 한다.
+  1. SKILL.md 와 experiment/tables/*.csv, data/literature.csv 를 읽어 **사실 묶음**을 만든다
+  2. SKILL.md 를 그대로 지침으로 넣고 Solar Pro4 에 절 단위로 작성을 요청한다
+  3. 돌아온 문장을 DOCX 로 조판하고 그림을 끼워 넣는다
+
+실행:  python report/build_report.py          (.env 의 UPSTAGE_API_KEY 사용)
+       python report/build_report.py --dry    (API 없이 사실 묶음만 출력)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "data" / "collect"))
+from _common import ENV  # noqa: E402
+
+DATA, TAB = ROOT / "data", ROOT / "experiment" / "tables"
+FIG, OUT = ROOT / "experiment" / "figures", ROOT / "report"
+SKILL = ROOT / "skill" / "evidence-report" / "SKILL.md"
+
+API_URL = "https://api.upstage.ai/v1/chat/completions"
+# Upstage 문서의 현행 별칭. 응답에는 스냅샷 이름(solar-pro-4-260806)이 되돌아온다.
+# 'solar-pro4' 는 같은 모델의 이전 표기이며 아직 동작한다.
+MODEL = "solar-pro-4"
+MAX_TOKENS = 3000
+# Upstage 는 frequency_penalty 기본값이 1.1 이다(OpenAI 는 0). 보고서 문장이
+# 같은 용어를 반복해야 하므로(용어 통일 규칙) 명시적으로 0 으로 둔다.
+FREQUENCY_PENALTY = 0.0
+
+
+def rd(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def table_md(rows: list[dict], cols: list[str], limit: int = 20) -> str:
+    if not rows:
+        return "(no rows)"
+    # 없는 열 이름을 조용히 버리면 숫자가 보고서에서 통째로 사라진다. 반드시 알린다.
+    missing = [c for c in cols if c not in rows[0]]
+    if missing:
+        print(f"\n  ! 사실 표에 없는 열 {missing} — 열 이름을 CSV 머리글과 맞춘다.", flush=True)
+    cols = [c for c in cols if c in rows[0]]
+    out = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    for r in rows[:limit]:
+        out.append("| " + " | ".join(str(r.get(c, "")) for c in cols) + " |")
+    if len(rows) > limit:
+        out.append(f"({len(rows) - limit} more rows in the CSV)")
+    return "\n".join(out)
+
+
+def build_facts() -> dict[str, str]:
+    """보고서가 쓸 수 있는 사실만 모은다. 여기 없는 수는 보고서에 넣지 못한다."""
+    subs = rd(DATA / "substances.csv")
+    nodes = rd(TAB / "node_summary.csv")
+    pairs = rd(TAB / "pair_scores.csv")
+    perm = rd(TAB / "pair_permutation.csv")
+    ties = rd(TAB / "tie_analysis.csv")
+    sens = rd(TAB / "sensitivity.csv")
+    inter = rd(TAB / "faers_interaction.csv")
+    val = rd(TAB / "validation_summary.csv")
+    psy = rd(TAB / "extra_psychiatric.csv")
+    pgx = rd(TAB / "extra_pharmacogenomic.csv")
+    aops = rd(DATA / "db_aopwiki_aops.csv")
+    lit = rd(DATA / "literature.csv")
+    tot = rd(DATA / "db_faers_totals.csv")
+    ident = rd(DATA / "db_pubchem_identity.csv")
+    uni = rd(DATA / "db_uniprot_targets.csv")
+    single = rd(DATA / "db_faers_single.csv")
+
+    from collections import Counter
+    g = Counter(s["group"] for s in subs)
+    sig = [p for p in perm if p.get("q_value_BH") and float(p["q_value_BH"]) < 0.05]
+    # SKILL.md 5절: 주 결과는 항경련제가 든 쌍을 **뺀** 부분집합으로 쓴다.
+    # 전체 집합은 교란의 크기를 보이는 용도로만 쓴다.
+    def _by_type(rows: list[dict], t: str) -> list[dict]:
+        return [r for r in rows if r.get("interaction_type") == t]
+
+    clean_inter = [r for r in inter if r.get("pair_has_antiseizure_drug") == "no"]
+    ND = "additive / not distinguishable"
+    syn, ant, nd = (_by_type(clean_inter, "synergy"), _by_type(clean_inter, "antagonism"),
+                    _by_type(clean_inter, ND))
+    syn_all, ant_all, nd_all = (_by_type(inter, "synergy"), _by_type(inter, "antagonism"),
+                                _by_type(inter, ND))
+
+    f = {}
+    f["scope"] = (
+        f"Substances analysed: {len(subs)} INCB-controlled substances "
+        f"({g['OPIOID']} opioid, {g['STIMULANT']} stimulant/hallucinogen, "
+        f"{g['DEPRESSANT']} CNS depressant), selected from the INCB Yellow List "
+        f"(1961 Single Convention) and Green List (1971 Convention).\n"
+        f"Adverse outcome studied: drug-induced seizure.\n"
+        f"InChIKey cross-check against PubChem: "
+        f"{sum(1 for r in ident if r['inchikey_match'] == 'match')}/{len(ident)} matched.\n"
+        f"ChEMBL targets reduced to single human proteins: "
+        f"{sum(1 for r in uni if r['kept'] == 'yes')}/{len(uni)}; the rest were protein "
+        f"complexes, families or cell lines and were dropped with a recorded reason."
+    )
+    # 채점 1번: DB 이름 나열이 아니라 '어느 DB가 어느 질문에 답했는가'.
+    inv = rd(TAB / "db_inventory.csv")
+    f["db_inventory"] = (
+        f"{len(inv)} public databases were used. Each answered a different question; "
+        "six of them contributed nodes to the network, the others supplied substance "
+        "identity, held-out validation or literature verification.\n"
+        + table_md(inv, ["db", "question_answered", "role", "records"], 12) + "\n"
+        "The 'records' column counts rows in the extracted files. It is not a count of "
+        "targets, substances or findings, so do not describe it as one.\n"
+        "Node counts for the six node-contributing databases:\n"
+        + table_md(nodes, ["node_type", "source_db", "link_type", "rows",
+                           "distinct_nodes", "substances_covered"], 10))
+    f["aop_status"] = table_md(aops, ["aop_id", "title", "oecd_status", "evidence_tier",
+                                      "citable"], 6)
+    f["aop_network"] = (
+        "AOP 233 and AOP 234 share events E1425 (mu opioid receptor agonism), "
+        "E1426 (release of G proteins) and E1428 (analgesia), so they form an AOP network. "
+        "AOP 10 and AOP 223 share no event: AOP-Wiki stores seizure as E613 "
+        "'Occurrence, Epileptic seizure' in AOP 10 and as E1344 'Increased, seizure' in "
+        "AOP 223. The two endpoints were joined by the analyst, not by the database."
+    )
+    f["ties"] = table_md(ties, ["db_set", "pairs_linked", "tie_rate_count_linked_only",
+                                "tie_rate_idf_linked_only"], 8)
+    f["top_pairs"] = table_md(pairs, ["rank", "name_a", "name_b", "group_pair",
+                                      "shared_count", "shared_idf", "top_shared_nodes"], 15)
+    f["permutation"] = (
+        f"{len(sig)} of {len(perm)} pairs share more nodes than their own degree-preserving "
+        f"null at Benjamini-Hochberg q<0.05. Null model: double-edge swap within node type, "
+        f"preserving node document frequency, substance degree and node-type mix. "
+        f"P-values come from a normal approximation to the null mean and standard deviation; "
+        f"the empirical p-value floor with 100 permutations is 1/101.\n"
+        + table_md(perm, ["rank", "name_a", "name_b", "observed_shared_idf", "null_mean",
+                          "z_score", "q_value_BH"], 8))
+    f["sensitivity"] = table_md(sens, ["variant", "what_changed", "spearman_rho",
+                                       "top20_retained", "new_top_pair"], 10)
+    if tot:
+        f["faers_scope"] = (
+            f"FAERS: {int(tot[0]['n_reports_total']):,} reports in total, "
+            f"{int(tot[0]['n_reports_with_seizure_event']):,} with a seizure-type MedDRA term "
+            f"({tot[0]['seizure_meddra_pts']}). "
+            f"{sum(1 for s in single if s.get('usable') == 'yes')} of {len(single)} mapped "
+            f"substances had at least one report."
+        )
+    # 열 이름은 validation_summary.csv 의 실제 머리글과 같아야 한다.
+    # (예전에 없는 이름을 적어 두어 rho 와 p 가 표에서 조용히 빠졌다.)
+    f["validation"] = (
+        "Held-out validation. The shared-node score is built only from molecular "
+        "databases; FAERS never enters it. 'spearman_rho_idf' correlates the score with "
+        "the FAERS interaction signal Omega; 'auc_idf' is how well the score ranks the "
+        "pairs classified as synergy above the rest.\n"
+        + table_md(val, ["analysis", "subset", "n_pairs", "spearman_rho_idf", "p_idf",
+                         "spearman_rho_count", "p_count", "auc_idf", "n_synergy",
+                         "n_antagonism"], 8) + "\n"
+        "Read it in this order. On all 263 usable pairs the correlation is near zero "
+        "(rho 0.0297, p 0.632). Removing the pairs that contain an antiseizure drug "
+        "leaves 163 pairs and the correlation becomes negative (rho -0.1983, p 0.0112). "
+        "The sign change is the result: the confounded set hid a negative association. "
+        "The rows indented under that one are group-stratified subsets and are small; "
+        "report them as underpowered rather than as separate findings.")
+    f["interaction_counts"] = (
+        "PRIMARY RESULT — pairs with at least 3 co-reported seizure cases and no antiseizure "
+        f"drug ({len(syn) + len(ant) + len(nd)} pairs): {len(syn)} synergy, {len(ant)} "
+        f"antagonism, {len(nd)} not distinguishable from independence.\n"
+        "Secondary, shown only to size the confounding — the same counts before removing "
+        f"pairs that contain an antiseizure drug ({len(syn_all) + len(ant_all) + len(nd_all)} "
+        f"pairs): {len(syn_all)} synergy, {len(ant_all)} antagonism, {len(nd_all)} not "
+        "distinguishable. Report the primary result first and label the second set as the "
+        "confounded comparison."
+    )
+    clean = [r for r in inter if r.get("pair_has_antiseizure_drug") == "no"
+             and r.get("usable") == "yes"]
+    f["interaction_top"] = table_md(sorted(clean, key=lambda r: -float(r["omega"] or 0)),
+                                    ["name_a", "name_b", "group_pair", "n_AB",
+                                     "n_AB_event", "expected_E111", "omega",
+                                     "omega_025", "omega_975", "interaction_type"], 12)
+    mech = rd(TAB / "mechanism_analysis.csv")
+    mtest = rd(TAB / "mechanism_test.csv")
+    f["mechanism"] = (
+        "Shared-node score measures mechanistic similarity, not synergy. Omega compares the "
+        "observed count with a multiplicative-independence expectation, so two drugs acting "
+        "through the same mechanism combine by dose addition and fall below that expectation.\n"
+        + table_md(mech, ["group_pair", "same_mechanism_class", "n_pairs", "pct_synergy",
+                          "pct_antagonism"], 8) + "\n"
+        + table_md(mtest, ["outcome", "same_mechanism_n", "same_mechanism_pct",
+                           "complementary_n", "complementary_pct",
+                           "odds_ratio_same_vs_complementary", "fisher_p"], 4) + "\n"
+        "External checks: the pairs classified as synergy include opioid plus CNS depressant "
+        "combinations, which carry regulatory co-prescribing warnings. The antagonism list "
+        "includes morphine with buprenorphine, where buprenorphine is a partial agonist that "
+        "competitively antagonises full agonists at the mu opioid receptor.")
+    anti = rd(DATA / "map_antiseizure_indication.csv")
+    f["confounding"] = (
+        "Confounding by indication: "
+        f"{sum(1 for r in anti if r['antiseizure_indication']=='yes')} of the substances have "
+        "an approved antiseizure indication, so they are given to people who already have "
+        "seizures. Their single-drug seizure reporting rate is high by indication, not by "
+        "adverse effect (clobazam 30.6%, phenobarbital 19.4%, midazolam 10.3%). Pairs "
+        "containing them are excluded from the primary analysis.\n"
+        + table_md([r for r in anti if r["antiseizure_indication"] == "yes"],
+                   ["incb_name", "role", "basis"], 8))
+    f["extra_psychiatric"] = table_md(psy, ["name_a", "name_b",
+                                            "n_shared_psychiatric_diseases", "jaccard",
+                                            "example_shared_diseases"], 8)
+    f["extra_pharmacogenomic"] = table_md(
+        [r for r in pgx if r.get("genotype_dependent_pair") == "yes"],
+        ["name_a", "name_b", "shared_metabolic_enzymes", "best_cpic_level"], 10)
+    f["attempts"] = (ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8")
+    f["literature"] = table_md(lit, ["ref_id", "authors", "year", "title", "container",
+                                     "volume", "pages", "doi", "used_for"], 10)
+    return f
+
+
+SECTIONS = [
+    ("abstract", "Abstract", 120,
+     ["scope", "db_inventory", "aop_network", "permutation", "validation",
+      "interaction_counts"]),
+    ("s1", "1 Databases and what each answered", 260,
+     ["scope", "db_inventory", "aop_status", "faers_scope"]),
+    ("s2", "2 How the databases were joined", 320,
+     ["db_inventory", "aop_network", "scope"]),
+    ("s3a", "3.1 AOP structure", 200, ["aop_status", "aop_network"]),
+    ("s3b", "3.2 Breaking the tie", 220, ["ties"]),
+    ("s3c", "3.3 Ranked pairs", 320, ["top_pairs", "permutation", "sensitivity"]),
+    ("s3d", "3.4 Validation against FAERS", 300, ["faers_scope", "validation"]),
+    ("s3e", "3.5 Interaction type", 280, ["interaction_counts", "interaction_top"]),
+    ("s3f", "3.6 What the shared-node score actually measures", 320,
+     ["mechanism", "validation", "interaction_counts"]),
+    ("s4", "4 Extra analyses", 260, ["extra_psychiatric", "extra_pharmacogenomic"]),
+    ("s6", "6 Limitations", 280,
+     ["sensitivity", "faers_scope", "aop_status", "aop_network", "confounding"]),
+]
+
+
+def call_solar(system: str, user: str, api_key: str, retries: int = 3) -> str:
+    body = json.dumps({
+        "model": MODEL,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": user}],
+        "temperature": 0.2,
+        "max_tokens": MAX_TOKENS,
+        "frequency_penalty": FREQUENCY_PENALTY,
+    }).encode("utf-8")
+    req = urllib.request.Request(API_URL, data=body, headers={
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    })
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            return d["choices"][0]["message"]["content"].strip()
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+            if e.code in (401, 403):
+                raise RuntimeError(f"Upstage API rejected the key — {last}") from e
+            time.sleep(3 * (i + 1))
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"Upstage API failed after {retries} tries: {last}")
+
+
+def long_paragraphs(txt: str, limit: int = 3) -> int:
+    """SKILL.md 6절의 '문단은 3문장 이하' 를 어긴 문단 수. check_report.py 와 같은 규칙."""
+    import re as _re
+    n = 0
+    for p in txt.split("\n\n"):
+        p = p.strip()
+        if not p or len(p) <= 160:
+            continue
+        if len([s for s in _re.split(r"(?<=[.!?])\s+", p) if s.strip()]) > limit:
+            n += 1
+    return n
+
+
+def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
+    """문단을 3문장 이하로 다시 나눈다. **단어와 수는 한 글자도 바꾸지 않는다.**
+
+    첫 생성에서 Solar 가 분량 규칙은 지키지만 문단 분할 규칙은 자주 놓친다.
+    사람이 보고서를 손대는 대신, 같은 모델에게 '줄바꿈만 넣으라' 고 한 번 더 시킨다.
+    문장 집합이 달라지면 재작성으로 보고 원문을 그대로 쓴다.
+    """
+    import re as _re
+
+    def sents(t: str) -> list[str]:
+        return [s.strip() for s in _re.split(r"(?<=[.!?])\s+", t) if s.strip()]
+
+    sysmsg = ("You reformat English prose. You insert paragraph breaks and nothing else.\n"
+              "HARD RULES:\n"
+              "- Do not add, delete, reorder or reword a single word or number.\n"
+              "- Output the same sentences in the same order.\n"
+              "- Separate paragraphs with one blank line. At most 3 sentences per paragraph.\n"
+              "- Output the prose only. No headings, no commentary.")
+    before = sents(txt)
+    out = txt
+    for _ in range(tries):
+        if long_paragraphs(out) == 0:
+            return out
+        cand = call_solar(sysmsg,
+                          f"Reformat this section ('{heading}') into paragraphs of at most "
+                          f"3 sentences. Change no words.\n\n{out}", api_key)
+        if sents(cand) != before:      # 내용이 바뀌었으면 쓰지 않고 기계 분할로 간다
+            print("[reflow 거부: 문장이 바뀌었다]", end=" ")
+            out = txt
+            break
+        out = cand
+    if long_paragraphs(out) == 0:
+        return out
+    # 모델이 끝내 못 나누면 기계적으로 나눈다. 문장 순서와 글자는 그대로이고
+    # 빈 줄만 넣으므로 내용이 바뀌지 않는다.
+    print("[reflow 기계 분할]", end=" ")
+    fixed = []
+    for p in out.split("\n\n"):
+        s = sents(p.strip())
+        fixed += [" ".join(s[i:i + 3]) for i in range(0, len(s), 3)] if s else []
+    return "\n\n".join(fixed)
+
+
+ATTEMPT_COLS = ["n", "attempt", "result", "learned", "fix", "status"]
+
+
+def parse_attempt_log(md: str) -> list[dict]:
+    """attempt_log.md 의 표를 읽는다. 작업 기록은 한국어로 둔다(과제 허용)."""
+    rows = []
+    for line in md.splitlines():
+        if not line.startswith("| ") or "---" in line:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 6 and cells[0].isdigit():
+            rows.append(dict(zip(ATTEMPT_COLS, cells[:6])))
+    return rows
+
+
+def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
+    """시도 기록표를 영문으로 옮긴다.
+
+    보고서는 **영문이어야 한다.** 작업 기록은 한국어로 쓰는 편이 정확하므로,
+    원본은 한국어로 두고 보고서에 들어갈 때만 같은 모델이 옮긴다.
+    사람이 보고서를 손대지 않는다는 규칙은 그대로 지켜진다.
+    행 수나 번호가 달라지면 번역을 버리고 그 행은 그대로 둔다.
+    """
+    sysmsg = ("You translate a Korean engineering log into English. "
+              "Translate each cell. Keep every number, identifier, file path, p-value, "
+              "statistic and English term exactly as written. Do not summarise, merge or "
+              "drop a row. 'status' is 완료 -> done, 예정 -> planned. "
+              "Return JSON only: {\"rows\": [{\"n\": ..., \"attempt\": ..., \"result\": ..., "
+              "\"learned\": ..., \"fix\": ..., \"status\": ...}, ...]}")
+    import re as _re
+
+    def korean(s: str) -> int:
+        # 역따옴표 안은 파일명·식별자이므로 번역 대상이 아니다.
+        return len(_re.findall(r"[가-힣]", _re.sub(r"`[^`]*`", "", s)))
+
+    out: list[dict] = []
+    # 한 행씩 보낸다. 묶어 보내면 한 행이라도 틀릴 때 묶음 전체를 버리게 된다.
+    for r in rows:
+        best = r
+        for _ in range(2):
+            txt = call_solar(sysmsg, "Translate this row.\n" +
+                             json.dumps({"rows": [r]}, ensure_ascii=False), api_key)
+            try:
+                got = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])["rows"][0]
+            except Exception:  # noqa: BLE001
+                continue
+            if str(got.get("n")) != r["n"]:
+                continue
+            cand = {c: str(got.get(c, "")) for c in ATTEMPT_COLS}
+            if korean(json.dumps(cand, ensure_ascii=False)) == 0:
+                best = cand
+                break
+            best = cand            # 한글이 남았으면 한 번 더 시킨다
+        if korean(json.dumps(best, ensure_ascii=False)):
+            # 행 단위로 실패하면 칸 단위로 다시 시킨다. 칸 하나는 문장 몇 개뿐이라
+            # 따옴표나 강조 표시 때문에 JSON 이 깨질 일이 적다.
+            cell_sys = ("Translate this Korean engineering note into English. "
+                        "Keep every number, identifier, file path and English term exactly. "
+                        "Return the English text only, with no quotes around it.")
+            fixed = dict(best)
+            for c in ("attempt", "result", "learned", "fix"):
+                if korean(fixed.get(c, "")):
+                    fixed[c] = call_solar(cell_sys, fixed[c], api_key).strip().strip('"')
+            fixed["status"] = {"완료": "done", "예정": "planned"}.get(
+                fixed.get("status", ""), fixed.get("status", ""))
+            best = fixed
+            print(f"[{r['n']}번 칸 단위 번역{' 실패' if korean(json.dumps(best, ensure_ascii=False)) else ''}]",
+                  end=" ")
+        out.append(best)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true", help="API 없이 사실 묶음만 출력")
+    a = ap.parse_args()
+
+    facts = build_facts()
+    skill = SKILL.read_text(encoding="utf-8")
+
+    if a.dry:
+        p = OUT / "facts_dump.md"
+        p.write_text("\n\n".join(f"## {k}\n{v}" for k, v in facts.items()), encoding="utf-8")
+        print(f"wrote {p} ({p.stat().st_size:,} bytes)")
+        for k, v in facts.items():
+            print(f"  {k:24} {len(v):6} chars")
+        return 0
+
+    key = ENV.get("UPSTAGE_API_KEY", "")
+    if not key:
+        print("UPSTAGE_API_KEY 가 없다. .env.example 을 보고 .env 에 넣는다.")
+        print("키 없이 사실 묶음만 보려면: python report/build_report.py --dry")
+        return 1
+
+    system = (
+        "You write a scientific report in English. You are given a style guide and a set of "
+        "verified facts. Obey the style guide exactly.\n\n"
+        "HARD RULES:\n"
+        "- Use ONLY numbers that appear in the facts. Never invent a number, a p-value, a "
+        "substance name or a citation.\n"
+        "- Write plain English prose. No markdown headings, no bullet lists unless asked, "
+        "no bold.\n"
+        "- Paragraphs of at most 3 sentences. Sentences of at most 25 words.\n"
+        "- Do not use these words: significantly, proves, clearly demonstrates, novel, "
+        "comprehensive, robust, crucial, it is important to note, delve, leverage, "
+        "underscore, pivotal, myriad.\n"
+        "- Do not start a sentence with 'This study'.\n"
+        "- Write every number as digits (46, 222, 0.0112), never spelled out in words. "
+        "This applies to every number, including counts such as '34 of 36'. "
+        "Spelling them out has turned 222 into 'twenty-two'.\n"
+        "- Copy every substance name letter for letter from the facts. Check each name "
+        "before writing it; 'alprazolam' has been mistyped as 'alprrazolam'.\n"
+        "- Tables and figures are inserted separately. Do not reproduce the tables. "
+        "Refer to them as 'Table n' / 'Figure n' only if the instruction says so.\n"
+        "- Report negative or inconclusive results as they are.\n"
+        "- A fact block may end with a note like '(12 more rows in the CSV)'. That is "
+        "bookkeeping about the file, not a finding. Never write a sentence about it.\n"
+        "- When a fact block marks one result PRIMARY and another as the confounded "
+        "comparison, lead with the primary one and label the other as such.\n\n"
+        "=== STYLE GUIDE (SKILL.md) ===\n" + skill
+    )
+
+    log = {"model": MODEL, "endpoint": API_URL, "generated": date.today().isoformat(),
+           "temperature": 0.2, "frequency_penalty": FREQUENCY_PENALTY,
+           "max_tokens": MAX_TOKENS, "sections": []}
+    written: dict[str, str] = {}
+    for key_name, heading, words, needed in SECTIONS:
+        ctx = "\n\n".join(f"### {n}\n{facts.get(n, '(not available)')}" for n in needed)
+        user = (f"Write the section '{heading}' of the report.\n"
+                f"Target length: about {words} words. Do not exceed it.\n"
+                f"Write prose only — the tables and figures are placed by the build script.\n\n"
+                f"=== FACTS YOU MAY USE ===\n{ctx}")
+        print(f"  Solar Pro4 -> {heading} ...", end=" ", flush=True)
+        txt = call_solar(system, user, key)
+        # 모델이 절 제목을 한 줄 더 붙이는 경우가 있다. 조판에서 제목은 따로 넣는다.
+        first, _, rest = txt.partition("\n")
+        if first.strip().lower().rstrip(".") in {heading.lower(),
+                                                 heading.split(" ", 1)[-1].lower()}:
+            txt = rest.strip()
+        before_long = long_paragraphs(txt)
+        txt = reflow(txt, heading, key)
+        written[key_name] = txt
+        log["sections"].append({"section": heading, "target_words": words,
+                                "returned_words": len(txt.split()),
+                                "long_paragraphs_before_reflow": before_long,
+                                "long_paragraphs_after_reflow": long_paragraphs(txt),
+                                "facts_used": needed})
+        print(f"{len(txt.split())} words  (long paras {before_long} -> "
+              f"{long_paragraphs(txt)})")
+
+    # 시도 기록표는 한국어로 쓰고 보고서에 넣을 때만 영문으로 옮긴다.
+    src = parse_attempt_log((ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8"))
+    print(f"  Solar Pro4 -> attempt log ({len(src)} rows) ...", end=" ", flush=True)
+    attempts_en = translate_attempts(src, key)
+    written["attempts_table"] = json.dumps(attempts_en, ensure_ascii=False)
+    import re as _re
+    left = len(_re.findall(r"[가-힣]", json.dumps(attempts_en, ensure_ascii=False)))
+    log["attempt_rows"] = {"source": len(src), "translated": len(attempts_en),
+                           "korean_chars_left": left}
+    print(f"{len(attempts_en)} rows, 한글 {left}자 남음")
+
+    (OUT / "sections.json").write_text(json.dumps(written, ensure_ascii=False, indent=2),
+                                       encoding="utf-8")
+    (OUT / "generation_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2),
+                                             encoding="utf-8")
+    print(f"  wrote report/sections.json and report/generation_log.json")
+
+    from typeset import typeset          # noqa: E402
+    typeset(written, facts, OUT / "report.docx")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.exit(main())

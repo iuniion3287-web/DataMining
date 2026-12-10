@@ -1,0 +1,190 @@
+# Shared molecular nodes across INCB-controlled substances and real-world seizure interaction
+
+데이터마이닝 기말 프로젝트 저장소.
+
+**연구 질문**: INCB 국제통제 물질 가운데 어떤 두 물질 조합이 같은 신경계 부작용(발작)에
+함께 관여할 가능성이 높은가? 그리고 분자 수준 데이터베이스만으로 매긴 점수가 실제 사람의
+이상반응 보고를 예측하는가?
+
+**핵심 설계**: 공통 노드 점수는 분자 수준 DB 여섯 곳으로만 계산한다. openFDA FAERS는
+점수 계산에 쓰지 않고 **검증용으로 남겨 둔다(held-out)**. 그래서 "분자 수준 겹침이
+실세계 신호를 예측하는가"를 독립적으로 물을 수 있다.
+
+---
+
+## 구성
+
+| 위치 | 내용 |
+|------|------|
+| `data/source/` | 교수님이 제공한 수업 자료 (INCB ↔ PubChem 대조표, 수업 안내) |
+| `data/collect/` | DB별 수집 스크립트 `c00`–`c10`. 모든 네트워크 호출은 `_common.py` 를 거친다 |
+| `data/raw_cache/` | API 원응답 캐시. **이것 덕분에 인터넷 없이도 같은 결과가 재현된다** |
+| `data/*.csv` | DB에서 추출한 자료. **행마다 `db`, `record_id`, `source_url`, `retrieved`** |
+| `data/map_aop_mie_genes.csv` | AOP 사건 ↔ 유전자 연결표. 분석자가 만든 연결이며 행마다 근거를 적었다 |
+| `data/literature.csv` | DB 밖 문헌 6건. 전부 DOI 확인 |
+| `experiment/e01`–`e07` | 통합 → 점수 → 검증 → 추가분석 → 민감도 → 그림 |
+| `experiment/tables/` | 분석 결과 CSV. 보고서의 모든 수는 여기서 나온다 |
+| `experiment/figures/` | 그림 7장. 전부 matplotlib |
+| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 (보고서 5절의 원본) |
+| `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개 |
+| `report/` | 최종 영문 보고서와 생성 스크립트 |
+
+---
+
+## 재현하기
+
+### 1) 채점자가 에이전트에 맡기는 방법
+
+1. 이 저장소의 GitHub 링크를 코딩 에이전트에 전달한다.
+2. 이렇게 요청한다:
+   > "README.md 와 skill/evidence-report/SKILL.md 를 읽고, 스킬에 따라 영문 보고서를 작성하라.
+   > 근거를 추적할 수 없는 결과는 추가하지 마라."
+3. 새로 만든 보고서를 `report/report.docx` 와 비교한다. 비교 기준은 SKILL.md 9절에 있다.
+
+### 2) 직접 실행하는 방법
+
+```bash
+pip install -r requirements.txt
+
+python run_all.py --check      # 입력 파일 점검
+python run_all.py              # 수집(캐시 사용) → 분석 → 그림
+python run_all.py --report     # 보고서까지 생성 (UPSTAGE_API_KEY 필요)
+```
+
+수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
+**새로 내려받으려면** `python run_all.py --refresh`.
+
+API 키는 `.env` 에 둔다 (`.env.example` 참고). `.env` 는 커밋하지 않는다.
+키가 없어도 캐시로 전체 분석과 그림이 재현된다.
+
+---
+
+## 보고서는 누가 쓰는가
+
+과제 요건에 따라 **최종 보고서의 문장은 Solar Pro 4 가 생성한다.**
+
+```
+report/build_report.py
+  → experiment/tables/*.csv 에서 '사실 묶음' 을 만든다
+  → skill/evidence-report/SKILL.md 를 지침으로 넣는다
+  → Upstage API (model: solar-pro-4) 에 절 단위로 작성을 요청한다
+  → report/typeset.py 가 문장·표·그림을 DOCX 로 조판한다
+```
+
+모델명·프롬프트·절별 반환 길이는 `report/generation_log.json` 에 남는다.
+
+**보고서 문장이 어색하면 보고서를 직접 고치지 않는다.**
+`SKILL.md` 의 규칙을 고쳐 다시 생성한다. 사람이 손대면 다음 재현에서 같은 문제가 반복된다.
+`skill/evidence-report/check_report.py` 가 쪽수·금지표현·문단 길이·필수 절·물질명 철자·
+참고문헌 URL·한글 포함 여부를 자동으로 점검한다.
+
+생성은 두 패스다. 1차에서 절을 쓰고, 2차에서 같은 모델에게 **"줄바꿈만 넣어라, 단어와
+수는 바꾸지 마라"** 고 시킨다(`reflow`). 문장 집합이 달라지면 버린다. 한국어로 쓴
+`experiment/attempt_log.md` 도 보고서에 들어갈 때 같은 모델이 영문으로 옮긴다.
+
+---
+
+## 방법 요약
+
+1. **물질 선정** — INCB Yellow List(1961 마약협약)·Green List(1971 향정신협약)에서 46종.
+   PubChem CID 가 확정된 행만 쓰고, 수업 자료가 '구조 대조 미확정'으로 표시한 행은 제외했다.
+   InChIKey 를 PubChem 으로 다시 조회해 46/46 일치를 확인했다.
+
+2. **노드 수집** — 물질 하나가 연결되는 생물학적 대상을 여섯 종류로 모은다.
+
+   | 노드 | DB | 연결 종류 |
+   |---|---|---|
+   | TARGET | ChEMBL + UniProt | 관측 |
+   | CTD_GENE | CTD | 관측 |
+   | PATHWAY | Reactome | 관측 |
+   | PHARMGENE | ClinPGx / CPIC | 관측 |
+   | STRING_NB | STRING v12 | **추론** (분석자가 한 단계 넓힌 연결) |
+   | AOP_EVENT | AOP-Wiki | **추론** (유전자 ↔ 사건 대응은 분석자가 지정) |
+
+3. **점수** — 공통 노드에 역문서빈도(IDF) 가중을 준다.
+
+   ```
+   idf(n) = ln( M / df(n) )            M = 물질 수, df(n) = 노드 n 을 가진 물질 수
+   score(A,B) = Σ  idf(n) · min(w_A(n), w_B(n))     n ∈ N(A) ∩ N(B)
+   ```
+
+   흔한 노드(거의 모든 물질에 붙는 것)는 idf 가 0 에 가까워 점수를 지배하지 못한다.
+   단순 개수로 세면 공통 노드가 있는 쌍의 97% 가 동점이지만, 가중을 주면 53% 로 줄어든다.
+
+4. **귀무모형** — 노드 종류 안에서 이중 간선 교환. 노드 빈도(df), 물질의 노드 수,
+   물질별 노드 종류 구성을 모두 유지한다. 쌍마다 자기 자신의 귀무분포와 비교한다.
+
+5. **검증** — FAERS 를 꺼내 쌍마다 Ω shrinkage (Norén 등 2008) 를 계산하고,
+   3번 점수와의 순위 상관과 AUC 를 본다.
+
+6. **유형 분류** — `Ω₀₂₅ > 0` → synergy, `Ω₉₇₅ < 0` → antagonism,
+   구간이 0 을 포함하면 구분하지 않는다. 동시보고 3건 미만은 분류하지 않는다.
+
+---
+
+## 핵심 결과
+
+**공통 노드 점수는 "위험도"가 아니라 "기전 유사성"을 잰다.** 자료를 세 단계로 읽었다.
+
+1. **전체 263쌍에서는 상관이 없었다.** ρ=+0.030 (p=0.63). 여기서 "예측 실패"로 끝낼 뻔했다.
+2. **교란을 찾았다.** clobazam 30.6%, phenobarbital 19.4%, midazolam 10.3% — 이들은
+   **항경련제**다. 발작 보고가 부작용이 아니라 **적응증**이다(confounding by indication).
+   이 약이 든 쌍을 빼고 163쌍으로 다시 계산하니 **ρ=−0.198 (p=0.011)**, 음의 상관이 드러났다.
+3. **왜 음수인지 설명하고 검정했다.** Ω의 기대값은 **곱셈적 독립**이므로, 같은 기전으로
+   작용하는 두 약은 **용량 가산(Loewe)** 으로 합쳐져 곱셈 척도에서 기대보다 작게 보인다.
+
+   | | 같은 약리군 | 다른 약리군 |
+   |---|---|---|
+   | 길항으로 분류된 비율 | **49.2%** (32/65) | 19.4% (19/98) |
+
+   **OR = 4.03, Fisher p = 0.00012** (`experiment/tables/mechanism_test.csv`)
+
+**양성 대조 두 가지가 방향을 지지한다.**
+- 상승작용 상위에 **오피오이드 + 중추억제제** 조합(hydrocodone+zolpidem, methadone+zolpidem,
+  buprenorphine+alprazolam)이 모였다 — 규제 당국이 병용 경고를 붙인 조합군이다.
+- 길항 상위에 **morphine + buprenorphine** 이 있다 — 부분작용제가 완전작용제를 경쟁적으로
+  길항한다는 교과서적 약리와 일치한다.
+
+**따라서 결론은 "점수가 높으면 위험하다"가 아니다.** 공통 노드 스크리닝은 기전이 비슷한
+조합을 찾아 주고, **상승작용은 기전이 상보적일 때 나온다.**
+
+---
+
+## 알아 둘 한계
+
+- **AOP 10 만 OECD 승인(WPHA/WNT Endorsed)** 이다. AOP 223·233·234 는 개발 중이므로
+  이들에 기대는 결론은 약하게 적었다 (`data/db_aopwiki_aops.csv` 의 `evidence_tier`).
+- **AOP 10 과 AOP 223 은 사건을 하나도 공유하지 않는다.** 둘 다 발작으로 끝나지만
+  AOP-Wiki 가 `E613`(Occurrence, Epileptic seizure)과 `E1344`(Increased, seizure)로
+  따로 기록한다. 두 종점을 묶은 것은 분석자의 판단이며 그림 2에 점선으로 표시했다.
+- **상위 20쌍의 구성은 추론 연결에 의존한다.** 추론 연결을 모두 빼면 전체 순위 상관은
+  0.89 로 유지되지만 상위 20쌍 중 10쌍만 남고 1위가 바뀐다 (`experiment/tables/sensitivity.csv`).
+- **FAERS 는 자발 보고 자료다.** 발생률이 아니고 보고 편향이 있다. '함께 보고되었다'가
+  '함께 복용했다'를 뜻하지 않는다. 복합제는 두 성분 모두에 계수된다.
+- **FAERS 에 거의 없는 물질이 있다.** 코카인은 미국에서 처방 의약품으로 쓰이지 않아
+  보고가 446건뿐이다. 통제물질이라고 보고가 많은 것이 아니다.
+- AOP 연결표에 적은 유전자 가운데 KCNJ6, CACNA1B, GABRB1/B2, GABRG2 는 대상 물질의
+  ChEMBL 활성에 없어 실제로는 연결되지 않았다.
+- LINCS 유전자 발현 자료는 쓰지 않았다 (`attempt_log.md` 18번, 예정).
+
+---
+
+## 자료 출처와 이용 조건
+
+| DB | 이용 조건 | 조회일 |
+|---|---|---|
+| INCB Yellow / Green List | 수업 제공 자료. 원본은 incb.org | `data/substances.csv` |
+| PubChem (NIH/NLM) | 공개 | 각 CSV 의 `retrieved` |
+| ChEMBL (EMBL-EBI) | CC BY-SA 3.0 | 〃 |
+| UniProt | CC BY 4.0 | 〃 |
+| STRING v12 | CC BY 4.0 | 〃 |
+| Reactome | CC0 | 〃 |
+| AOP-Wiki | **CC BY-SA** | 〃 |
+| CTD | 학술적 이용 허용, 재배포 제한 있음 | 〃 |
+| ClinicalTrials.gov | 공개 | 〃 |
+| ClinPGx / CPIC | CC BY-SA 4.0 | 〃 |
+| openFDA FAERS | 공개. "규제 판단에 사용하지 말 것" 고지 포함 | 〃 |
+
+**안전 범위**: 공개 데이터와 문헌을 이용한 분석이다. 통제물질의 구매·합성·취급·투여,
+독성을 강화할 조합이나 용량의 탐색을 다루지 않는다. 여기서 나온 조합은 이상반응을
+**예방·감시**할 대상을 고르기 위한 계산 결과이며, 임상적 판단이나 복약 결정에 쓸 수 없다.

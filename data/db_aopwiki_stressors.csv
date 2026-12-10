@@ -1,0 +1,9 @@
+﻿aop_id,stressor_name,db,record_id,source_url,link_type,retrieved
+10,Picrotoxin,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,Lindane,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,Dieldrin,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,Heptachlor,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,Endosulfan,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,RDX,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+10,Fipronil,AOP-Wiki,AOP 10 stressor,https://aopwiki.org/aops/10,observed,2026-12-09
+223,serotonin transporter activation,AOP-Wiki,AOP 223 stressor,https://aopwiki.org/aops/223,observed,2026-12-09

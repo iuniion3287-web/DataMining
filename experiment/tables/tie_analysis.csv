@@ -1,0 +1,7 @@
+﻿db_set,substances,pairs,pairs_with_no_shared_node,pairs_linked,distinct_count_values,tie_rate_count,distinct_idf_values,tie_rate_idf,tie_rate_count_linked_only,tie_rate_idf_linked_only
+AOP-Wiki only,25,300,184,116,3,1.0,4,1.0,1.0,1.0
++ ChEMBL/UniProt,39,741,461,280,8,0.9987,38,0.9798,0.9964,0.9464
++ CTD,42,861,417,444,22,0.9942,165,0.8606,0.9887,0.7297
++ Reactome,42,861,348,513,28,0.9942,210,0.8223,0.9903,0.7018
++ STRING,42,861,193,668,72,0.9733,385,0.6492,0.9656,0.5479
++ ClinPGx,42,861,190,671,73,0.9768,399,0.633,0.9702,0.5291

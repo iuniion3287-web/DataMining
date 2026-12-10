@@ -1,0 +1,47 @@
+﻿ids_code,incb_name,cpic_query_name,status,n_gene_pairs,retrieved
+NF 001,FENTANYL,fentanyl,listed with gene pairs,3,2026-12-09
+NM 009,MORPHINE,morphine,listed with gene pairs,3,2026-12-09
+NM 002,METHADONE,methadone,listed with gene pairs,5,2026-12-09
+NO 002,OXYCODONE,oxycodone,listed with gene pairs,4,2026-12-09
+NC 005,CODEINE,codeine,listed with gene pairs,3,2026-12-09
+NH 001,HEROIN,diacetylmorphine,drug not listed in CPIC,0,2026-12-09
+NH 002,HYDROCODONE,hydrocodone,listed with gene pairs,3,2026-12-09
+NH 004,HYDROMORPHONE,hydromorphone,listed with gene pairs,2,2026-12-09
+NP 001,PETHIDINE,meperidine,drug not listed in CPIC,0,2026-12-09
+NO 003,OXYMORPHONE,oxymorphone,drug not listed in CPIC,0,2026-12-09
+PB 006,BUPRENORPHINE,buprenorphine,listed with gene pairs,2,2026-12-09
+PP 014,PENTAZOCINE,pentazocine,drug not listed in CPIC,0,2026-12-09
+ND 004,DEXTROPROPOXYPHENE,propoxyphene,drug not listed in CPIC,0,2026-12-09
+NS 001,SUFENTANIL,sufentanil,listed with gene pairs,2,2026-12-09
+NC 004,COCAINE,cocaine,drug not listed in CPIC,0,2026-12-09
+PA 003,AMFETAMINE,amphetamine,listed with gene pairs,1,2026-12-09
+PD 002,DEXAMFETAMINE,dextroamphetamine,drug not listed in CPIC,0,2026-12-09
+PM 005,METAMFETAMINE,methamphetamine,drug not listed in CPIC,0,2026-12-09
+PM 007,METHYLPHENIDATE,methylphenidate,listed with gene pairs,1,2026-12-09
+PP 009,PHENTERMINE,phentermine,drug not listed in CPIC,0,2026-12-09
+PM 011,MDMA,mdma,drug not listed in CPIC,0,2026-12-09
+PM 014,TENAMFETAMINE,tenamfetamine,drug not listed in CPIC,0,2026-12-09
+PM 022,"mephedrone, 4-methylmethcathinone","mephedrone, 4-methylmethcathinone",drug not listed in CPIC,0,2026-12-09
+PM 021,"MDPV, 3,4-methylenedioxypyrovalerone","mdpv, 3,4-methylenedioxypyrovalerone",drug not listed in CPIC,0,2026-12-09
+PC 010,CATHINONE,cathinone,drug not listed in CPIC,0,2026-12-09
+PL 002,(+)-LYSERGIDE,(+)-lysergide,drug not listed in CPIC,0,2026-12-09
+PP 013,PSILOCYBINE,psilocybine,drug not listed in CPIC,0,2026-12-09
+PP 005,PHENCYCLIDINE,phencyclidine,drug not listed in CPIC,0,2026-12-09
+PD 006,DIAZEPAM,diazepam,listed with gene pairs,1,2026-12-09
+PA 004,ALPRAZOLAM,alprazolam,drug not listed in CPIC,0,2026-12-09
+PC 005,CLONAZEPAM,clonazepam,drug not listed in CPIC,0,2026-12-09
+PL 004,LORAZEPAM,lorazepam,drug not listed in CPIC,0,2026-12-09
+PM 016,MIDAZOLAM,midazolam,listed with gene pairs,1,2026-12-09
+PT 005,TRIAZOLAM,triazolam,drug not listed in CPIC,0,2026-12-09
+PO 001,OXAZEPAM,oxazepam,listed with gene pairs,1,2026-12-09
+PT 003,TEMAZEPAM,temazepam,drug not listed in CPIC,0,2026-12-09
+PC 003,CHLORDIAZEPOXIDE,chlordiazepoxide,drug not listed in CPIC,0,2026-12-09
+PC 004,CLOBAZAM,clobazam,listed with gene pairs,1,2026-12-09
+PZ 002,ZOLPIDEM,zolpidem,drug not listed in CPIC,0,2026-12-09
+PP 008,PHENOBARBITAL,phenobarbital,drug not listed in CPIC,0,2026-12-09
+PP 002,PENTOBARBITAL,pentobarbital,drug not listed in CPIC,0,2026-12-09
+PG 002,gamma-HYDROXYBUTIRIC ACID,sodium oxybate,drug not listed in CPIC,0,2026-12-09
+PF 002,FLUNITRAZEPAM,flunitrazepam,drug not listed in CPIC,0,2026-12-09
+PN 002,NITRAZEPAM,nitrazepam,drug not listed in CPIC,0,2026-12-09
+PC 018,CARISOPRODOL,carisoprodol,listed with gene pairs,1,2026-12-09
+PM 003,MEPROBAMATE,meprobamate,drug not listed in CPIC,0,2026-12-09

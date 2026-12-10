@@ -1,0 +1,13 @@
+﻿db,question_answered,role,records,files
+INCB Yellow & Green List,"Which substances are under international control, and under which convention?",substance set,46,data/substances.csv
+PubChem,Are two records the same molecule? (CID and InChIKey identity),identity,1882,data/db_pubchem_identity.csv; data/db_pubchem_synonyms.csv
+ChEMBL,"Which human proteins does the substance act on, in which assay, at what potency?",node source,4799,data/db_chembl_molecule.csv; data/db_chembl_activity.csv
+UniProt,Which gene symbol and human protein does a ChEMBL target correspond to?,identity,262,data/db_uniprot_targets.csv
+STRING v12,Which proteins interact with that target above the confidence cut-off?,node source,4491,data/db_string_partners.csv
+CTD,Which genes and which diseases is this chemical associated with?,node source,5244,data/db_ctd_genes.csv; data/db_ctd_diseases.csv
+Reactome,Which biological pathways contain that protein?,node source,1205,data/db_reactome_pathways.csv
+ClinPGx / CPIC,"Which pharmacogenes change this drug's exposure, and at what evidence level?",node source,80,data/db_clinpgx_pairs.csv; data/db_clinpgx_coverage.csv
+AOP-Wiki,"Which key events lead from a molecular trigger to seizure, and are they OECD-endorsed?",node source,56,data/db_aopwiki_aops.csv; data/db_aopwiki_events.csv; data/db_aopwiki_kers.csv; data/db_aopwiki_stressors.csv
+openFDA FAERS,How often were the two substances co-reported with a seizure term? (held out),validation,606,data/db_faers_totals.csv; data/db_faers_single.csv; data/db_faers_cooccur.csv; data/db_faers_event_terms.csv
+ClinicalTrials.gov,Which psychiatric conditions has the substance been studied in?,validation,10171,data/db_clinicaltrials_conditions.csv
+Crossref,"Does the cited DOI resolve to the authors, year and title we wrote down?",literature,6,data/literature.csv

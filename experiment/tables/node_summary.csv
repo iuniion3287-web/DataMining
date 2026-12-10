@@ -1,0 +1,7 @@
+﻿node_type,source_db,link_type,rows,distinct_nodes,substances_covered
+STRING_NB,STRING v12,inferred,2316,591,39
+CTD_GENE,CTD,observed,2117,1723,35
+PATHWAY,Reactome,observed,377,96,39
+TARGET,ChEMBL+UniProt,observed,166,58,39
+PHARMGENE,ClinPGx / CPIC,observed,34,8,16
+AOP_EVENT,AOP-Wiki,inferred,31,4,25

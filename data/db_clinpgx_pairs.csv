@@ -1,0 +1,35 @@
+﻿ids_code,incb_name,cpic_drug_name,mapping_basis,clinpgx_drug_id,rxnorm_id,gene_symbol,cpic_level,clinpgx_level,has_guideline,pmids,strong_evidence,link_type,db,record_id,source_url,retrieved
+NF 001,FENTANYL,fentanyl,INN matches CPIC drug name,PA449599,4337,ABCB1,C,3,no,,no,observed,ClinPGx / CPIC,pair 110335,https://www.pharmgkb.org/chemical/PA449599,2026-12-09
+NF 001,FENTANYL,fentanyl,INN matches CPIC drug name,PA449599,4337,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418189,https://www.pharmgkb.org/chemical/PA449599,2026-12-09
+NF 001,FENTANYL,fentanyl,INN matches CPIC drug name,PA449599,4337,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 110336,https://www.pharmgkb.org/chemical/PA449599,2026-12-09
+NM 009,MORPHINE,morphine,INN matches CPIC drug name,PA450550,7052,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418200,https://www.pharmgkb.org/chemical/PA450550,2026-12-09
+NM 009,MORPHINE,morphine,INN matches CPIC drug name,PA450550,7052,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 110364,https://www.pharmgkb.org/chemical/PA450550,2026-12-09
+NM 009,MORPHINE,morphine,INN matches CPIC drug name,PA450550,7052,ABCB1,C/D,3,no,,no,observed,ClinPGx / CPIC,pair 110413,https://www.pharmgkb.org/chemical/PA450550,2026-12-09
+NM 002,METHADONE,methadone,INN matches CPIC drug name,PA450401,6813,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418198,https://www.pharmgkb.org/chemical/PA450401,2026-12-09
+NM 002,METHADONE,methadone,INN matches CPIC drug name,PA450401,6813,CYP2D6,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418197,https://www.pharmgkb.org/chemical/PA450401,2026-12-09
+NM 002,METHADONE,methadone,INN matches CPIC drug name,PA450401,6813,CYP2B6,C,2A,yes,38863207,no,observed,ClinPGx / CPIC,pair 110200,https://www.pharmgkb.org/chemical/PA450401,2026-12-09
+NM 002,METHADONE,methadone,INN matches CPIC drug name,PA450401,6813,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 110355,https://www.pharmgkb.org/chemical/PA450401,2026-12-09
+NM 002,METHADONE,methadone,INN matches CPIC drug name,PA450401,6813,ABCB1,C/D,3,no,,no,observed,ClinPGx / CPIC,pair 110411,https://www.pharmgkb.org/chemical/PA450401,2026-12-09
+NO 002,OXYCODONE,oxycodone,INN matches CPIC drug name,PA450741,7804,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418205,https://www.pharmgkb.org/chemical/PA450741,2026-12-09
+NO 002,OXYCODONE,oxycodone,INN matches CPIC drug name,PA450741,7804,CYP2D6,C,2A,yes,33387367,no,observed,ClinPGx / CPIC,pair 110377,https://www.pharmgkb.org/chemical/PA450741,2026-12-09
+NO 002,OXYCODONE,oxycodone,INN matches CPIC drug name,PA450741,7804,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418206,https://www.pharmgkb.org/chemical/PA450741,2026-12-09
+NO 002,OXYCODONE,oxycodone,INN matches CPIC drug name,PA450741,7804,ABCB1,C/D,3,no,,no,observed,ClinPGx / CPIC,pair 110418,https://www.pharmgkb.org/chemical/PA450741,2026-12-09
+NC 005,CODEINE,codeine,INN matches CPIC drug name,PA449088,2670,COMT,C,,yes,33387367,no,observed,ClinPGx / CPIC,pair 418187,https://www.pharmgkb.org/chemical/PA449088,2026-12-09
+NC 005,CODEINE,codeine,INN matches CPIC drug name,PA449088,2670,CYP2D6,A,1A,yes,22205192;24458010;33387367,yes,observed,ClinPGx / CPIC,pair 110092,https://www.pharmgkb.org/chemical/PA449088,2026-12-09
+NC 005,CODEINE,codeine,INN matches CPIC drug name,PA449088,2670,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418188,https://www.pharmgkb.org/chemical/PA449088,2026-12-09
+NH 002,HYDROCODONE,hydrocodone,INN matches CPIC drug name,PA449900,5489,CYP2D6,B,1A,yes,33387367,yes,observed,ClinPGx / CPIC,pair 110193,https://www.pharmgkb.org/chemical/PA449900,2026-12-09
+NH 002,HYDROCODONE,hydrocodone,INN matches CPIC drug name,PA449900,5489,COMT,C,,yes,33387367,no,observed,ClinPGx / CPIC,pair 418191,https://www.pharmgkb.org/chemical/PA449900,2026-12-09
+NH 002,HYDROCODONE,hydrocodone,INN matches CPIC drug name,PA449900,5489,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418192,https://www.pharmgkb.org/chemical/PA449900,2026-12-09
+NH 004,HYDROMORPHONE,hydromorphone,INN matches CPIC drug name,PA449918,3423,COMT,C,,yes,33387367,no,observed,ClinPGx / CPIC,pair 418193,https://www.pharmgkb.org/chemical/PA449918,2026-12-09
+NH 004,HYDROMORPHONE,hydromorphone,INN matches CPIC drug name,PA449918,3423,OPRM1,C,,yes,33387367,no,observed,ClinPGx / CPIC,pair 418194,https://www.pharmgkb.org/chemical/PA449918,2026-12-09
+PB 006,BUPRENORPHINE,buprenorphine,INN matches CPIC drug name,PA448685,1819,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418185,https://www.pharmgkb.org/chemical/PA448685,2026-12-09
+PB 006,BUPRENORPHINE,buprenorphine,INN matches CPIC drug name,PA448685,1819,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418186,https://www.pharmgkb.org/chemical/PA448685,2026-12-09
+NS 001,SUFENTANIL,sufentanil,INN matches CPIC drug name,PA451527,56795,COMT,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418209,https://www.pharmgkb.org/chemical/PA451527,2026-12-09
+NS 001,SUFENTANIL,sufentanil,INN matches CPIC drug name,PA451527,56795,OPRM1,C,3,yes,33387367,no,observed,ClinPGx / CPIC,pair 418210,https://www.pharmgkb.org/chemical/PA451527,2026-12-09
+PA 003,AMFETAMINE,amphetamine,CPIC drug name mapped by analyst,PA448408,725,CYP2D6,B/C,,no,,yes,observed,ClinPGx / CPIC,pair 110235,https://www.pharmgkb.org/chemical/PA448408,2026-12-09
+PM 007,METHYLPHENIDATE,methylphenidate,INN matches CPIC drug name,PA450464,6901,CYP2D6,C,3,no,,no,observed,ClinPGx / CPIC,pair 110362,https://www.pharmgkb.org/chemical/PA450464,2026-12-09
+PD 006,DIAZEPAM,diazepam,INN matches CPIC drug name,PA449283,3322,CYP2C19,B/C,3,no,,yes,observed,ClinPGx / CPIC,pair 110254,https://www.pharmgkb.org/chemical/PA449283,2026-12-09
+PM 016,MIDAZOLAM,midazolam,INN matches CPIC drug name,PA450496,6960,CYP3A5,C/D,3,no,,no,observed,ClinPGx / CPIC,pair 110412,https://www.pharmgkb.org/chemical/PA450496,2026-12-09
+PO 001,OXAZEPAM,oxazepam,INN matches CPIC drug name,PA450731,7781,UGT2B15,C/D,3,no,,no,observed,ClinPGx / CPIC,pair 110417,https://www.pharmgkb.org/chemical/PA450731,2026-12-09
+PC 004,CLOBAZAM,clobazam,INN matches CPIC drug name,PA10888,21241,CYP2C19,B/C,2A,no,,yes,observed,ClinPGx / CPIC,pair 110248,https://www.pharmgkb.org/chemical/PA10888,2026-12-09
+PC 018,CARISOPRODOL,carisoprodol,INN matches CPIC drug name,PA448809,2101,CYP2C19,B/C,4,no,,yes,observed,ClinPGx / CPIC,pair 110242,https://www.pharmgkb.org/chemical/PA448809,2026-12-09

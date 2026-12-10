@@ -1,0 +1,25 @@
+﻿aop_id,event_id,role,event_title,db,record_id,source_url,link_type,retrieved
+10,667,MIE,"Binding at picrotoxin site, iGABAR chloride channel",AOP-Wiki,Event 667,https://aopwiki.org/events/667,observed,2026-12-09
+10,64,KE,"Reduction, Ionotropic GABA receptor chloride channel conductance",AOP-Wiki,Event 64,https://aopwiki.org/events/64,observed,2026-12-09
+10,669,KE,"Reduction, Neuronal synaptic inhibition",AOP-Wiki,Event 669,https://aopwiki.org/events/669,observed,2026-12-09
+10,682,KE,"Generation, Amplified excitatory postsynaptic potential (EPSP)",AOP-Wiki,Event 682,https://aopwiki.org/events/682,observed,2026-12-09
+10,616,KE,"Occurrence, A paroxysmal depolarizing shift",AOP-Wiki,Event 616,https://aopwiki.org/events/616,observed,2026-12-09
+10,613,AO,"Occurrence, Epileptic seizure",AOP-Wiki,Event 613,https://aopwiki.org/events/613,observed,2026-12-09
+223,1397,MIE,"Increased, serotonin transporter activity",AOP-Wiki,Event 1397,https://aopwiki.org/events/1397,observed,2026-12-09
+223,1320,KE,"Increased, extracellular serotonin",AOP-Wiki,Event 1320,https://aopwiki.org/events/1320,observed,2026-12-09
+223,1347,KE,"Decreased, extracellular serotonin",AOP-Wiki,Event 1347,https://aopwiki.org/events/1347,observed,2026-12-09
+223,1398,KE,"Increased, intracellular serotonin",AOP-Wiki,Event 1398,https://aopwiki.org/events/1398,observed,2026-12-09
+223,1399,KE,"Increased, packaged serotonin",AOP-Wiki,Event 1399,https://aopwiki.org/events/1399,observed,2026-12-09
+223,1400,KE,"Increased, synaptic release",AOP-Wiki,Event 1400,https://aopwiki.org/events/1400,observed,2026-12-09
+223,1401,KE,"Decreased, 5-HT3",AOP-Wiki,Event 1401,https://aopwiki.org/events/1401,observed,2026-12-09
+223,1344,AO,"Increased, seizure",AOP-Wiki,Event 1344,https://aopwiki.org/events/1344,observed,2026-12-09
+233,1425,MIE,Mu Opioid Receptor Agonism,AOP-Wiki,Event 1425,https://aopwiki.org/events/1425,observed,2026-12-09
+233,1426,KE,Release of G Proteins,AOP-Wiki,Event 1426,https://aopwiki.org/events/1426,observed,2026-12-09
+233,1427,KE,Opening of G protein gated inward rectifying K channels,AOP-Wiki,Event 1427,https://aopwiki.org/events/1427,observed,2026-12-09
+233,763,KE,"hyperpolarisation, neuron",AOP-Wiki,Event 763,https://aopwiki.org/events/763,observed,2026-12-09
+233,1428,AO,Analgesia,AOP-Wiki,Event 1428,https://aopwiki.org/events/1428,observed,2026-12-09
+234,1425,MIE,Mu Opioid Receptor Agonism,AOP-Wiki,Event 1425,https://aopwiki.org/events/1425,observed,2026-12-09
+234,1426,KE,Release of G Proteins,AOP-Wiki,Event 1426,https://aopwiki.org/events/1426,observed,2026-12-09
+234,1429,KE,Inhibition of N-type Ca ion channels,AOP-Wiki,Event 1429,https://aopwiki.org/events/1429,observed,2026-12-09
+234,1430,KE,Inhibition of neurotransmitter vesicle release,AOP-Wiki,Event 1430,https://aopwiki.org/events/1430,observed,2026-12-09
+234,1428,AO,Analgesia,AOP-Wiki,Event 1428,https://aopwiki.org/events/1428,observed,2026-12-09

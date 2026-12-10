@@ -1,0 +1,1 @@
+{"url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL612442.json", "body": null, "retrieved": "2026-12-09", "payload": {"cross_references": [], "organism": "Homo sapiens", "pref_name": "Monoclonal antibody (mAb) 2E2", "species_group_flag": false, "target_chembl_id": "CHEMBL612442", "target_components": [], "target_type": "UNKNOWN", "tax_id": 9606}}

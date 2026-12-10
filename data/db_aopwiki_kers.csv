@@ -1,0 +1,21 @@
+﻿aop_id,ker_id,upstream_event_title,downstream_event_title,adjacency,evidence,quantitative_understanding,db,record_id,source_url,link_type,retrieved
+10,666,"Binding at picrotoxin site, iGABAR chloride channel","Reduction, Ionotropic GABA receptor chloride channel conductance",adjacent,High,High,AOP-Wiki,KER 666,https://aopwiki.org/relationships/666,observed,2026-12-09
+10,667,"Reduction, Ionotropic GABA receptor chloride channel conductance","Reduction, Neuronal synaptic inhibition",adjacent,High,High,AOP-Wiki,KER 667,https://aopwiki.org/relationships/667,observed,2026-12-09
+10,683,"Reduction, Neuronal synaptic inhibition","Generation, Amplified excitatory postsynaptic potential (EPSP)",adjacent,High,Moderate,AOP-Wiki,KER 683,https://aopwiki.org/relationships/683,observed,2026-12-09
+10,684,"Generation, Amplified excitatory postsynaptic potential (EPSP)","Occurrence, A paroxysmal depolarizing shift",adjacent,Moderate,Moderate,AOP-Wiki,KER 684,https://aopwiki.org/relationships/684,observed,2026-12-09
+10,630,"Occurrence, A paroxysmal depolarizing shift","Occurrence, Epileptic seizure",adjacent,High,Moderate,AOP-Wiki,KER 630,https://aopwiki.org/relationships/630,observed,2026-12-09
+223,1524,"Increased, serotonin transporter activity","Increased, intracellular serotonin",adjacent,,,AOP-Wiki,KER 1524,https://aopwiki.org/relationships/1524,observed,2026-12-09
+223,1525,"Increased, intracellular serotonin","Increased, packaged serotonin",adjacent,,,AOP-Wiki,KER 1525,https://aopwiki.org/relationships/1525,observed,2026-12-09
+223,1526,"Increased, packaged serotonin","Increased, synaptic release",adjacent,,,AOP-Wiki,KER 1526,https://aopwiki.org/relationships/1526,observed,2026-12-09
+223,1527,"Increased, synaptic release","Increased, extracellular serotonin",adjacent,,,AOP-Wiki,KER 1527,https://aopwiki.org/relationships/1527,observed,2026-12-09
+223,1528,"Increased, serotonin transporter activity","Decreased, extracellular serotonin",adjacent,,,AOP-Wiki,KER 1528,https://aopwiki.org/relationships/1528,observed,2026-12-09
+223,1529,"Increased, extracellular serotonin","Decreased, 5-HT3",adjacent,,,AOP-Wiki,KER 1529,https://aopwiki.org/relationships/1529,observed,2026-12-09
+223,1530,"Decreased, 5-HT3","Increased, seizure",adjacent,,,AOP-Wiki,KER 1530,https://aopwiki.org/relationships/1530,observed,2026-12-09
+233,1563,Mu Opioid Receptor Agonism,Release of G Proteins,adjacent,High,Not Specified,AOP-Wiki,KER 1563,https://aopwiki.org/relationships/1563,observed,2026-12-09
+233,1564,Release of G Proteins,Opening of GIRK channels,adjacent,High,Not Specified,AOP-Wiki,KER 1564,https://aopwiki.org/relationships/1564,observed,2026-12-09
+233,1565,Opening of GIRK channels,"hyperpolarisation, neuron",adjacent,High,Not Specified,AOP-Wiki,KER 1565,https://aopwiki.org/relationships/1565,observed,2026-12-09
+233,1566,"hyperpolarisation, neuron",Analgesia,non-adjacent,High,Not Specified,AOP-Wiki,KER 1566,https://aopwiki.org/relationships/1566,observed,2026-12-09
+234,1563,Mu Opioid Receptor Agonism,Release of G Proteins,adjacent,High,,AOP-Wiki,KER 1563,https://aopwiki.org/relationships/1563,observed,2026-12-09
+234,1568,Release of G Proteins,Inhibition of Ca Channels,adjacent,High,,AOP-Wiki,KER 1568,https://aopwiki.org/relationships/1568,observed,2026-12-09
+234,1569,Inhibition of Ca Channels,Inhibition of neurotransmitter release,adjacent,High,,AOP-Wiki,KER 1569,https://aopwiki.org/relationships/1569,observed,2026-12-09
+234,1570,Inhibition of neurotransmitter release,Analgesia,non-adjacent,High,,AOP-Wiki,KER 1570,https://aopwiki.org/relationships/1570,observed,2026-12-09

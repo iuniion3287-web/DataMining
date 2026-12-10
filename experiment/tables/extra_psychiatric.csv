@@ -1,0 +1,693 @@
+﻿ids_a,name_a,group_a,ids_b,name_b,group_b,n_shared_psychiatric_diseases,n_psych_a,n_psych_b,jaccard,shared_idf_main,rank_main,ct_gov_psych_studies_a,ct_gov_psych_studies_b,example_shared_diseases,db
+NC 004,COCAINE,STIMULANT,PM 005,METAMFETAMINE,STIMULANT,26,42,32,0.5417,99.6103,3,481,279,Agoraphobia; Antisocial Personality Disorder; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PD 002,DEXAMFETAMINE,STIMULANT,24,29,32,0.6486,21.1356,189,255,158,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Attention Deficit Disorder with Hyperactivity,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PM 007,METHYLPHENIDATE,STIMULANT,24,32,41,0.4898,60.7903,21,158,435,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Attention Deficit Disorder with Hyperactivity,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PD 002,DEXAMFETAMINE,STIMULANT,23,42,32,0.451,66.8385,19,481,158,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PM 007,METHYLPHENIDATE,STIMULANT,23,42,41,0.3833,70.6658,14,481,435,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder; Child Behavior Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PA 003,AMFETAMINE,STIMULANT,22,42,29,0.449,56.6076,26,481,255,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PD 006,DIAZEPAM,DEPRESSANT,21,42,34,0.3818,9.7296,257,481,36,Agoraphobia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PM 005,METAMFETAMINE,STIMULANT,21,32,32,0.4884,41.088,71,158,279,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PM 007,METHYLPHENIDATE,STIMULANT,20,29,41,0.4,21.1764,188,255,435,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Attention Deficit Disorder with Hyperactivity,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,20,34,32,0.4348,8.6955,266,36,279,Agoraphobia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PM 007,METHYLPHENIDATE,STIMULANT,20,32,41,0.3774,12.3362,231,279,435,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PM 011,MDMA,STIMULANT,20,32,26,0.5263,45.3914,52,279,61,Alcoholism; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NM 002,METHADONE,OPIOID,19,42,21,0.4318,46.3526,51,481,236,Child Behavior Disorders; Developmental Disabilities; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PA 004,ALPRAZOLAM,DEPRESSANT,19,42,24,0.4043,7.7632,291,481,49,Agoraphobia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PM 011,MDMA,STIMULANT,18,42,26,0.36,80.5934,6,481,61,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PM 005,METAMFETAMINE,STIMULANT,18,29,32,0.4186,30.8624,119,255,279,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PD 006,DIAZEPAM,DEPRESSANT,18,24,34,0.45,53.57,33,49,36,Agoraphobia; Amnesia; Anxiety Disorders; Mental Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PD 006,DIAZEPAM,DEPRESSANT,18,32,34,0.375,0,782,158,36,Amnesia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NM 009,MORPHINE,OPIOID,17,42,26,0.3333,51.07,39,481,79,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,17,24,25,0.5312,,,49,95,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,17,34,25,0.4048,,,36,95,Alcohol Withdrawal Delirium; Amnesia; Anxiety Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PC 005,CLONAZEPAM,DEPRESSANT,16,42,22,0.3333,1.6582,548,481,23,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PL 004,LORAZEPAM,DEPRESSANT,16,42,25,0.3137,,,481,95,Anxiety Disorders; Bipolar Disorder; Child Behavior Disorders; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PA 003,AMFETAMINE,STIMULANT,16,26,29,0.4103,7.8252,290,79,255,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,16,24,32,0.4,8.1341,284,49,279,Agoraphobia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,16,22,41,0.3404,0,767,23,435,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PM 011,MDMA,STIMULANT,16,32,26,0.381,78.7245,7,158,61,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,15,26,32,0.3488,14.3377,218,79,158,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,15,26,34,0.3333,9.3958,260,79,36,Amnesia; Anxiety Disorders; Bipolar Disorder; Capgras Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PA 004,ALPRAZOLAM,DEPRESSANT,15,29,24,0.3947,1.5648,554,255,49,Amnesia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PD 006,DIAZEPAM,DEPRESSANT,15,29,34,0.3125,12.0117,234,255,36,Amnesia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PD 002,DEXAMFETAMINE,STIMULANT,15,24,32,0.3659,1.879,529,49,158,Amnesia; Anxiety Disorders; Mental Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PD 002,DEXAMFETAMINE,STIMULANT,15,22,32,0.3846,0,762,23,158,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,15,34,41,0.25,0,790,36,435,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PM 011,MDMA,STIMULANT,15,41,26,0.2885,60.7903,22,435,61,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cognition Disorders; Consciousness Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PM 011,MDMA,STIMULANT,14,29,26,0.3415,42.1915,68,255,61,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PD 006,DIAZEPAM,DEPRESSANT,14,22,34,0.3333,3.45,448,23,36,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PM 011,MDMA,STIMULANT,14,34,26,0.3043,8.0713,285,36,61,Anxiety Disorders; Cognition Disorders; Delirium; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,14,25,32,0.3256,,,95,279,Alcoholism; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,14,25,41,0.2692,,,95,435,Amnesia; Anxiety Disorders; Bipolar Disorder; Child Behavior Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,13,21,25,0.3939,,,236,95,Child Behavior Disorders; Cognition Disorders; Delirium; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,13,21,41,0.2653,3.981,418,236,435,Child Behavior Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,13,26,24,0.3514,8.4876,274,79,49,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,13,26,32,0.2889,47.0317,47,79,279,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Consciousness Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,13,26,41,0.2407,2.6525,491,79,435,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PL 004,LORAZEPAM,DEPRESSANT,13,29,25,0.3171,,,255,95,Amnesia; Anxiety Disorders; Bipolar Disorder; Child Behavior Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,13,24,41,0.25,1.2324,577,49,435,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PM 011,MDMA,STIMULANT,13,24,26,0.3514,6.6646,313,49,61,Anxiety Disorders; Cognition Disorders; Delirium; Major Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,13,34,17,0.3421,28.4999,130,36,134,"Amnesia; Amnesia, Retrograde; Mental Disorders; Cognition Disorders",CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,12,42,17,0.2553,3.9612,422,481,134,Mental Disorders; Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,NM 009,MORPHINE,OPIOID,12,21,26,0.3429,57.9719,25,236,79,Cognition Disorders; Delirium; Depressive Disorder; Heroin Dependence,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PA 003,AMFETAMINE,STIMULANT,12,21,29,0.3158,29.9375,124,236,255,Child Behavior Disorders; Developmental Disabilities; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,12,21,34,0.2791,11.6215,236,236,36,Cognition Disorders; Delirium; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PM 011,MDMA,STIMULANT,12,26,26,0.3,17.7653,204,79,61,Anxiety Disorders; Cognition Disorders; Consciousness Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,12,26,16,0.4,8.5882,272,79,115,Amnesia; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PC 005,CLONAZEPAM,DEPRESSANT,12,24,22,0.3529,0,731,49,23,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,12,22,32,0.2857,0,766,23,279,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PM 011,MDMA,STIMULANT,12,22,26,0.3333,1.7918,535,23,61,"Anxiety Disorders; Cognition Disorders; Depressive Disorder; Disruptive, Impulse Control, and Conduct Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PL 004,LORAZEPAM,DEPRESSANT,12,32,25,0.2667,,,158,95,Amnesia; Anxiety Disorders; Bipolar Disorder; Child Behavior Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,12,34,16,0.3158,52.5049,36,36,115,Amnesia; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,11,42,14,0.2444,117.5204,2,481,13,Mental Disorders; Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,11,42,12,0.2558,14.9332,212,481,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,11,42,16,0.234,3.0809,462,481,115,Anxiety Disorders; Cognition Disorders; Delirium; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,11,21,32,0.2619,16.4409,207,236,279,Cognition Disorders; Delirium; Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,11,26,25,0.275,,,79,95,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,11,26,16,0.3548,7.1374,300,79,10,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,11,29,17,0.3143,8.5772,273,255,134,Amnesia; Mental Disorders; Cognition Disorders; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,11,24,17,0.3667,8.4559,275,49,134,Amnesia; Mental Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,11,24,16,0.3793,83.8569,5,49,115,Amnesia; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,11,22,25,0.3056,,,23,95,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,11,32,17,0.2895,5.038,385,158,134,Amnesia; Mental Disorders; Cognition Disorders; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,11,32,12,0.3333,26.1563,146,158,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,11,34,16,0.2821,48.6973,44,36,10,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PM 011,MDMA,STIMULANT,11,25,26,0.275,,,95,61,Alcoholism; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,11,25,16,0.3667,,,95,115,Amnesia; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,11,32,12,0.3333,11.2231,243,279,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,11,41,16,0.2391,4.4571,403,435,10,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,11,41,16,0.2391,0,827,435,115,Amnesia; Anxiety Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PT 005,TRIAZOLAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,11,16,16,0.5238,43.2629,56,10,115,Amnesia; Anxiety Disorders; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,10,21,24,0.2857,8.3093,280,236,49,Cognition Disorders; Delirium; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,10,21,32,0.2326,4.4735,399,236,158,Child Behavior Disorders; Cognition Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PM 011,MDMA,STIMULANT,10,21,26,0.2703,8.0551,286,236,61,Cognition Disorders; Delirium; Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,10,21,17,0.3571,45.1899,54,236,134,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,10,21,16,0.3704,4.7452,394,236,115,Cognition Disorders; Delirium; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,10,26,22,0.2632,1.6582,550,79,23,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,10,26,17,0.303,12.6432,228,79,134,Amnesia; Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PC 005,CLONAZEPAM,DEPRESSANT,10,29,22,0.2439,1.7918,533,255,23,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,10,29,16,0.2857,1.6632,545,255,10,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,10,29,16,0.2857,3.9282,423,255,115,Amnesia; Anxiety Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,10,32,14,0.2778,2.1282,512,158,13,Mental Disorders; Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,10,32,16,0.2632,5.1037,381,158,10,Amnesia; Anxiety Disorders; Feeding and Eating Disorders; Bipolar Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,10,32,16,0.2632,0,788,158,115,Amnesia; Anxiety Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,10,34,12,0.2778,0,794,36,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,10,25,17,0.3125,,,95,134,Amnesia; Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,10,25,16,0.3226,,,95,10,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,10,26,16,0.3125,3.9282,425,61,115,Anxiety Disorders; Cognition Disorders; Delirium; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,10,17,16,0.4348,9.6695,259,134,10,Amnesia; Cognition Disorders; Delirium; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,10,17,16,0.4348,2.6814,489,134,115,Amnesia; Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,9,42,16,0.1837,5.0434,384,481,10,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,9,21,13,0.36,68.7714,18,236,359,Developmental Disabilities; Depressive Disorder; Heroin Dependence; Opioid-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,9,21,22,0.2647,0,699,236,23,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence; Erectile Dysfunction,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 014,PENTAZOCINE,OPIOID,9,26,11,0.3214,27.2358,137,79,5,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Opioid-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,9,29,14,0.2647,29.3422,127,255,13,Mental Disorders; Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,9,24,14,0.3103,7.155,298,49,13,Mental Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,9,24,16,0.2903,46.6704,48,49,10,Amnesia; Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PD 006,DIAZEPAM,DEPRESSANT,9,11,34,0.25,2.9703,478,6,36,Alcohol Withdrawal Delirium; Amnesia; Anxiety Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,9,22,12,0.36,0,773,23,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,9,22,16,0.3103,0,778,23,115,Anxiety Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,9,34,14,0.2308,24.2872,158,36,13,Mental Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,9,32,17,0.225,5.6643,350,279,134,Mental Disorders; Cognition Disorders; Delirium; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,9,32,16,0.2308,1.4939,568,279,10,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Consciousness Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,9,32,16,0.2308,3.9282,424,279,115,Anxiety Disorders; Cognition Disorders; Delirium; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,9,41,17,0.1837,3.3749,452,435,134,Amnesia; Cognition Disorders; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PM 016,MIDAZOLAM,DEPRESSANT,9,26,17,0.2647,7.9598,287,61,134,Cognition Disorders; Delirium; Sleep Initiation and Maintenance Disorders; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 009,PHENTERMINE,STIMULANT,9,26,12,0.3103,14.9332,216,61,7,Anxiety Disorders; Cognition Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,9,26,16,0.2727,5.3044,376,61,10,Anxiety Disorders; Cognition Disorders; Consciousness Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NP 001,PETHIDINE,OPIOID,8,42,10,0.1818,56.0723,27,481,5,"Delirium; Disorders of Excessive Somnolence; Paranoid Disorders; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PB 006,BUPRENORPHINE,OPIOID,8,42,13,0.1702,41.4405,69,481,359,Developmental Disabilities; Depressive Disorder; Heroin Dependence; Neonatal Abstinence Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,8,42,11,0.1778,24.4201,156,481,5,Mental Disorders; Depressive Disorder; Disorders of Excessive Somnolence; Neonatal Abstinence Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,8,21,8,0.381,0.8473,606,236,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 014,PENTAZOCINE,OPIOID,8,21,11,0.3333,28.5209,129,236,5,Depressive Disorder; Disorders of Excessive Somnolence; Opioid-Related Disorders; Neonatal Abstinence Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,8,26,14,0.25,36.4657,86,79,13,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,8,10,34,0.2222,2.9703,475,5,36,Amnesia; Delirium; Disorders of Excessive Somnolence; Paranoid Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,8,29,12,0.2424,14.9332,214,255,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,8,24,10,0.3077,47.1932,46,49,1,Amnesia; Major Depressive Disorder; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,8,24,12,0.2857,1.3642,573,49,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,8,34,11,0.2162,2.9703,481,36,5,Amnesia; Mental Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,8,10,25,0.2963,,,1,95,Amnesia; Major Depressive Disorder; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,8,10,41,0.186,0,797,1,435,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,8,25,12,0.2759,,,95,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,8,41,12,0.1778,14.9332,215,435,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,7,42,11,0.1522,0,672,481,6,Anxiety Disorders; Delirium; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,7,42,10,0.1556,8.6309,270,481,1,Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,7,42,8,0.1628,1.5404,557,481,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NM 009,MORPHINE,OPIOID,7,8,26,0.2593,71.2849,10,30,79,Amnesia; Cognition Disorders; Consciousness Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,7,8,34,0.2,6.9187,306,30,36,Amnesia; Cognition Disorders; Delirium; Dissociative Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,NO 002,OXYCODONE,OPIOID,7,21,10,0.2917,36.8964,84,236,73,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Opioid-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,7,21,10,0.2917,3.8176,428,236,1,Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,7,21,14,0.25,10.5893,249,236,13,Child Behavior Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,7,21,16,0.2333,9.246,261,236,10,"Cognition Disorders; Delirium; Sleep Initiation and Maintenance Disorders; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,NO 002,OXYCODONE,OPIOID,7,26,10,0.2414,39.9046,75,79,73,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Opioid-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,NP 001,PETHIDINE,OPIOID,7,26,10,0.2414,29.7264,126,79,5,Amnesia; Delirium; Disorders of Excessive Somnolence; Paranoid Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,7,26,13,0.2188,49.7111,43,79,359,Depressive Disorder; Heroin Dependence; Opioid-Related Disorders; Neonatal Abstinence Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,7,26,11,0.2333,7.6708,293,79,6,Amnesia; Anxiety Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,7,26,8,0.2593,1.5404,559,79,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,7,26,7,0.2692,7.0541,303,79,10,Amnesia; Anxiety Disorders; Consciousness Disorders; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,7,10,32,0.2,1.9317,528,5,279,"Delirium; Paranoid Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PB 006,BUPRENORPHINE,OPIOID,7,29,13,0.2,4.7117,396,255,359,Developmental Disabilities; Depressive Disorder; Heroin Dependence; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,7,29,8,0.2333,0.8473,608,255,8,"Cognition Disorders; Depressive Disorder; Psychoses, Substance-Induced; Psychotic Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,7,29,11,0.2121,0.3011,668,255,5,"Amnesia; Mental Disorders; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,7,11,25,0.2414,,,6,95,Alcohol Withdrawal Delirium; Amnesia; Anxiety Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,7,11,17,0.3333,7.1524,299,6,134,Amnesia; Delirium; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,7,11,16,0.35,5.953,333,6,115,Amnesia; Anxiety Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,7,22,17,0.2188,1.7918,536,23,134,Cognition Disorders; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders; Personality Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,7,22,14,0.2414,3.45,449,23,13,Cognition Disorders; Depressive Disorder; Tourette Syndrome; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,7,22,16,0.2258,0,777,23,10,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,7,34,10,0.1892,62.3877,20,36,1,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,7,34,8,0.2,0,793,36,13,Anxiety Disorders; Learning Disabilities; Psychotic Disorders; Somnambulism,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,7,10,17,0.35,5.9458,334,1,134,Amnesia; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,7,25,8,0.2692,,,95,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,7,25,11,0.2414,,,95,5,"Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,7,32,8,0.2121,0,823,279,13,Alcoholism; Anxiety Disorders; Learning Disabilities; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,7,41,14,0.1458,2.1282,513,435,13,Child Behavior Disorders; Cognition Disorders; Depressive Disorder; Tourette Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,7,41,11,0.1556,0.8159,619,435,5,"Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,7,17,8,0.3889,0.8473,610,134,8,"Cognition Disorders; Delirium; Psychoses, Substance-Induced; Psychotic Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,7,17,14,0.2917,15.0358,211,134,13,Mental Disorders; Cognition Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,7,8,16,0.4118,36.3814,88,8,115,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PP 014,PENTAZOCINE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,7,11,16,0.35,3.2281,460,5,115,"Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NC 005,CODEINE,OPIOID,6,42,6,0.1429,8.6701,268,481,50,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome; Obsessive-Compulsive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,6,42,8,0.1364,0,674,481,13,Anxiety Disorders; Learning Disabilities; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,6,8,24,0.2308,10.2552,251,30,49,Amnesia; Cognition Disorders; Delirium; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,6,8,25,0.2222,,,30,95,Amnesia; Cognition Disorders; Delirium; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PM 005,METAMFETAMINE,STIMULANT,6,8,32,0.1765,37.101,83,30,279,Cognition Disorders; Consciousness Disorders; Delirium; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,6,8,41,0.1395,4.7923,391,30,435,Amnesia; Cognition Disorders; Consciousness Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 009,PHENTERMINE,STIMULANT,6,21,12,0.2222,0.9477,595,236,7,"Cognition Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 009,PHENTERMINE,STIMULANT,6,26,12,0.1875,0.9477,596,79,7,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Depressive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,6,10,25,0.2069,,,73,95,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,6,10,41,0.1333,2.247,508,73,435,Cognition Disorders; Tourette Syndrome; Disorders of Excessive Somnolence; Pica,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,6,10,16,0.3,4.0753,412,73,115,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,6,10,24,0.2143,6.2863,328,5,49,Amnesia; Delirium; Disorders of Excessive Somnolence; Paranoid Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,6,10,25,0.2069,,,5,95,"Amnesia; Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,6,10,41,0.1333,24.8572,152,5,435,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PM 011,MDMA,STIMULANT,6,10,26,0.2,22.729,175,5,61,"Delirium; Paranoid Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PP 014,PENTAZOCINE,OPIOID,6,10,11,0.4,23.7054,165,5,5,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,6,10,16,0.3,18.982,199,5,115,"Amnesia; Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,6,29,11,0.1765,0,727,255,6,"Amnesia; Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PM 003,MEPROBAMATE,DEPRESSANT,6,29,7,0.2,1.7918,534,255,0,Amnesia; Mental Disorders; Psychotic Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,6,24,11,0.2069,6.1562,332,49,6,Amnesia; Anxiety Disorders; Delirium; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,6,24,7,0.24,35.5341,95,49,0,Amnesia; Mental Disorders; Psychotic Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,6,24,8,0.2308,37.9219,78,49,8,Cognition Disorders; Delirium; Depressive Disorder; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,6,24,11,0.2069,8.2322,283,49,5,Amnesia; Mental Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,6,13,41,0.125,0.3011,669,359,435,Depressive Disorder; Pica; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PM 011,MDMA,STIMULANT,6,13,26,0.1818,4.7117,397,359,61,Major Depressive Disorder; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PD 002,DEXAMFETAMINE,STIMULANT,6,11,32,0.1622,0.6466,638,6,158,"Amnesia; Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,6,11,32,0.1622,0.6466,639,6,279,"Anxiety Disorders; Delirium; Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,6,11,41,0.1304,0,741,6,435,"Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PM 011,MDMA,STIMULANT,6,11,26,0.1935,0,742,6,61,"Anxiety Disorders; Delirium; Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,6,11,16,0.2857,8.3007,281,6,10,Amnesia; Anxiety Disorders; Delirium; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,6,32,10,0.1667,0,783,158,1,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PM 003,MEPROBAMATE,DEPRESSANT,6,32,7,0.1818,0,784,158,0,Amnesia; Mental Disorders; Psychotic Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,6,32,8,0.1765,0,785,158,8,"Cognition Disorders; Depressive Disorder; Psychoses, Substance-Induced; Psychotic Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,6,32,11,0.1622,1.4625,569,158,5,"Amnesia; Mental Disorders; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,6,34,7,0.1714,1.7918,540,36,0,Alcohol Withdrawal Delirium; Amnesia; Mental Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,6,34,8,0.1667,10.8282,246,36,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,6,10,32,0.1667,5.4686,361,1,279,Major Depressive Disorder; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,6,10,16,0.3,42.4595,67,1,115,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,6,25,14,0.1818,,,95,13,Child Behavior Disorders; Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,6,32,8,0.1765,5.4323,371,279,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,6,32,14,0.15,72.7236,9,279,13,Mental Disorders; Cognition Disorders; Depressive Disorder; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,6,32,11,0.1622,24.0958,160,279,5,"Mental Disorders; Depressive Disorder; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,6,41,8,0.1395,0,824,435,8,"Cognition Disorders; Depressive Disorder; Psychoses, Substance-Induced; Psychotic Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,6,41,7,0.1429,0,826,435,10,Amnesia; Anxiety Disorders; Consciousness Disorders; Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,6,41,6,0.1463,0.7175,632,435,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PN 002,NITRAZEPAM,DEPRESSANT,6,26,8,0.2143,2.3877,500,61,8,"Cognition Disorders; Delirium; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,6,26,8,0.2143,0,828,61,13,Alcoholism; Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,6,26,14,0.1765,22.491,179,61,13,Cognition Disorders; Depressive Disorder; Learning Disabilities; Personality Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,6,17,11,0.2727,6.1781,330,134,5,"Amnesia; Mental Disorders; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,6,8,16,0.3333,0.8473,612,8,10,"Cognition Disorders; Delirium; Psychoses, Substance-Induced; Sleep Wake Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,6,14,16,0.25,0.8473,616,13,115,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PT 003,TEMAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,6,6,16,0.375,36.3814,89,9,115,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NF 001,FENTANYL,OPIOID,5,42,8,0.1111,70.224,16,481,30,Cognition Disorders; Delirium; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NO 002,OXYCODONE,OPIOID,5,42,10,0.1064,11.5396,237,481,73,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PM 003,MEPROBAMATE,DEPRESSANT,5,42,7,0.1136,0,673,481,0,Mental Disorders; Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NM 002,METHADONE,OPIOID,5,6,21,0.2273,33.5764,110,50,236,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NM 009,MORPHINE,OPIOID,5,6,26,0.1852,46.5951,49,50,79,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,5,6,34,0.1429,5.4758,357,50,36,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,5,6,32,0.1515,4.2688,409,50,279,Delirium; Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PM 011,MDMA,STIMULANT,5,6,26,0.1852,3.7175,436,50,61,Delirium; Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NO 002,OXYCODONE,OPIOID,5,5,10,0.5,22.4204,181,0,73,Tourette Syndrome; Restless Legs Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NM 002,METHADONE,OPIOID,5,8,21,0.2083,129.3179,1,30,236,Cognition Disorders; Delirium; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PA 003,AMFETAMINE,STIMULANT,5,8,29,0.1562,8.7678,265,30,255,Amnesia; Cognition Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,5,8,32,0.1429,5.4389,366,30,158,Amnesia; Cognition Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PM 011,MDMA,STIMULANT,5,8,26,0.1724,7.5855,294,30,61,Cognition Disorders; Consciousness Disorders; Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,5,8,17,0.25,31.207,118,30,134,Amnesia; Cognition Disorders; Delirium; Psychotic Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,5,8,16,0.2632,13.1993,224,30,10,Amnesia; Cognition Disorders; Consciousness Disorders; Delirium,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,5,8,16,0.2632,51.5708,38,30,115,Amnesia; Cognition Disorders; Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,NP 001,PETHIDINE,OPIOID,5,21,10,0.1923,53.4236,34,236,5,"Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,5,21,11,0.1852,6.9005,308,236,6,"Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,5,26,10,0.1613,13.5107,222,79,1,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,5,10,24,0.1724,6.6188,316,73,49,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,5,10,34,0.1282,5.4758,359,73,36,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,5,10,17,0.2273,6.5106,320,73,134,Cognition Disorders; Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PP 014,PENTAZOCINE,OPIOID,5,10,11,0.3125,27.2358,139,73,5,Disorders of Excessive Somnolence; Opioid-Related Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PA 003,AMFETAMINE,STIMULANT,5,10,29,0.1471,3.5908,439,5,255,"Amnesia; Paranoid Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,5,10,11,0.3125,8.6591,269,5,6,"Amnesia; Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,5,10,32,0.1351,23.3756,169,5,158,"Amnesia; Paranoid Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,5,10,17,0.2273,9.9933,254,5,134,"Amnesia; Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,5,29,10,0.1471,5.7199,344,255,1,Amnesia; Depressive Disorder; Psychotic Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,5,29,8,0.1562,0,729,255,13,Anxiety Disorders; Learning Disabilities; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,29,7,0.1613,8.6103,271,255,10,Amnesia; Anxiety Disorders; Learning Disabilities; Narcolepsy,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PB 006,BUPRENORPHINE,OPIOID,5,24,13,0.1562,6.6188,317,49,359,Major Depressive Disorder; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,5,24,8,0.1852,35.5341,96,49,13,Anxiety Disorders; Learning Disabilities; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,24,7,0.1923,0,732,49,10,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,5,24,6,0.2,46.523,50,49,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,5,13,32,0.125,0.9477,601,359,158,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,5,13,34,0.119,3.8176,431,359,36,Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,5,13,32,0.125,11.0898,245,359,279,Major Depressive Disorder; Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PP 014,PENTAZOCINE,OPIOID,5,13,11,0.2632,28.0061,131,359,5,Depressive Disorder; Opioid-Related Disorders; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,11,7,0.3846,0,747,6,10,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,5,22,10,0.1852,1.6582,552,23,1,Depressive Disorder; Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,5,22,8,0.2,0,770,23,8,"Cognition Disorders; Depressive Disorder; Psychoses, Substance-Induced; Sleep Wake Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,5,32,8,0.1429,0,786,158,13,Anxiety Disorders; Learning Disabilities; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,32,7,0.1471,0,787,158,10,Amnesia; Anxiety Disorders; Learning Disabilities; Narcolepsy,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,5,32,6,0.1515,2.0573,515,158,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,34,7,0.1389,12.9076,225,36,10,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,5,34,6,0.1429,3.8176,433,36,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Somnambulism,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PM 011,MDMA,STIMULANT,5,10,26,0.1613,5.4686,362,1,61,Major Depressive Disorder; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,5,10,6,0.4545,3.8176,434,1,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,5,10,16,0.2381,43.5246,55,1,10,Amnesia; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,5,25,7,0.1852,,,95,0,Alcohol Withdrawal Delirium; Amnesia; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,5,25,8,0.1786,,,95,13,Alcoholism; Anxiety Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,5,7,41,0.1163,0,813,0,435,Amnesia; Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,5,7,17,0.2632,0,816,0,134,Amnesia; Mental Disorders; Psychotic Disorders; Sleep Wake Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,5,32,7,0.1471,10.135,253,279,10,Anxiety Disorders; Consciousness Disorders; Learning Disabilities; Narcolepsy,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PO 001,OXAZEPAM,DEPRESSANT,5,41,8,0.1136,0,825,435,13,Anxiety Disorders; Psychotic Disorders; Somnambulism; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,5,7,16,0.2778,0,856,10,10,Amnesia; Anxiety Disorders; Consciousness Disorders; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,5,7,16,0.2778,5.4323,372,10,115,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,5,14,11,0.25,0,859,13,5,Mental Disorders; Depressive Disorder; Disorders of Excessive Somnolence; Neonatal Abstinence Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 009,PHENTERMINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,5,12,16,0.2174,1.4625,571,7,10,Anxiety Disorders; Bipolar Disorder; Cognition Disorders; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 009,PHENTERMINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,5,12,16,0.2174,0,860,7,115,Anxiety Disorders; Cognition Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PT 003,TEMAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,5,6,16,0.2941,3.8176,435,9,10,Amnesia; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Somnambulism,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,4,42,7,0.0889,10.135,252,481,10,Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,4,42,6,0.0909,0.7175,630,481,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,4,6,24,0.1538,13.7901,220,50,49,Delirium; Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,4,6,13,0.2667,26.8842,142,50,359,Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,4,6,32,0.1176,3.4215,450,50,158,Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,4,6,25,0.1481,,,50,95,Delirium; Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,4,6,41,0.093,3.381,451,50,435,Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PP 014,PENTAZOCINE,OPIOID,4,6,11,0.3077,22.2541,186,50,5,Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,4,6,16,0.2222,5.3523,374,50,115,Delirium; Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NO 002,OXYCODONE,OPIOID,4,8,10,0.2857,35.6436,91,30,73,Cognition Disorders; Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NP 001,PETHIDINE,OPIOID,4,8,10,0.2857,71.1645,12,30,5,Amnesia; Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,4,8,7,0.3636,0,683,30,0,Amnesia; Psychotic Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,4,8,8,0.3333,0.8473,605,30,8,Cognition Disorders; Delirium; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,4,21,7,0.1667,0,700,236,0,Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,4,21,8,0.16,0,701,236,13,Psychotic Disorders; Substance Withdrawal Syndrome; Panic Disorder; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,4,21,6,0.1739,3.8176,429,236,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,4,26,7,0.1379,0,702,79,0,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,4,26,6,0.1429,4.1459,411,79,9,Amnesia; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,NP 001,PETHIDINE,OPIOID,4,10,10,0.25,22.4204,184,73,5,Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PA 003,AMFETAMINE,STIMULANT,4,10,29,0.1143,6.3211,327,73,255,Cognition Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,4,10,13,0.2105,32.5991,113,73,359,Opioid-Related Disorders; Pica; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,4,10,22,0.1429,1.6582,551,73,23,Cognition Disorders; Tourette Syndrome; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,4,10,32,0.1053,0.9477,597,73,158,Cognition Disorders; Tourette Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,4,10,32,0.1053,18.2162,201,73,279,Cognition Disorders; Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PM 011,MDMA,STIMULANT,4,10,26,0.125,4.3752,406,73,61,Cognition Disorders; Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,4,10,8,0.2857,0.8473,607,73,8,Cognition Disorders; Delirium; Substance Withdrawal Syndrome; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,4,10,14,0.2,14.1038,219,73,13,Cognition Disorders; Tourette Syndrome; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,4,10,16,0.1818,6.4443,322,73,10,Cognition Disorders; Delirium; Substance Withdrawal Syndrome; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,4,10,22,0.1429,0,713,5,23,"Disorders of Excessive Somnolence; Paranoid Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,4,10,16,0.1818,12.7678,226,5,10,"Amnesia; Delirium; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,4,29,6,0.129,1.5648,555,255,9,Amnesia; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,4,13,10,0.2105,6.1689,331,359,1,Major Depressive Disorder; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,4,13,25,0.1176,,,359,95,Major Depressive Disorder; Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,4,13,14,0.1739,12.4298,230,359,13,Depressive Disorder; Neonatal Abstinence Syndrome; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,4,13,16,0.16,4.0753,413,359,115,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PC 005,CLONAZEPAM,DEPRESSANT,4,11,22,0.1379,0,738,6,23,"Anxiety Disorders; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,4,11,8,0.2667,0,746,6,13,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,4,11,11,0.2222,6.9005,312,6,5,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,4,22,11,0.1379,0,775,23,5,"Depressive Disorder; Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,4,22,6,0.1667,0,776,23,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,4,10,7,0.3077,1.7918,541,1,0,Amnesia; Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,4,10,8,0.2857,15.4131,210,1,8,Depressive Disorder; Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,4,10,14,0.2,22.6496,178,1,13,Depressive Disorder; Disorders of Excessive Somnolence; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,4,10,11,0.2353,2.9703,482,1,5,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,4,25,7,0.1429,,,95,10,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,4,25,6,0.1481,,,95,9,Amnesia; Depressive Disorder; Sleep Initiation and Maintenance Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,4,7,32,0.1143,0,812,0,279,Mental Disorders; Psychotic Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,4,7,11,0.2857,0,821,0,5,Amnesia; Mental Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,4,7,16,0.2105,35.5341,102,0,115,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 002,PENTOBARBITAL,DEPRESSANT,4,26,7,0.1379,6.6644,314,61,10,Anxiety Disorders; Consciousness Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 014,PENTAZOCINE,OPIOID,4,26,11,0.1212,0.8159,620,61,5,"Depressive Disorder; Psychoses, Substance-Induced; Substance Withdrawal Syndrome; Substance-Related Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,4,26,6,0.1429,1.5648,556,61,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,4,17,8,0.1905,0,834,134,13,Learning Disabilities; Psychotic Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,4,17,7,0.2,1.7918,544,134,10,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,4,17,12,0.16,3.3039,456,134,7,"Cognition Disorders; Sleep Initiation and Maintenance Disorders; Psychoses, Substance-Induced; Cocaine-Related Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,4,17,6,0.2105,12.6061,229,134,9,Amnesia; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,4,8,14,0.2222,7.0905,302,8,13,Cognition Disorders; Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,4,8,11,0.2667,0,844,8,5,"Depressive Disorder; Psychoses, Substance-Induced; Substance Withdrawal Syndrome; Drug Overdose",CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,4,8,16,0.2,0,850,13,10,Anxiety Disorders; Learning Disabilities; Somnambulism; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,4,8,16,0.2,35.5341,105,13,115,Anxiety Disorders; Learning Disabilities; Somnambulism; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,4,14,16,0.1538,0.8473,615,13,10,Cognition Disorders; Learning Disabilities; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 014,PENTAZOCINE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,4,11,16,0.1739,5.597,356,5,10,"Amnesia; Psychoses, Substance-Induced; Substance Withdrawal Syndrome; Drug Overdose",CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NH 004,HYDROMORPHONE,OPIOID,3,42,3,0.0714,2.9169,483,481,26,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PC 004,CLOBAZAM,DEPRESSANT,3,42,3,0.0714,0.5864,643,481,9,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,3,42,4,0.0698,94.4924,4,481,1,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NF 001,FENTANYL,OPIOID,3,6,8,0.2727,31.9872,117,50,30,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NO 002,OXYCODONE,OPIOID,3,6,10,0.2308,29.902,125,50,73,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NP 001,PETHIDINE,OPIOID,3,6,10,0.2308,25.9285,148,50,5,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PA 003,AMFETAMINE,STIMULANT,3,6,29,0.0938,4.9458,386,50,255,Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,3,6,22,0.12,1.6582,549,50,23,Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,3,6,8,0.2727,0.8473,604,50,8,Delirium; Depressive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,3,6,14,0.1765,5.8865,335,50,13,Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NM 002,METHADONE,OPIOID,3,5,21,0.1304,53.905,32,0,236,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NM 009,MORPHINE,OPIOID,3,5,26,0.1071,30.4966,120,0,79,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PA 003,AMFETAMINE,STIMULANT,3,5,29,0.0968,0.8159,617,0,255,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,3,5,32,0.0882,6.4435,323,0,158,Tourette Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,3,5,25,0.1111,,,0,95,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,3,5,41,0.0698,6.5853,318,0,435,Tourette Syndrome; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PP 014,PENTAZOCINE,OPIOID,3,5,11,0.2308,23.1906,174,0,5,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,3,5,16,0.1667,21.1102,190,0,115,Substance Withdrawal Syndrome; Substance-Related Disorders; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,3,8,11,0.1875,11.4776,241,30,6,Amnesia; Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,3,8,3,0.375,16.7666,206,30,1,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,3,8,10,0.2,3.8176,426,30,1,Amnesia; Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,3,8,7,0.25,5.6678,348,30,10,Amnesia; Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PP 014,PENTAZOCINE,OPIOID,3,8,11,0.1875,50.685,42,30,5,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,NM 002,METHADONE,OPIOID,3,3,21,0.1429,30.3167,121,26,236,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PA 003,AMFETAMINE,STIMULANT,3,3,29,0.1034,0.3011,654,26,255,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,3,3,13,0.2308,32.2626,116,26,359,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,3,3,32,0.0938,0.9477,593,26,158,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,3,3,41,0.0732,0.3011,655,26,435,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PM 011,MDMA,STIMULANT,3,3,26,0.1154,0.3011,656,26,61,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,3,3,17,0.1765,5.6633,351,26,134,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,3,26,3,0.1154,0.3966,648,79,9,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,3,26,3,0.1154,6.6419,315,79,1,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,3,26,8,0.0968,5.6836,347,79,13,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,3,10,11,0.1667,6.9005,309,73,6,Delirium; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,3,10,3,0.3,1.8724,530,5,1,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,3,10,10,0.1765,2.9703,476,5,1,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,3,10,7,0.2143,0,715,5,0,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,3,10,8,0.2,0,716,5,8,"Delirium; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,3,10,7,0.2143,0,718,5,10,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PC 018,CARISOPRODOL,DEPRESSANT,3,29,3,0.1034,4.8726,389,255,1,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,3,29,4,0.1,33.3607,112,255,1,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PC 004,CLOBAZAM,DEPRESSANT,3,24,3,0.125,0,730,49,9,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PC 018,CARISOPRODOL,DEPRESSANT,3,24,3,0.125,35.8574,90,49,1,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,3,13,11,0.1429,6.9005,311,359,6,Substance Withdrawal Syndrome; Cocaine-Related Disorders; Alcohol-Induced Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,3,13,22,0.0938,0,733,359,23,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,3,13,7,0.1765,0,735,359,0,Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,3,13,17,0.1111,7.097,301,359,134,Sleep Wake Disorders; Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,3,13,8,0.1667,0.8473,609,359,8,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,3,13,6,0.1875,3.8176,432,359,9,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PC 004,CLOBAZAM,DEPRESSANT,3,11,3,0.2727,0,737,6,9,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,3,11,10,0.1667,2.9703,479,6,1,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,3,11,7,0.2,0,740,6,0,Alcohol Withdrawal Delirium; Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,3,11,8,0.1875,0,745,6,8,"Delirium; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,3,11,14,0.1364,2.6391,494,6,13,Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,3,11,12,0.15,0.6466,640,6,7,"Anxiety Disorders; Psychoses, Substance-Induced; Cocaine-Related Disorders",CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PC 005,CLONAZEPAM,DEPRESSANT,3,3,22,0.1364,0,748,9,23,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PD 006,DIAZEPAM,DEPRESSANT,3,3,34,0.0882,2.6391,495,9,36,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,3,3,25,0.12,,,9,95,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,3,3,41,0.0732,0,752,9,435,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,3,3,7,0.4286,0,758,9,10,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,3,3,16,0.1875,0.3966,653,9,115,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,3,22,8,0.1111,0,771,23,13,Anxiety Disorders; Substance Withdrawal Syndrome; Panic Disorder,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,3,22,7,0.1154,1.7918,537,23,10,Anxiety Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PD 002,DEXAMFETAMINE,STIMULANT,3,3,32,0.0938,1.6631,546,1,158,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PD 006,DIAZEPAM,DEPRESSANT,3,3,34,0.0882,9.8631,255,1,36,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,3,3,25,0.12,,,1,95,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,3,3,7,0.4286,37.3259,82,1,0,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,3,3,41,0.0732,0,779,1,435,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,3,3,11,0.2727,1.2025,585,1,5,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,3,3,16,0.1875,40.8572,73,1,115,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,3,32,4,0.0909,43.0223,60,158,1,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,3,34,4,0.0857,8.3148,279,36,1,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,3,10,7,0.2143,5.4323,370,1,10,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PM 011,MDMA,STIMULANT,3,7,26,0.1,0,814,0,61,Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,3,7,8,0.25,35.5341,99,0,8,Psychotic Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,3,7,14,0.1667,1.7918,543,0,13,Mental Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,3,7,6,0.3,35.5341,101,0,9,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,3,7,16,0.15,0,822,0,10,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,3,32,4,0.0909,25.7315,149,279,1,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,3,32,6,0.0857,2.1871,510,279,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,3,8,12,0.1765,0,842,8,7,"Cognition Disorders; Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,3,8,6,0.2727,36.3814,87,8,9,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,3,8,7,0.25,0,845,13,10,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,3,8,12,0.1765,0,847,13,7,Anxiety Disorders; Panic Disorder; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,3,7,14,0.1667,9.6932,258,10,13,Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,3,7,11,0.2,0,854,10,5,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,3,14,12,0.1304,0,857,13,7,Cognition Disorders; Depressive Disorder; Schizophrenia,CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,3,14,6,0.1765,0.8473,614,13,9,Depressive Disorder; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 014,PENTAZOCINE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,3,11,6,0.2143,4.2898,408,5,9,Amnesia; Depressive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,ND 004,DEXTROPROPOXYPHENE,OPIOID,2,42,5,0.0444,37.8004,79,481,0,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NO 003,OXYMORPHONE,OPIOID,2,42,2,0.0476,0.971,590,481,8,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,NS 001,SUFENTANIL,OPIOID,2,42,2,0.0476,11.7726,235,481,21,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PC 018,CARISOPRODOL,DEPRESSANT,2,42,3,0.0465,5.4323,368,481,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,ND 004,DEXTROPROPOXYPHENE,OPIOID,2,6,5,0.2222,30.2461,123,50,0,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,2,6,11,0.1333,5.7158,345,50,6,Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,2,6,3,0.2857,6.2567,329,50,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,6,10,0.1429,5.4758,358,50,1,Depressive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,2,6,7,0.1818,0,675,50,0,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,2,6,17,0.0952,43.1513,57,50,134,Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PP 009,PHENTERMINE,STIMULANT,2,6,12,0.125,2.7039,488,50,7,Depressive Disorder; Obsessive-Compulsive Disorder,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,2,6,6,0.2,40.8864,72,50,9,Depressive Disorder; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,2,6,16,0.1,7.873,289,50,10,Delirium; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NF 001,FENTANYL,OPIOID,2,5,8,0.1818,71.1838,11,0,30,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NP 001,PETHIDINE,OPIOID,2,5,10,0.1538,75.6737,8,0,5,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,2,5,24,0.0741,7.8997,288,0,49,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,2,5,13,0.125,51.0197,40,0,359,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,2,5,22,0.08,0,677,0,23,Tourette Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,2,5,3,0.3333,3.2121,461,0,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,2,5,34,0.0541,5.0985,382,0,36,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,2,5,7,0.2,0,678,0,0,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,2,5,32,0.0571,2.7566,487,0,279,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PM 011,MDMA,STIMULANT,2,5,26,0.069,4.4571,400,0,61,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,2,5,17,0.1,12.133,232,0,134,Substance Withdrawal Syndrome; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,2,5,8,0.1818,0,679,0,8,Substance Withdrawal Syndrome; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,2,5,14,0.1176,4.0741,414,0,13,Tourette Syndrome; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,2,5,16,0.1053,28.5988,128,0,10,Substance Withdrawal Syndrome; Drug Overdose,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PB 006,BUPRENORPHINE,OPIOID,2,8,13,0.1053,70.4579,15,30,359,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,2,8,22,0.0714,0,682,30,23,Cognition Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,2,8,3,0.2222,2.0898,514,30,0,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,2,8,8,0.1429,0,684,30,13,Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,2,8,14,0.1,8.2379,282,30,13,Cognition Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,2,8,6,0.1667,3.8176,427,30,9,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,NM 009,MORPHINE,OPIOID,2,3,26,0.0741,32.2626,115,26,79,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,2,3,24,0.08,5.7715,341,26,49,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,2,3,11,0.1667,6.9005,307,26,6,Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,2,3,22,0.087,0,692,26,23,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,2,3,34,0.0571,2.9703,469,26,36,Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,3,10,0.1818,2.9703,470,26,1,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,2,3,7,0.25,0,694,26,0,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,2,3,32,0.0606,2.5925,497,26,279,Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,2,3,8,0.2222,0,695,26,8,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,2,3,8,0.2222,0,696,26,13,Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,2,3,14,0.1333,0,698,26,13,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,2,3,6,0.2857,2.9703,471,26,9,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,2,3,16,0.1176,5.597,354,26,10,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,2,3,16,0.1176,3.2281,458,26,115,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,NO 003,OXYMORPHONE,OPIOID,2,21,2,0.0952,27.2358,135,236,8,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,2,21,3,0.0909,0.983,587,236,9,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,2,21,3,0.0909,5.4662,363,236,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,2,21,7,0.0769,5.6678,349,236,10,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,2,26,3,0.0741,0.7702,625,79,0,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 005,PHENCYCLIDINE,STIMULANT,2,26,4,0.0714,2.4061,499,79,1,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,2,10,3,0.1818,0.3966,649,73,9,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,2,10,3,0.1818,1.2025,580,73,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,10,10,0.1111,5.4758,360,73,1,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,2,10,7,0.1333,0,704,73,0,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,2,10,7,0.1333,1.7918,532,73,10,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,2,2,24,0.0833,5.7715,342,8,49,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,2,2,22,0.0909,0,706,8,23,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,2,2,34,0.0588,2.9703,472,8,36,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,2,10,0.2,2.9703,473,8,1,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,2,2,25,0.08,,,8,95,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,2,2,41,0.0488,0.3011,664,8,435,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,2,2,17,0.1176,5.6633,352,8,134,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,2,2,16,0.125,3.2281,459,8,115,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PB 006,BUPRENORPHINE,OPIOID,2,10,13,0.0952,51.0197,41,5,359,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,2,10,3,0.1818,0.983,588,5,9,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,2,10,14,0.0909,4.0741,415,5,13,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PP 009,PHENTERMINE,STIMULANT,2,10,12,0.1,4.2374,410,5,7,"Paranoid Disorders; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,2,10,6,0.1429,2.9703,477,5,9,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PA 003,AMFETAMINE,STIMULANT,2,2,29,0.069,6.3344,326,21,255,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PA 004,ALPRAZOLAM,DEPRESSANT,2,2,24,0.0833,7.6944,292,21,49,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,2,2,32,0.0625,4.5666,398,21,158,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PD 006,DIAZEPAM,DEPRESSANT,2,2,34,0.0588,7.4064,297,21,36,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PM 003,MEPROBAMATE,DEPRESSANT,2,2,7,0.2857,0,721,21,0,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PM 005,METAMFETAMINE,STIMULANT,2,2,32,0.0625,15.7594,208,21,279,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PM 016,MIDAZOLAM,DEPRESSANT,2,2,17,0.1176,17.9371,203,21,134,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,2,2,14,0.1429,3.6687,438,21,13,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PP 014,PENTAZOCINE,OPIOID,2,2,11,0.1818,20.1414,197,21,5,Mental Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PC 004,CLOBAZAM,DEPRESSANT,2,29,3,0.0667,3.0445,464,255,9,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,2,24,4,0.0769,5.4362,367,49,1,Learning Disabilities; Schizophrenia,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,2,13,3,0.1429,1.2025,583,359,1,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,2,13,8,0.1053,0,736,359,13,Substance Withdrawal Syndrome; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PP 009,PHENTERMINE,STIMULANT,2,13,12,0.087,0.9477,602,359,7,Depressive Disorder; Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,2,13,16,0.0741,7.0306,304,359,10,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PC 018,CARISOPRODOL,DEPRESSANT,2,11,3,0.1667,1.2025,584,6,1,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,2,11,4,0.1538,0.6699,635,6,1,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,2,11,6,0.1333,2.9703,480,6,9,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PD 002,DEXAMFETAMINE,STIMULANT,2,3,32,0.0606,1.3398,574,9,158,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,3,10,0.1818,0,749,9,1,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,2,3,32,0.0606,1.3398,575,9,279,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PM 011,MDMA,STIMULANT,2,3,26,0.0741,0,753,9,61,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,2,3,17,0.1111,34.9435,108,9,134,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,2,3,8,0.2222,0,757,9,13,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,2,3,14,0.1333,0,760,9,13,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,2,3,11,0.1667,0.3966,652,9,5,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,2,3,16,0.1176,2.6412,493,9,10,Anxiety Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,2,22,7,0.0741,0,765,23,0,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PF 002,FLUNITRAZEPAM,DEPRESSANT,2,3,10,0.1818,4.8726,390,1,1,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,2,3,32,0.0606,4.744,395,1,279,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PM 011,MDMA,STIMULANT,2,3,26,0.0741,5.4323,369,1,61,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,2,3,17,0.1111,5.6035,353,1,134,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,2,3,7,0.25,3.0809,463,1,10,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,2,3,6,0.2857,36.8739,85,1,9,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,2,3,16,0.1176,0.7199,629,1,10,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,2,10,8,0.125,2.6391,496,1,13,Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,2,10,12,0.1,0,800,1,7,Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PM 005,METAMFETAMINE,STIMULANT,2,3,32,0.0606,0,802,0,279,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PM 007,METHYLPHENIDATE,STIMULANT,2,3,41,0.0476,2.3758,502,0,435,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PM 011,MDMA,STIMULANT,2,3,26,0.0741,2.3758,503,0,61,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,2,3,7,0.25,0,803,0,10,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PT 005,TRIAZOLAM,DEPRESSANT,2,3,16,0.1176,0.7702,628,0,10,Consciousness Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,2,25,4,0.0741,,,95,1,"Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,2,7,8,0.1538,35.5341,100,0,13,Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 003,MEPROBAMATE,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,2,7,7,0.1667,0,818,0,10,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,2,26,4,0.0714,45.3047,53,61,1,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,2,17,4,0.1053,15.5265,209,134,1,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,2,8,8,0.1429,35.5341,103,8,13,Psychotic Disorders; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,2,8,14,0.1,5.2781,378,13,13,Learning Disabilities; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,2,8,6,0.1667,35.5341,104,13,9,Somnambulism; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,2,7,6,0.1818,0,855,10,9,Amnesia; Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 005,PHENCYCLIDINE,STIMULANT,PP 008,PHENOBARBITAL,DEPRESSANT,2,4,14,0.125,19.11,198,1,13,Learning Disabilities; Schizophrenia,CTD (direct evidence) + ClinicalTrials.gov
+PP 005,PHENCYCLIDINE,STIMULANT,PP 009,PHENTERMINE,STIMULANT,2,4,12,0.1429,3.5908,442,1,7,"Psychoses, Substance-Induced; Schizophrenia",CTD (direct evidence) + ClinicalTrials.gov
+PP 005,PHENCYCLIDINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,2,4,16,0.1111,5.3044,377,1,10,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PP 005,PHENCYCLIDINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,2,4,16,0.1111,1.5172,567,1,115,"Learning Disabilities; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PP 009,PHENTERMINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,2,12,11,0.0952,0.9477,603,7,5,"Depressive Disorder; Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PP 009,PHENTERMINE,STIMULANT,PT 003,TEMAZEPAM,DEPRESSANT,2,12,6,0.125,2.0573,516,7,9,Depressive Disorder; Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,42,3,0.0227,5.4203,373,481,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 004,COCAINE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,42,1,0.0238,6.4309,324,481,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NH 004,HYDROMORPHONE,OPIOID,1,6,3,0.125,24.0155,161,50,26,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,6,2,0.1429,23.2223,170,50,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,6,3,0.125,34.9435,106,50,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,6,3,0.125,2.0371,518,50,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,1,6,8,0.0769,0,676,50,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NC 005,CODEINE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,6,7,0.0833,2.3514,507,50,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NH 004,HYDROMORPHONE,OPIOID,1,5,3,0.1429,22.4204,180,0,26,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,5,2,0.1667,20.1414,194,0,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,1,5,11,0.0667,13.5906,221,0,6,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,5,3,0.1429,3.981,419,0,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,1,5,10,0.0714,2.9703,466,0,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,5,3,0.1429,0.7702,623,0,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,1,5,8,0.0833,0,680,0,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,5,7,0.0909,0,681,0,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+ND 004,DEXTROPROPOXYPHENE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,1,5,6,0.1,4.31,407,0,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NH 004,HYDROMORPHONE,OPIOID,1,8,3,0.1,32.2626,114,30,26,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,NS 001,SUFENTANIL,OPIOID,1,8,2,0.1111,69.0661,17,30,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,8,3,0.1,0.983,586,30,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PP 009,PHENTERMINE,STIMULANT,1,8,12,0.0526,2.2327,509,30,7,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NF 001,FENTANYL,OPIOID,PP 013,PSILOCYBINE,STIMULANT,1,8,1,0.125,18.142,202,30,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,NO 002,OXYCODONE,OPIOID,1,3,10,0.0833,30.3167,122,26,73,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,NP 001,PETHIDINE,OPIOID,1,3,10,0.0833,22.4204,183,26,5,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,3,2,0.25,26.2668,144,26,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,3,3,0.2,0.3966,647,26,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,1,3,3,0.2,1.2025,579,26,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,3,3,0.2,0,693,26,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,1,3,25,0.037,,,26,95,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,3,7,0.1111,0,697,26,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PP 009,PHENTERMINE,STIMULANT,1,3,12,0.0714,0.9477,594,26,7,Cocaine-Related Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NH 004,HYDROMORPHONE,OPIOID,PP 014,PENTAZOCINE,OPIOID,1,3,11,0.0769,27.2358,134,26,5,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,21,2,0.0455,70.8578,13,236,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,21,3,0.0435,0.7702,624,236,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 005,PHENCYCLIDINE,STIMULANT,1,21,4,0.0417,51.9603,37,236,1,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NM 002,METHADONE,OPIOID,PP 013,PSILOCYBINE,STIMULANT,1,21,1,0.0476,8.6722,267,236,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,NO 003,OXYMORPHONE,OPIOID,1,26,2,0.037,27.2358,136,79,8,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,26,2,0.037,37.6419,80,79,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NM 009,MORPHINE,OPIOID,PP 013,PSILOCYBINE,STIMULANT,1,26,1,0.0385,7.4109,296,79,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,NO 003,OXYMORPHONE,OPIOID,1,10,2,0.0909,27.2358,138,73,8,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,10,2,0.0909,23.2223,172,73,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,10,3,0.0833,0,703,73,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,1,10,8,0.0588,0,705,73,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PP 009,PHENTERMINE,STIMULANT,1,10,12,0.0476,0.9477,598,73,7,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PP 013,PSILOCYBINE,STIMULANT,1,10,1,0.1,3.4756,445,73,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 002,OXYCODONE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,1,10,6,0.0667,3.8176,430,73,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,NP 001,PETHIDINE,OPIOID,1,2,10,0.0909,22.4204,185,8,5,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,1,2,11,0.0833,6.9005,310,8,6,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,2,3,0.25,0.3966,650,8,9,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PD 002,DEXAMFETAMINE,STIMULANT,1,2,32,0.0303,0.9477,599,8,158,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PM 005,METAMFETAMINE,STIMULANT,1,2,32,0.0303,0.6466,636,8,279,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PM 011,MDMA,STIMULANT,1,2,26,0.037,0.3011,665,8,61,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,2,7,0.125,0,711,8,10,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PP 008,PHENOBARBITAL,DEPRESSANT,1,2,14,0.0667,0,712,8,13,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PP 009,PHENTERMINE,STIMULANT,1,2,12,0.0769,0.9477,600,8,7,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PP 014,PENTAZOCINE,OPIOID,1,2,11,0.0833,27.2358,141,8,5,Disorders of Excessive Somnolence,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,1,2,6,0.1429,2.9703,474,8,9,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NO 003,OXYMORPHONE,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,1,2,16,0.0588,5.597,355,8,10,Sleep Initiation and Maintenance Disorders,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,NS 001,SUFENTANIL,OPIOID,1,10,2,0.0909,20.1414,196,5,21,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,10,3,0.0833,0,714,5,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,1,10,8,0.0588,0,717,5,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NP 001,PETHIDINE,OPIOID,PP 005,PHENCYCLIDINE,STIMULANT,1,10,4,0.0769,23.4992,168,5,1,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PB 006,BUPRENORPHINE,OPIOID,1,2,13,0.0714,23.2223,173,21,359,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,1,2,11,0.0833,4.9226,387,21,6,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,2,3,0.25,0.3966,651,21,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PC 005,CLONAZEPAM,DEPRESSANT,1,2,22,0.0435,0,719,21,23,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PC 018,CARISOPRODOL,DEPRESSANT,1,2,3,0.25,1.2025,582,21,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PF 002,FLUNITRAZEPAM,DEPRESSANT,1,2,10,0.0909,3.7175,437,21,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,2,3,0.25,0,720,21,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PL 004,LORAZEPAM,DEPRESSANT,1,2,25,0.0385,,,21,95,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PM 007,METHYLPHENIDATE,STIMULANT,1,2,41,0.0238,0,722,21,435,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PM 011,MDMA,STIMULANT,1,2,26,0.037,5.4604,365,21,61,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PN 002,NITRAZEPAM,DEPRESSANT,1,2,8,0.1111,1.5404,560,21,8,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PO 001,OXAZEPAM,DEPRESSANT,1,2,8,0.1111,0,725,21,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,2,7,0.125,0,726,21,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PT 003,TEMAZEPAM,DEPRESSANT,1,2,6,0.1429,2.177,511,21,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PT 005,TRIAZOLAM,DEPRESSANT,1,2,16,0.0588,3.9878,417,21,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+NS 001,SUFENTANIL,OPIOID,PZ 002,ZOLPIDEM,DEPRESSANT,1,2,16,0.0588,2.0434,517,21,115,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,29,3,0.0323,0,728,255,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 003,AMFETAMINE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,29,1,0.0345,0.8159,618,255,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,24,3,0.0385,1.5404,561,49,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PA 004,ALPRAZOLAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,24,1,0.0417,1.8664,531,49,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PC 004,CLOBAZAM,DEPRESSANT,1,13,3,0.0667,0.983,589,359,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,13,3,0.0667,0,734,359,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PB 006,BUPRENORPHINE,OPIOID,PP 002,PENTOBARBITAL,DEPRESSANT,1,13,7,0.0526,3.3165,455,359,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 003,CHLORDIAZEPOXIDE,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,11,3,0.0769,0,739,6,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PC 018,CARISOPRODOL,DEPRESSANT,1,3,3,0.2,3.9788,421,9,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,3,3,0.2,0,750,9,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,1,3,7,0.1111,0,751,9,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,1,3,8,0.1,0,756,9,8,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,1,3,12,0.0714,1.3398,576,9,7,Anxiety Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 004,CLOBAZAM,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,1,3,6,0.125,8.7886,264,9,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PC 018,CARISOPRODOL,DEPRESSANT,1,22,3,0.0417,0,761,23,1,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,22,3,0.0417,0,763,23,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,1,22,4,0.04,0,772,23,1,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PC 005,CLONAZEPAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,22,1,0.0455,0,774,23,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,3,3,0.2,1.5404,562,1,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,1,3,8,0.1,35.5341,97,1,8,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,1,3,8,0.1,35.5341,98,1,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PC 018,CARISOPRODOL,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,1,3,14,0.0625,1.7918,539,1,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,32,3,0.0294,2.3758,501,158,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PD 002,DEXAMFETAMINE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,32,1,0.0312,6.4911,321,158,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,34,3,0.0278,0,789,36,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PD 006,DIAZEPAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,34,1,0.0294,0,795,36,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PF 002,FLUNITRAZEPAM,DEPRESSANT,PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,1,10,3,0.0833,0,796,1,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PL 004,LORAZEPAM,DEPRESSANT,1,3,25,0.037,,,0,95,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PM 003,MEPROBAMATE,DEPRESSANT,1,3,7,0.1111,1.5404,563,0,0,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PM 016,MIDAZOLAM,DEPRESSANT,1,3,17,0.0526,0.7702,626,0,134,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PN 002,NITRAZEPAM,DEPRESSANT,1,3,8,0.1,1.5404,564,0,8,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PO 001,OXAZEPAM,DEPRESSANT,1,3,8,0.1,1.5404,565,0,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PP 008,PHENOBARBITAL,DEPRESSANT,1,3,14,0.0625,0,804,0,13,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,1,3,11,0.0769,0,806,0,5,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PT 003,TEMAZEPAM,DEPRESSANT,1,3,6,0.125,1.5404,566,0,9,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PG 002,gamma-HYDROXYBUTIRIC ACID,DEPRESSANT,PZ 002,ZOLPIDEM,DEPRESSANT,1,3,16,0.0556,2.86,484,0,115,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PL 004,LORAZEPAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,25,1,0.04,,,95,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 005,METAMFETAMINE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,32,1,0.0312,0.6466,641,279,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 005,PHENCYCLIDINE,STIMULANT,1,41,4,0.0227,43.0223,62,435,1,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PM 007,METHYLPHENIDATE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,41,1,0.0244,5.8445,336,435,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 011,MDMA,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,26,1,0.0385,5.8445,337,61,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PM 016,MIDAZOLAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,17,1,0.0588,10.4152,250,134,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 002,PENTOBARBITAL,DEPRESSANT,1,8,7,0.0714,0,841,8,10,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,1,8,4,0.0909,0.8473,611,8,1,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PN 002,NITRAZEPAM,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,8,1,0.125,0,843,8,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,1,8,4,0.0909,0,846,13,1,Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PO 001,OXAZEPAM,DEPRESSANT,PP 014,PENTAZOCINE,OPIOID,1,8,11,0.0556,0,849,13,5,Substance Withdrawal Syndrome,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PP 005,PHENCYCLIDINE,STIMULANT,1,7,4,0.1,0,851,10,1,Learning Disabilities,CTD (direct evidence) + ClinicalTrials.gov
+PP 002,PENTOBARBITAL,DEPRESSANT,PP 009,PHENTERMINE,STIMULANT,1,7,12,0.0556,0,852,10,7,Anxiety Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 005,PHENCYCLIDINE,STIMULANT,PP 014,PENTAZOCINE,OPIOID,1,4,11,0.0714,24.4201,157,1,5,"Psychoses, Substance-Induced",CTD (direct evidence) + ClinicalTrials.gov
+PP 008,PHENOBARBITAL,DEPRESSANT,PP 013,PSILOCYBINE,STIMULANT,1,14,1,0.0714,0,858,13,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 009,PHENTERMINE,STIMULANT,PP 013,PSILOCYBINE,STIMULANT,1,12,1,0.0833,1.4625,570,7,214,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 013,PSILOCYBINE,STIMULANT,PT 005,TRIAZOLAM,DEPRESSANT,1,1,16,0.0625,23.5003,167,214,10,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov
+PP 013,PSILOCYBINE,STIMULANT,PZ 002,ZOLPIDEM,DEPRESSANT,1,1,16,0.0625,5.174,380,214,115,Cognition Disorders,CTD (direct evidence) + ClinicalTrials.gov

@@ -1,0 +1,127 @@
+"""저장소 전체를 한 번에 재현한다.
+
+    python run_all.py              # 수집(캐시 사용) -> 분석 -> 그림
+    python run_all.py --check      # 입력 파일만 점검하고 끝낸다
+    python run_all.py --analysis   # 수집을 건너뛰고 분석과 그림만
+    python run_all.py --report     # 보고서까지 생성 (Solar Pro4, UPSTAGE_API_KEY 필요)
+    python run_all.py --refresh    # data/raw_cache 를 무시하고 API 를 다시 호출
+
+수집 단계는 data/raw_cache/ 의 원응답을 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않으므로,
+인터넷이 없거나 채점 시점에 외부 API 가 응답하지 않아도 같은 결과가 재현된다.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+COLLECT = [
+    ("c00_substances",     "INCB 대조표에서 분석 대상 46종 선정"),
+    ("c01_pubchem",        "PubChem: 구조 식별자 확인"),
+    ("c02_chembl",         "ChEMBL: 표적 활성"),
+    ("c03_uniprot",        "UniProt: 표적 -> 유전자 표준화"),
+    ("c04_string",         "STRING: 표적의 고신뢰 이웃"),
+    ("c05_reactome",       "Reactome: 표적이 속한 경로"),
+    ("c06_aopwiki",        "AOP-Wiki: 발작 경로의 사건 사슬"),
+    ("c07_ctd",            "CTD: 문헌 큐레이션 유전자·질환"),
+    ("c08_clinicaltrials", "ClinicalTrials.gov: 연구 조건"),
+    ("c09_clinpgx",        "ClinPGx/CPIC: 약물반응 유전자"),
+    ("c10_faers",          "openFDA FAERS: 실제 병용 보고 [검증용]"),
+]
+
+ANALYSIS = [
+    ("e00_db_inventory",        "DB 목록표: 어느 DB가 어느 질문에 답했는가"),
+    ("e01_build_nodes",         "DB 통합 -> 물질 x 노드 표"),
+    ("e02_score_pairs",         "공통 노드 점수, 동점 분석, 순열 검정"),
+    ("e03_faers_validate",      "FAERS 검증과 상호작용 유형 분류"),
+    ("e05_extra_analyses",      "추가 점수: 정신질환, 개인별 차이"),
+    ("e07_sensitivity",         "반례 점검: 약한 연결을 빼면 바뀌는가"),
+    ("e04_figures",             "그림 1-4"),
+    ("e06_figures_validation",  "그림 5-7"),
+]
+
+NEEDED = [
+    "data/source/INCB_PubChem_대조표.xlsx",
+    "data/map_aop_mie_genes.csv",
+    "skill/evidence-report/SKILL.md",
+]
+
+
+def run(path: Path, title: str) -> bool:
+    print(f"\n=== {path.name}  —  {title}")
+    t0 = time.time()
+    r = subprocess.run([sys.executable, str(path)], cwd=ROOT)
+    ok = r.returncode == 0
+    print(f"    {'ok' if ok else 'FAILED'}  ({time.time()-t0:.1f}s)")
+    return ok
+
+
+def check() -> int:
+    print("입력 파일 점검")
+    missing = []
+    for rel in NEEDED:
+        p = ROOT / rel
+        print(f"  {'OK  ' if p.exists() else 'MISS'}  {rel}")
+        if not p.exists():
+            missing.append(rel)
+    cache = list((ROOT / "data" / "raw_cache").glob("*.json"))
+    print(f"  cache: {len(cache)} cached API responses "
+          f"({'offline reproduction possible' if cache else 'network required'})")
+    env = ROOT / ".env"
+    print(f"  .env : {'present' if env.exists() else 'absent (see .env.example)'}")
+    if missing:
+        print(f"\n{len(missing)} 개 입력이 없다.")
+        return 1
+    print("\n입력 점검 통과.")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--analysis", action="store_true")
+    ap.add_argument("--collect", action="store_true")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--refresh", action="store_true",
+                    help="raw_cache 를 무시하고 API 를 다시 호출한다")
+    a = ap.parse_args()
+
+    if a.check:
+        return check()
+    if check() != 0:
+        return 1
+
+    if a.refresh:
+        import shutil
+        c = ROOT / "data" / "raw_cache"
+        if c.exists():
+            shutil.move(str(c), str(c.with_name(f"raw_cache_old_{int(time.time())}")))
+            print("  기존 캐시를 보관하고 새로 내려받는다.")
+
+    failed = []
+    if not a.analysis:
+        for mod, title in COLLECT:
+            if not run(ROOT / "data" / "collect" / f"{mod}.py", title):
+                failed.append(mod)
+    if not a.collect:
+        for mod, title in ANALYSIS:
+            if not run(ROOT / "experiment" / f"{mod}.py", title):
+                failed.append(mod)
+    if a.report:
+        if not run(ROOT / "report" / "build_report.py", "Solar Pro4 로 영문 보고서 생성"):
+            failed.append("build_report")
+
+    print("\n" + "=" * 70)
+    if failed:
+        print(f"FAILED: {', '.join(failed)}")
+        return 1
+    print("완료. 결과는 experiment/tables/, experiment/figures/, report/ 에 있다.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,3 @@
+﻿outcome,same_mechanism_n,same_mechanism_pct,complementary_n,complementary_pct,odds_ratio_same_vs_complementary,fisher_p,test
+antagonism,32/65,49.2,19/98,19.4,4.032,0.0001195,"Fisher exact, two-sided; antiseizure-indication pairs excluded"
+synergy,7/65,10.8,17/98,17.3,0.575,0.2694,"Fisher exact, two-sided; antiseizure-indication pairs excluded"

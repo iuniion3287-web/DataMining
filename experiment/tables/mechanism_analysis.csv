@@ -1,0 +1,7 @@
+﻿group_pair,same_mechanism_class,n_pairs,n_synergy,n_antagonism,pct_synergy,pct_antagonism
+DEPRESSANT-DEPRESSANT,yes,19,1,10,5.3,52.6
+DEPRESSANT-OPIOID,no,55,13,11,23.6,20.0
+DEPRESSANT-STIMULANT,no,20,1,7,5.0,35.0
+OPIOID-OPIOID,yes,41,6,20,14.6,48.8
+OPIOID-STIMULANT,no,23,3,1,13.0,4.3
+STIMULANT-STIMULANT,yes,5,0,2,0.0,40.0

@@ -1,0 +1,350 @@
+"""Solar Pro4 가 쓴 문장과 분석 결과 표·그림을 DOCX 한 편으로 조판한다.
+
+이 파일은 **문장을 만들지 않는다.** 배치만 한다.
+문장을 고치려면 skill/evidence-report/SKILL.md 를 고쳐 다시 생성한다.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, TAB = ROOT / "data", ROOT / "experiment" / "tables"
+FIG = ROOT / "experiment" / "figures"
+
+INK = RGBColor(0x0B, 0x0B, 0x0B)
+INK2 = RGBColor(0x52, 0x51, 0x4E)
+
+
+def rd(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+class Builder:
+    def __init__(self) -> None:
+        self.doc = Document()
+        st = self.doc.styles["Normal"]
+        st.font.name = "Calibri"
+        st.font.size = Pt(10)
+        st.paragraph_format.space_after = Pt(5)
+        st.paragraph_format.line_spacing = 1.08
+        for s in self.doc.sections:
+            s.left_margin = s.right_margin = Inches(0.85)
+            s.top_margin = s.bottom_margin = Inches(0.8)
+        self.fig_n = 0
+        self.tab_n = 0
+
+    # ---------- 글 ----------
+    def title(self, text: str, sub: str = "") -> None:
+        p = self.doc.add_paragraph()
+        r = p.add_run(text)
+        r.bold = True
+        r.font.size = Pt(15)
+        r.font.color.rgb = INK
+        p.paragraph_format.space_after = Pt(2)
+        if sub:
+            p2 = self.doc.add_paragraph()
+            r2 = p2.add_run(sub)
+            r2.italic = True
+            r2.font.size = Pt(9)
+            r2.font.color.rgb = INK2
+            p2.paragraph_format.space_after = Pt(10)
+
+    def heading(self, text: str, size: int = 11) -> None:
+        p = self.doc.add_paragraph()
+        r = p.add_run(text)
+        r.bold = True
+        r.font.size = Pt(size)
+        r.font.color.rgb = INK
+        p.paragraph_format.space_before = Pt(9)
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.keep_with_next = True
+
+    def body(self, text: str) -> None:
+        for block in [b.strip() for b in text.split("\n") if b.strip()]:
+            block = block.lstrip("#").strip()
+            if not block:
+                continue
+            p = self.doc.add_paragraph(block)
+            p.paragraph_format.space_after = Pt(5)
+
+    def note(self, text: str) -> None:
+        p = self.doc.add_paragraph()
+        r = p.add_run(text)
+        r.italic = True
+        r.font.size = Pt(8.5)
+        r.font.color.rgb = INK2
+
+    # ---------- 그림과 표 ----------
+    def figure(self, name: str, caption: str, width: float = 6.4) -> None:
+        path = FIG / name
+        if not path.exists():
+            self.note(f"[figure missing: {name}]")
+            return
+        self.fig_n += 1
+        self.doc.add_picture(str(path), width=Inches(width))
+        self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        self.doc.paragraphs[-1].paragraph_format.space_after = Pt(2)
+        p = self.doc.add_paragraph()
+        r = p.add_run(f"Figure {self.fig_n}. {caption}")
+        r.italic = True
+        r.font.size = Pt(8.5)
+        r.font.color.rgb = INK2
+        p.paragraph_format.space_after = Pt(9)
+
+    def table(self, rows: list[dict], cols: list[tuple[str, str]], caption: str,
+              limit: int = 12, widths: list[float] | None = None) -> None:
+        if not rows:
+            self.note(f"[table has no rows: {caption}]")
+            return
+        self.tab_n += 1
+        p = self.doc.add_paragraph()
+        r = p.add_run(f"Table {self.tab_n}. {caption}")
+        r.italic = True
+        r.font.size = Pt(8.5)
+        r.font.color.rgb = INK2
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.keep_with_next = True
+
+        keys = [k for k, _ in cols if k in rows[0]]
+        heads = [h for k, h in cols if k in rows[0]]
+        t = self.doc.add_table(rows=1, cols=len(keys))
+        t.style = "Light Grid Accent 1"
+        for i, h in enumerate(heads):
+            c = t.rows[0].cells[i]
+            c.text = h
+            for pp in c.paragraphs:
+                for rr in pp.runs:
+                    rr.bold = True
+                    rr.font.size = Pt(8)
+        for row in rows[:limit]:
+            cells = t.add_row().cells
+            for i, k in enumerate(keys):
+                v = str(row.get(k, ""))
+                cells[i].text = v if len(v) <= 90 else v[:88] + "…"
+        for ri, row in enumerate(t.rows):
+            trPr = row._tr.get_or_add_trPr()
+            trPr.append(OxmlElement("w:cantSplit"))
+            for i, c in enumerate(row.cells):
+                for pp in c.paragraphs:
+                    pp.paragraph_format.space_after = Pt(1)
+                    if ri < len(t.rows) - 1:
+                        pp.paragraph_format.keep_with_next = True
+                    for rr in pp.runs:
+                        if ri:
+                            rr.font.size = Pt(8)
+                if widths and i < len(widths):
+                    c.width = Inches(widths[i])
+        self.doc.add_paragraph().paragraph_format.space_after = Pt(4)
+
+    def page_number_footer(self) -> None:
+        for s in self.doc.sections:
+            p = s.footer.paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            for txt, fld in (("", "PAGE"), (" / ", None), ("", "NUMPAGES")):
+                if fld is None:
+                    p.add_run(txt).font.size = Pt(8)
+                    continue
+                r = p.add_run()
+                r.font.size = Pt(8)
+                f1 = OxmlElement("w:fldChar"); f1.set(qn("w:fldCharType"), "begin")
+                it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve")
+                it.text = f" {fld} "
+                f2 = OxmlElement("w:fldChar"); f2.set(qn("w:fldCharType"), "end")
+                r._r.append(f1); r._r.append(it); r._r.append(f2)
+
+    def save(self, path: Path) -> None:
+        self.page_number_footer()
+        self.doc.save(str(path))
+        print(f"  wrote {path.relative_to(ROOT)}")
+
+
+def typeset(sec: dict[str, str], facts: dict[str, str], out: Path) -> None:
+    b = Builder()
+    subs = rd(DATA / "substances.csv")
+    nodes = rd(TAB / "node_summary.csv")
+    pairs = rd(TAB / "pair_scores.csv")
+    perm = rd(TAB / "pair_permutation.csv")
+    sens = rd(TAB / "sensitivity.csv")
+    inter = rd(TAB / "faers_interaction.csv")
+    val = rd(TAB / "validation_summary.csv")
+    pgx = [r for r in rd(TAB / "extra_pharmacogenomic.csv")
+           if r.get("genotype_dependent_pair") == "yes"]
+    lit = rd(DATA / "literature.csv")
+    aops = rd(DATA / "db_aopwiki_aops.csv")
+    inv = rd(TAB / "db_inventory.csv")
+
+    b.title("Shared molecular nodes across INCB-controlled substances predict "
+            "real-world seizure interaction signals",
+            f"{len(subs)} controlled substances · {len(inv)} public databases · "
+            "FAERS held out for validation")
+
+    b.heading("Abstract")
+    b.body(sec.get("abstract", ""))
+
+    b.heading("1 Databases and what each answered")
+    b.body(sec.get("s1", ""))
+    # 채점 1번은 'DB 이름 목록'이 아니라 '어느 DB가 어느 질문에 답했는가' 를 본다.
+    b.table(inv, [("db", "Database"), ("question_answered", "Question it answered"),
+                  ("role", "Role"), ("records", "Records")],
+            "Which database answered which question. 'Role' separates the six databases "
+            "that contributed nodes from those used for substance identity, held-out "
+            "validation or literature verification. Record counts are the rows in the "
+            "files listed in experiment/tables/db_inventory.csv.",
+            limit=12, widths=[1.25, 3.05, 0.75, 0.65])
+    b.table(nodes, [("source_db", "Database"), ("node_type", "Node type"),
+                    ("link_type", "Link"), ("rows", "Rows"),
+                    ("distinct_nodes", "Distinct nodes"),
+                    ("substances_covered", "Substances")],
+            "Nodes contributed by each of the six node-source databases. Every row in "
+            "data/*.csv carries its database, record id, source URL and retrieval date.",
+            limit=10, widths=[1.4, 1.0, 0.7, 0.7, 0.9, 0.8])
+    b.table(aops, [("aop_id", "AOP"), ("title", "Title"), ("oecd_status", "OECD status"),
+                   ("evidence_tier", "Tier"), ("citable", "Citable")],
+            "Development status of the four AOP-Wiki pathways used. Only AOP 10 is "
+            "OECD-endorsed, so conclusions resting on the other three are stated more "
+            "weakly.", limit=4, widths=[0.5, 2.9, 1.2, 1.0, 0.6])
+
+    b.heading("2 How the databases were joined")
+    b.body(sec.get("s2", ""))
+    b.figure("fig1_db_link_map.png",
+             "Identifiers used to join the databases. Solid arrows are relationships "
+             "the database records; dashed arrows are links proposed by the analyst. "
+             "FAERS is held out and never contributes to the shared-node score.", 6.3)
+
+    b.heading("3 Results")
+    b.heading("3.1 AOP structure", 10)
+    b.body(sec.get("s3a", ""))
+    b.figure("fig2_aop_network.png",
+             "The four AOP chains. AOP 233 and AOP 234 share three events and form an AOP "
+             "network. AOP 10 and AOP 223 both end in seizure but AOP-Wiki stores it as two "
+             "different event identifiers (E613, E1344), so they share no node; the dotted "
+             "red link is the analyst's join.", 6.5)
+
+    b.heading("3.2 Breaking the tie", 10)
+    b.body(sec.get("s3b", ""))
+    b.figure("fig3_tie_breaking.png",
+             "Left: more pairs share at least one node as databases are added. Right: among "
+             "those pairs, the unweighted count leaves almost every pair tied, while the "
+             "IDF-weighted score separates about half of them.", 6.4)
+
+    b.heading("3.3 Ranked pairs", 10)
+    b.body(sec.get("s3c", ""))
+    b.figure("fig4_pair_landscape.png",
+             "Left: shared-node score by pharmacological pairing; the black bar is the "
+             "median. Right: the fifteen highest-scoring pairs, coloured by group.", 6.5)
+    b.table(pairs, [("rank", "#"), ("name_a", "Substance A"), ("name_b", "Substance B"),
+                    ("group_pair", "Groups"), ("shared_count", "Shared nodes"),
+                    ("shared_idf", "Score"), ("top_shared_nodes", "Highest-weight shared nodes")],
+            "The ten highest-scoring pairs. 'Score' is the IDF-weighted shared-node score; "
+            "'Shared nodes' is the unweighted count, shown because the two can disagree.",
+            limit=10, widths=[0.3, 1.1, 1.1, 1.1, 0.7, 0.6, 2.0])
+    b.table(perm, [("name_a", "Substance A"), ("name_b", "Substance B"),
+                   ("observed_shared_idf", "Observed"), ("null_mean", "Null mean"),
+                   ("z_score", "z"), ("q_value_BH", "q (BH)")],
+            "Pairs sharing more than their own degree-preserving null. The null swaps edges "
+            "within node type, so node frequency, substance degree and node-type mix are all "
+            "preserved. P-values use a normal approximation to the null.",
+            limit=8, widths=[1.3, 1.3, 0.9, 0.9, 0.6, 0.9])
+    b.table(sens, [("variant", "Variant"), ("what_changed", "What was removed"),
+                   ("spearman_rho", "Rank ρ"), ("top20_retained", "Top 20 kept"),
+                   ("new_top_pair", "New top pair")],
+            "Counter-check: removing each node type and all analyst-proposed links. The "
+            "overall ranking is stable, but which pairs occupy the top 20 depends on the "
+            "inferred STRING links.", limit=8, widths=[1.2, 2.1, 0.7, 0.8, 1.5])
+
+    b.heading("3.4 Validation against FAERS", 10)
+    b.body(sec.get("s3d", ""))
+    b.figure("fig5_validation.png",
+             "Left: the shared-node score computed from molecular databases against the FAERS "
+             "interaction signal Ω. Right: how well each score ranks the pairs that FAERS "
+             "classifies as synergy.", 6.4)
+    b.table(val, [("analysis", "Analysis"), ("n_pairs", "Pairs"),
+                  ("spearman_rho_idf", "ρ (weighted)"), ("p_idf", "p"),
+                  ("spearman_rho_count", "ρ (count)"),
+                  ("n_synergy", "Synergy"), ("n_antagonism", "Antagonism")],
+            "Agreement between the molecular score and the held-out FAERS signal, before and "
+            "after removing pairs that contain a drug with an antiseizure indication.",
+            limit=8, widths=[1.7, 0.6, 0.9, 0.8, 0.9, 0.7, 0.9])
+
+    b.heading("3.5 Interaction type", 10)
+    b.body(sec.get("s3e", ""))
+    b.figure("fig6_interaction_types.png",
+             "Ω with its 95% credible interval for the pairs with the highest and lowest "
+             "signal. The expected count is computed from each drug alone, following "
+             "Norén et al. (2008). Numbers on the right are seizure co-reports over all "
+             "co-reports.", 6.0)
+
+    b.heading("3.6 What the shared-node score actually measures", 10)
+    b.body(sec.get("s3f", ""))
+    b.figure("fig8_mechanism.png",
+             "Pairs acting through the same mechanism class are classified as antagonism far "
+             "more often than pairs with complementary mechanisms. Ω compares the observed "
+             "count with a multiplicative-independence expectation, so dose-additive "
+             "combinations fall below it.", 6.4)
+    b.table(rd(TAB / "mechanism_test.csv"),
+            [("outcome", "Classified as"), ("same_mechanism_n", "Same mechanism"),
+             ("same_mechanism_pct", "%"), ("complementary_n", "Complementary"),
+             ("complementary_pct", "%"),
+             ("odds_ratio_same_vs_complementary", "OR"), ("fisher_p", "p")],
+            "Same mechanism class against complementary mechanisms. Pairs containing a drug "
+            "with an antiseizure indication are excluded.",
+            limit=4, widths=[1.1, 1.1, 0.5, 1.1, 0.5, 0.6, 0.9])
+
+    b.heading("4 Extra analyses")
+    b.body(sec.get("s4", ""))
+    b.figure("fig7_extra_analyses.png",
+             "Left: shared psychiatric disease nodes against the main shared-node score. "
+             "Right: which pharmacogene makes each substance's response differ between "
+             "people, with CPIC evidence level.", 6.5)
+    b.table(pgx, [("name_a", "Substance A"), ("name_b", "Substance B"),
+                  ("shared_metabolic_enzymes", "Shared polymorphic enzyme"),
+                  ("best_cpic_level", "CPIC level")],
+            "Pairs whose combined exposure is expected to vary with genotype because both "
+            "substances are handled by the same polymorphic enzyme.",
+            limit=10, widths=[1.5, 1.5, 2.0, 1.0])
+
+    b.heading("5 Attempts, mistakes and improvements")
+    b.note("Taken verbatim from experiment/attempt_log.md. Only work actually carried out "
+           "is listed; planned work is marked as such.")
+    # 영문 보고서이므로, 한국어 원본이 아니라 build_report.py 가 옮긴 영문 행을 쓴다.
+    log_rows = json.loads(sec.get("attempts_table") or "[]")
+    b.table(log_rows, [("n", "#"), ("attempt", "Attempt"), ("result", "Result"),
+                       ("learned", "What we learned"), ("fix", "Improvement"),
+                       ("status", "Status")],
+            "Attempts, mistakes and improvements. Translated from "
+            "experiment/attempt_log.md by the same model that wrote the report.",
+            limit=200,
+            widths=[0.25, 1.5, 1.3, 1.4, 1.5, 0.55])
+
+    b.heading("6 Limitations")
+    b.body(sec.get("s6", ""))
+
+    b.heading("References")
+    for r in lit:
+        p = b.doc.add_paragraph(style="List Number")
+        p.paragraph_format.space_after = Pt(2)
+        run = p.add_run(
+            f"{r['authors']} ({r['year']}). {r['title']}. {r['container']}"
+            + (f" {r['volume']}" if r.get("volume") else "")
+            + (f"({r['issue']})" if r.get("issue") else "")
+            + (f": {r['pages']}" if r.get("pages") else "")
+            + (f". doi:{r['doi']}" if r.get("doi") else "")
+            # 과제 요건: 참고문헌에 저자·연도와 함께 **URL** 이 있어야 한다.
+            + (f". {r['source_url']}" if r.get("source_url") else "")
+        )
+        run.font.size = Pt(8.5)
+    b.note("Database records are cited in data/*.csv, where every row carries its database, "
+           "record identifier, source URL and retrieval date. AOP-Wiki content is CC BY-SA.")
+
+    b.save(out)

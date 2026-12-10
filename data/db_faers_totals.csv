@@ -1,0 +1,2 @@
+﻿n_reports_total,n_reports_with_seizure_event,seizure_meddra_pts,drug_field,db,record_id,source_url,retrieved
+21054159,229184,Seizure; Generalised tonic-clonic seizure; Status epilepticus; Partial seizures; Seizure cluster; Myoclonic epilepsy; Epilepsy; Convulsion,patient.drug.openfda.generic_name  (not .exact: includes salt and combination forms),openFDA FAERS (drug/event),aggregate,https://open.fda.gov/apis/drug/event/,2026-12-09

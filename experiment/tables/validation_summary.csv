@@ -1,0 +1,8 @@
+﻿analysis,subset,n_pairs,spearman_rho_idf,p_idf,spearman_rho_count,p_count,auc_idf,auc_count,n_synergy,n_antagonism
+all usable pairs,every pair with >=3 co-reported seizure cases,263,0.0297,0.632,0.0897,0.147,0.5837,0.6323,24,133
+excluding antiseizure drugs,pairs where neither substance has an approved antiseizure indication,163,-0.1983,0.0112,-0.1788,0.0224,0.5009,0.5318,24,51
+  within DEPRESSANT-DEPRESSANT,antiseizure drugs excluded,19,0.0874,0.722,0.0889,0.717,0.3333,0.3333,1,10
+  within DEPRESSANT-OPIOID,antiseizure drugs excluded,55,0.081,0.557,0.1397,0.309,0.5201,0.5678,13,11
+  within DEPRESSANT-STIMULANT,antiseizure drugs excluded,20,-0.0554,0.817,-0.2152,0.362,0.8947,0.6842,1,7
+  within OPIOID-OPIOID,antiseizure drugs excluded,41,-0.239,0.132,-0.2258,0.156,0.3048,0.2857,6,20
+  within OPIOID-STIMULANT,antiseizure drugs excluded,23,-0.0699,0.751,0.0325,0.883,0.5333,0.55,3,1

@@ -1,0 +1,9 @@
+﻿variant,what_changed,pairs_compared,spearman_rho,top20_retained,new_top_pair
+full model,"all six node types, observed + inferred",861,1.0,20/20,FENTANYL + METHADONE
+without TARGET,node type TARGET removed,861,0.9993,20/20,FENTANYL + METHADONE
+without CTD_GENE,node type CTD_GENE removed,741,0.9079,15/20,FENTANYL + METHADONE
+without PATHWAY,node type PATHWAY removed,861,0.9845,19/20,COCAINE + PHENOBARBITAL
+without STRING_NB,node type STRING_NB removed,861,0.8903,11/20,COCAINE + PHENOBARBITAL
+without AOP_EVENT,node type AOP_EVENT removed,861,1.0,20/20,FENTANYL + METHADONE
+without PHARMGENE,node type PHARMGENE removed,861,0.9972,20/20,FENTANYL + METHADONE
+observed links only,"all analyst-proposed links removed (STRING neighbours, AOP event mapping)",861,0.8894,10/20,COCAINE + PHENOBARBITAL
