@@ -151,6 +151,40 @@ Shared-node score measures mechanistic similarity, not synergy. Omega compares t
 | synergy | 7/65 | 10.8 | 17/98 | 17.3 | 0.575 | 0.2694 |
 External checks: the pairs classified as synergy include opioid plus CNS depressant combinations, which carry regulatory co-prescribing warnings. The antagonism list includes morphine with buprenorphine, where buprenorphine is a partial agonist that competitively antagonises full agonists at the mu opioid receptor.
 
+## final_combinations
+Final combinations put forward: the 24 pairs classified as synergy in the primary set (>=3 co-reported seizure cases, no antiseizure drug). 'rank' is the pair's position in the molecular shared-node ranking of 861 pairs, so a high rank number means the molecular score did NOT flag the pair.
+| pair | group_pair | omega | omega_025 | n_AB_event | shared_idf | rank | shared_metabolic_enzymes | best_cpic_level |
+|---|---|---|---|---|---|---|---|---|
+| COCAINE + ZOLPIDEM | DEPRESSANT-STIMULANT | 2.4761 | 0.9486 | 5 | 3.0809 | 462 | none |  |
+| CODEINE + CHLORDIAZEPOXIDE | DEPRESSANT-OPIOID | 2.353 | 0.6162 | 4 | 5.7158 | 345 | none |  |
+| CODEINE + BUPRENORPHINE | OPIOID-OPIOID | 1.6214 | 1.4917 | 497 | 26.8842 | 142 |  | C |
+| CODEINE + HYDROMORPHONE | OPIOID-OPIOID | 1.465 | 1.1314 | 80 | 24.0155 | 161 |  | C |
+| FENTANYL + OXYMORPHONE | OPIOID-OPIOID | 1.32 | 0.3898 | 12 | 27.2358 | 132 | none |  |
+| HYDROCODONE + gamma-HYDROXYBUTIRIC ACID | DEPRESSANT-OPIOID | 1.1358 | 0.5279 | 26 | 1.5404 | 558 | none |  |
+| METHADONE + DEXAMFETAMINE | OPIOID-STIMULANT | 1.1208 | 0.2311 | 13 | 4.4735 | 399 | none |  |
+| HYDROMORPHONE + ZOLPIDEM | DEPRESSANT-OPIOID | 1.07 | 0.671 | 57 | 3.2281 | 458 | none |  |
+| OXYCODONE + CODEINE | OPIOID-OPIOID | 1.04 | 0.9149 | 533 | 29.902 | 125 | CYP2D6 | A |
+| HYDROCODONE + CARISOPRODOL | DEPRESSANT-OPIOID | 0.9914 | 0.4737 | 35 | 38.0764 | 77 | none |  |
+| HYDROMORPHONE + CARISOPRODOL | DEPRESSANT-OPIOID | 0.9032 | 0.3193 | 28 | 1.2025 | 579 | none |  |
+| HYDROCODONE + ZOLPIDEM | DEPRESSANT-OPIOID | 0.9002 | 0.453 | 46 | 37.5775 | 81 | none |  |
+| OXYCODONE + AMFETAMINE | OPIOID-STIMULANT | 0.8448 | 0.5416 | 96 | 6.3211 | 327 | CYP2D6 | C |
+| METHADONE + ZOLPIDEM | DEPRESSANT-OPIOID | 0.816 | 0.4206 | 58 | 4.7452 | 394 | none |  |
+| OXYCODONE + DEXAMFETAMINE | OPIOID-STIMULANT | 0.7941 | 0.4729 | 86 | 0.9477 | 597 | none |  |
+| BUPRENORPHINE + CARISOPRODOL | DEPRESSANT-OPIOID | 0.7864 | 0.1515 | 24 | 1.2025 | 583 | none |  |
+| MORPHINE + gamma-HYDROXYBUTIRIC ACID | DEPRESSANT-OPIOID | 0.7444 | 0.1095 | 24 | 0.7702 | 625 | none |  |
+| HYDROCODONE + ALPRAZOLAM | DEPRESSANT-OPIOID | 0.6512 | 0.2905 | 69 | 41.3056 | 70 | none |  |
+| BUPRENORPHINE + ALPRAZOLAM | DEPRESSANT-OPIOID | 0.6422 | 0.3747 | 122 | 6.6188 | 317 | none |  |
+| BUPRENORPHINE + ZOLPIDEM | DEPRESSANT-OPIOID | 0.6373 | 0.2049 | 49 | 4.0753 | 413 | none |  |
+| OXAZEPAM + ZOLPIDEM | DEPRESSANT-DEPRESSANT | 0.5206 | 0.1252 | 58 | 35.5341 | 105 | none |  |
+| FENTANYL + HYDROCODONE | OPIOID-OPIOID | 0.4372 | 0.0418 | 58 | 24.6019 | 153 |  | C |
+| OXYCODONE + CARISOPRODOL | DEPRESSANT-OPIOID | 0.2843 | 0.0245 | 129 | 1.2025 | 580 | none |  |
+| OXYCODONE + BUPRENORPHINE | OPIOID-OPIOID | 0.2126 | 0.1127 | 828 | 32.5991 | 113 |  | C |
+Why synergy is plausible for these pairs, in order of evidence strength:
+(1) Complementary mechanism. Opioid plus CNS-depressant pairs combine respiratory and central depression through different receptors, so the combined effect exceeds the multiplicative-independence expectation. These combinations carry regulatory co-prescribing warnings.
+(2) Shared metabolism. Where the table names a shared enzyme, both substances compete for the same polymorphic enzyme, so exposure to one can rise when the other is present. CPIC level A is the strongest evidence tier in that column.
+(3) Narrow credible interval with many co-reported events. A pair with hundreds of events and an interval well above 0 rests on more reports than a pair with a wide interval.
+State the limit: these are reporting-level signals, not incidence or causation, and a high molecular rank is not required for a pair to appear here.
+
 ## confounding
 Confounding by indication: 8 of the substances have an approved antiseizure indication, so they are given to people who already have seizures. Their single-drug seizure reporting rate is high by indication, not by adverse effect (clobazam 30.6%, phenobarbital 19.4%, midazolam 10.3%). Pairs containing them are excluded from the primary analysis.
 | incb_name | role | basis |

@@ -1,0 +1,188 @@
+{
+  "model": "solar-mini-4-5",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "generated": "2026-12-10",
+  "temperature": 0.2,
+  "frequency_penalty": 0.0,
+  "max_tokens": 3000,
+  "sections": [
+    {
+      "section": "Abstract",
+      "target_words": 120,
+      "returned_words": 130,
+      "long_paragraphs_before_reflow": 1,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [
+        "Twelve"
+      ],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "scope",
+        "db_inventory",
+        "aop_network",
+        "permutation",
+        "validation",
+        "interaction_counts"
+      ]
+    },
+    {
+      "section": "1 Databases and what each answered",
+      "target_words": 200,
+      "returned_words": 188,
+      "long_paragraphs_before_reflow": 1,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [
+        "Twelve"
+      ],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "scope",
+        "db_inventory",
+        "aop_status",
+        "faers_scope"
+      ]
+    },
+    {
+      "section": "2 How the databases were joined",
+      "target_words": 240,
+      "returned_words": 235,
+      "long_paragraphs_before_reflow": 3,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [
+        "Twelve"
+      ],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "db_inventory",
+        "aop_network",
+        "scope"
+      ]
+    },
+    {
+      "section": "3.1 AOP structure",
+      "target_words": 200,
+      "returned_words": 133,
+      "long_paragraphs_before_reflow": 1,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "aop_status",
+        "aop_network"
+      ]
+    },
+    {
+      "section": "3.2 Breaking the tie",
+      "target_words": 220,
+      "returned_words": 144,
+      "long_paragraphs_before_reflow": 1,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "ties"
+      ]
+    },
+    {
+      "section": "3.3 Ranked pairs",
+      "target_words": 190,
+      "returned_words": 212,
+      "long_paragraphs_before_reflow": 0,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "top_pairs",
+        "permutation",
+        "sensitivity"
+      ]
+    },
+    {
+      "section": "3.4 Validation against FAERS",
+      "target_words": 190,
+      "returned_words": 102,
+      "long_paragraphs_before_reflow": 0,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "faers_scope",
+        "validation"
+      ]
+    },
+    {
+      "section": "3.5 Interaction type",
+      "target_words": 170,
+      "returned_words": 158,
+      "long_paragraphs_before_reflow": 0,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "interaction_counts",
+        "interaction_top"
+      ]
+    },
+    {
+      "section": "3.6 What the shared-node score actually measures",
+      "target_words": 320,
+      "returned_words": 359,
+      "long_paragraphs_before_reflow": 2,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "mechanism",
+        "validation",
+        "interaction_counts"
+      ]
+    },
+    {
+      "section": "3.7 Final combinations and why synergy is plausible",
+      "target_words": 230,
+      "returned_words": 171,
+      "long_paragraphs_before_reflow": 0,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "final_combinations",
+        "mechanism"
+      ]
+    },
+    {
+      "section": "4 Extra analyses",
+      "target_words": 180,
+      "returned_words": 94,
+      "long_paragraphs_before_reflow": 0,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "extra_psychiatric",
+        "extra_pharmacogenomic"
+      ]
+    },
+    {
+      "section": "6 Limitations",
+      "target_words": 280,
+      "returned_words": 262,
+      "long_paragraphs_before_reflow": 5,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "sensitivity",
+        "faers_scope",
+        "aop_status",
+        "aop_network",
+        "confounding"
+      ]
+    }
+  ],
+  "attempt_rows": {
+    "source": 30,
+    "translated": 30,
+    "korean_chars_left": 7
+  }
+}

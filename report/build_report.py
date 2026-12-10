@@ -487,9 +487,15 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
 
 
 def main() -> int:
+    global MODEL
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="API 없이 사실 묶음만 출력")
+    # 과제 공지(12/10): Solar Mini 4.5 로 작성해도 된다. 모델을 바꿔 돌려 보고
+    # 지침 준수가 어떻게 달라지는지 비교할 수 있게 둔다.
+    ap.add_argument("--model", default=MODEL, help="예: solar-mini-4-5")
+    ap.add_argument("--tag", default="", help="산출물 이름 뒤에 붙일 꼬리표 (예: _mini)")
     a = ap.parse_args()
+    MODEL = a.model
 
     facts = build_facts()
     skill = SKILL.read_text(encoding="utf-8")
@@ -550,7 +556,7 @@ def main() -> int:
                 f"Target length: about {words} words. Do not exceed it.\n"
                 f"Write prose only — the tables and figures are placed by the build script.\n\n"
                 f"=== FACTS YOU MAY USE ===\n{ctx}")
-        print(f"  Solar Pro4 -> {heading} ...", end=" ", flush=True)
+        print(f"  {MODEL} -> {heading} ...", end=" ", flush=True)
         txt = call_solar(system, user, key)
         # 모델이 절 제목을 한 줄 더 붙이는 경우가 있다. 조판에서 제목은 따로 넣는다.
         first, _, rest = txt.partition("\n")
@@ -574,7 +580,7 @@ def main() -> int:
 
     # 시도 기록표는 한국어로 쓰고 보고서에 넣을 때만 영문으로 옮긴다.
     src = parse_attempt_log((ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8"))
-    print(f"  Solar Pro4 -> attempt log ({len(src)} rows) ...", end=" ", flush=True)
+    print(f"  {MODEL} -> attempt log ({len(src)} rows) ...", end=" ", flush=True)
     attempts_en = translate_attempts(src, key)
     written["attempts_table"] = json.dumps(attempts_en, ensure_ascii=False)
     import re as _re
@@ -583,14 +589,14 @@ def main() -> int:
                            "korean_chars_left": left}
     print(f"{len(attempts_en)} rows, 한글 {left}자 남음")
 
-    (OUT / "sections.json").write_text(json.dumps(written, ensure_ascii=False, indent=2),
+    (OUT / f"sections{a.tag}.json").write_text(json.dumps(written, ensure_ascii=False, indent=2),
                                        encoding="utf-8")
-    (OUT / "generation_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2),
+    (OUT / f"generation_log{a.tag}.json").write_text(json.dumps(log, ensure_ascii=False, indent=2),
                                              encoding="utf-8")
     print(f"  wrote report/sections.json and report/generation_log.json")
 
     from typeset import typeset          # noqa: E402
-    typeset(written, facts, OUT / "report.docx")
+    typeset(written, facts, OUT / f"report{a.tag}.docx", log)
     return 0
 
 
