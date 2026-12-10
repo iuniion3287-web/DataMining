@@ -1,0 +1,4 @@
+﻿correction,n_pairs,n_synergy,n_antagonism,n_not_distinguishable,same_antagonism,same_n,same_pct,diff_antagonism,diff_n,diff_pct,odds_ratio,fisher_p
+uncorrected 95% interval,163,24,51,88,32,65,49.2,19,98,19.4,4.032,0.000119
+Benjamini-Hochberg q<0.05,163,21,48,94,30,65,46.2,18,98,18.4,3.81,0.000203
+Bonferroni-adjusted interval,163,11,34,118,24,65,36.9,10,98,10.2,5.151,6.07e-05

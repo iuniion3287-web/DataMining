@@ -131,7 +131,15 @@ class Builder:
             cells = t.add_row().cells
             for i, k in enumerate(keys):
                 v = str(row.get(k, ""))
-                cells[i].text = v if len(v) <= 90 else v[:88] + "…"
+                # 길면 줄이되 **낱말 가운데를 자르지 않는다.**
+                # 예전에는 'hydrocodone' 이 'hydrocodon…' 으로 잘려 물질명 철자
+                # 점검에 오타로 걸렸다. 줄인 표시는 남기고 경계에서만 끊는다.
+                if len(v) <= 90:
+                    cells[i].text = v
+                else:
+                    cut = v[:88]
+                    sp = cut.rfind(" ")
+                    cells[i].text = (cut[:sp] if sp > 50 else cut).rstrip(" ,;") + " …"
         for ri, row in enumerate(t.rows):
             trPr = row._tr.get_or_add_trPr()
             trPr.append(OxmlElement("w:cantSplit"))
@@ -318,6 +326,16 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "Norén et al. (2008). Numbers on the right are seizure co-reports over all "
              "co-reports.", 6.0)
 
+    b.table(rd(TAB / "multiplicity_summary.csv"),
+            [("correction", "Correction"), ("n_synergy", "Synergy"),
+             ("n_antagonism", "Antagonism"), ("n_not_distinguishable", "Not disting."),
+             ("odds_ratio", "Mechanism OR"), ("fisher_p", "p")],
+            "Interaction type under three levels of multiple-comparison control on the same "
+            "163 pairs. Judging 163 pairs against their own 95% intervals would produce "
+            "about 8.2 false positives by chance alone, so the corrected counts are the "
+            "main result. The mechanism finding holds under all three.",
+            limit=3, widths=[1.9, 0.65, 0.8, 0.8, 0.85, 0.75])
+
     b.heading("3.6 What the shared-node score actually measures", 10)
     b.body(sec.get("s3f", ""))
     b.figure("fig8_mechanism.png",
@@ -357,6 +375,8 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                 and r.get("pair_has_antiseizure_drug") == "no"]
     syn_rows.sort(key=lambda r: -float(r.get("omega") or 0))
     pgx_all = rd(TAB / "extra_pharmacogenomic.csv")
+    mult_by = {frozenset((r["name_a"], r["name_b"])): r
+               for r in rd(TAB / "interaction_multiplicity.csv")}
     rank_by = {frozenset((r["name_a"], r["name_b"])): r for r in rd(TAB / "pair_scores.csv")}
     enz_by = {frozenset((r["name_a"], r["name_b"])): r for r in pgx_all}
     out_rows = []
@@ -369,16 +389,21 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "n_AB_event": r["n_AB_event"],
             "rank": rank_by.get(k, {}).get("rank", "-"),
             "enz": enz_by.get(k, {}).get("shared_metabolic_enzymes", "") or "-",
+            "q": mult_by.get(k, {}).get("q_value_BH", "-"),
+            "keeps": "yes" if mult_by.get(k, {}).get("type_BH") == "synergy" else "no",
         })
-    b.table(out_rows, [("pair", "Combination"), ("group_pair", "Pharmacological pairing"),
+    b.table(out_rows, [("pair", "Combination"), ("group_pair", "Pairing"),
                        ("omega", "Ω"), ("ci", "95% interval"),
-                       ("n_AB_event", "Co-reported seizures"),
-                       ("rank", "Molecular rank"), ("enz", "Shared enzyme")],
+                       ("n_AB_event", "Co-reports"), ("q", "q (BH)"),
+                       ("keeps", "Survives"), ("rank", "Mol. rank"),
+                       ("enz", "Shared enzyme")],
             "Combinations put forward: every pair classified as synergy in the primary set. "
-            "'Molecular rank' is the pair's position among 861 pairs on the shared-node "
-            "score, shown because a synergy signal does not require a high molecular rank. "
-            "'Shared enzyme' marks pairs that compete for the same polymorphic enzyme.",
-            limit=24, widths=[1.75, 1.2, 0.5, 0.95, 0.75, 0.6, 0.75])
+            "'q (BH)' is the Benjamini-Hochberg corrected posterior tail probability and "
+            "'Survives' says whether the pair is still synergy after that correction, so "
+            "each row can be judged on its own. 'Mol. rank' is the pair's position among "
+            "861 pairs on the shared-node score, shown because a synergy signal does not "
+            "require a high molecular rank.",
+            limit=24, widths=[1.65, 1.0, 0.45, 0.9, 0.55, 0.6, 0.5, 0.5, 0.65])
 
     b.heading("4 Extra analyses")
     b.body(sec.get("s4", ""))

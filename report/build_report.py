@@ -247,6 +247,34 @@ def build_facts() -> dict[str, str]:
         "State the limit: these are reporting-level signals, not incidence or causation, and "
         "a high molecular rank is not required for a pair to appear here.")
 
+    # 약점 보강 3: 유형 분류에 다중비교 보정이 없었다. 163쌍을 각각 95% 구간으로
+    # 판정하면 참값이 모두 0이어도 기대 거짓양성이 8.2쌍 나온다.
+    mult = rd(TAB / "multiplicity_summary.csv")
+    mrows = rd(TAB / "interaction_multiplicity.csv")
+    syn_keep = [r for r in mrows
+                if r["type_uncorrected"] == "synergy" and r["type_BH"] == "synergy"]
+    syn_lost = [r for r in mrows
+                if r["type_uncorrected"] == "synergy" and r["type_BH"] != "synergy"]
+    f["multiplicity"] = (
+        "Multiple comparisons. The permutation test was Benjamini-Hochberg corrected, but "
+        "the interaction-type classification was not: each of 163 pairs was judged against "
+        "its own 95% credible interval. If every true value were 0, about 8.2 pairs would "
+        "fall outside their interval by chance. The classification was therefore repeated "
+        "with two corrections. A posterior tail probability was computed for each pair from "
+        "the Gamma posterior and corrected by Benjamini-Hochberg; a Bonferroni interval "
+        "narrowing both tails to 0.025/163 was computed as the stricter alternative.\n"
+        + table_md(mult, ["correction", "n_synergy", "n_antagonism",
+                          "n_not_distinguishable", "odds_ratio", "fisher_p"], 3) + "\n"
+        f"Of the {len(syn_keep) + len(syn_lost)} pairs classified as synergy without "
+        f"correction, {len(syn_keep)} remain synergy after Benjamini-Hochberg and "
+        f"{len(syn_lost)} fall out. The pairs that fall out are "
+        + "; ".join(f"{r['name_a']} + {r['name_b']} (q {r['q_value_BH']})"
+                    for r in syn_lost) + ". "
+        "The mechanism result holds under all three: the odds ratio moves from 4.032 "
+        "uncorrected to 3.81 under Benjamini-Hochberg and 5.151 under Bonferroni, with the "
+        "Fisher p below 0.001 in every case. Report the corrected counts as the main result "
+        "and say plainly how many pairs the correction removed.")
+
     # 약점 보강 1: AOP 가 결과에 기여하지 않던 문제. 닿는 방식을 등급으로 나눴다.
     reach = rd(TAB / "aop_reach.csv")
     ev_cov: dict[str, dict] = {}
@@ -323,11 +351,12 @@ SECTIONS = [
     ("s3b", "3.2 Breaking the tie", 220, ["ties"]),
     ("s3c", "3.3 Ranked pairs", 190, ["top_pairs", "permutation", "sensitivity"]),
     ("s3d", "3.4 Validation against FAERS", 190, ["faers_scope", "validation"]),
-    ("s3e", "3.5 Interaction type", 170, ["interaction_counts", "interaction_top"]),
+    ("s3e", "3.5 Interaction type and multiple comparisons", 230,
+     ["interaction_counts", "interaction_top", "multiplicity"]),
     ("s3f", "3.6 What the shared-node score actually measures", 300,
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
-     ["final_combinations", "mechanism"]),
+     ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
     ("s6", "6 Limitations", 280,
      ["sensitivity", "faers_scope", "aop_status", "aop_network", "confounding"]),

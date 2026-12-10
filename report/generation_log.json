@@ -9,7 +9,7 @@
     {
       "section": "Abstract",
       "target_words": 120,
-      "returned_words": 137,
+      "returned_words": 107,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -26,15 +26,12 @@
     {
       "section": "1 Databases and what each answered",
       "target_words": 200,
-      "returned_words": 202,
+      "returned_words": 169,
       "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [
-        "Eighteen",
         "Forty",
-        "Fourteen",
         "Twelve",
-        "forty",
         "hundred",
         "twenty"
       ],
@@ -49,8 +46,8 @@
     {
       "section": "2 How the databases were joined",
       "target_words": 240,
-      "returned_words": 261,
-      "long_paragraphs_before_reflow": 4,
+      "returned_words": 274,
+      "long_paragraphs_before_reflow": 5,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -63,7 +60,7 @@
     {
       "section": "3.1 AOP structure and how substances reach it",
       "target_words": 250,
-      "returned_words": 213,
+      "returned_words": 347,
       "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -77,7 +74,7 @@
     {
       "section": "3.2 Breaking the tie",
       "target_words": 220,
-      "returned_words": 149,
+      "returned_words": 205,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -89,7 +86,7 @@
     {
       "section": "3.3 Ranked pairs",
       "target_words": 190,
-      "returned_words": 605,
+      "returned_words": 179,
       "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -103,7 +100,7 @@
     {
       "section": "3.4 Validation against FAERS",
       "target_words": 190,
-      "returned_words": 138,
+      "returned_words": 161,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -114,23 +111,24 @@
       ]
     },
     {
-      "section": "3.5 Interaction type",
-      "target_words": 170,
-      "returned_words": 136,
-      "long_paragraphs_before_reflow": 2,
+      "section": "3.5 Interaction type and multiple comparisons",
+      "target_words": 230,
+      "returned_words": 295,
+      "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
       "facts_used": [
         "interaction_counts",
-        "interaction_top"
+        "interaction_top",
+        "multiplicity"
       ]
     },
     {
       "section": "3.6 What the shared-node score actually measures",
       "target_words": 300,
-      "returned_words": 418,
-      "long_paragraphs_before_reflow": 4,
+      "returned_words": 252,
+      "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -143,20 +141,20 @@
     {
       "section": "3.7 Final combinations and why synergy is plausible",
       "target_words": 230,
-      "returned_words": 273,
-      "long_paragraphs_before_reflow": 2,
+      "returned_words": 254,
+      "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
       "facts_used": [
         "final_combinations",
-        "mechanism"
+        "multiplicity"
       ]
     },
     {
       "section": "4 Extra analyses",
       "target_words": 180,
-      "returned_words": 135,
+      "returned_words": 132,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -169,12 +167,10 @@
     {
       "section": "6 Limitations",
       "target_words": 280,
-      "returned_words": 244,
-      "long_paragraphs_before_reflow": 3,
+      "returned_words": 256,
+      "long_paragraphs_before_reflow": 4,
       "long_paragraphs_after_reflow": 0,
-      "spelled_numbers_before": [
-        "Thirty"
-      ],
+      "spelled_numbers_before": [],
       "spelled_numbers_after": [],
       "facts_used": [
         "sensitivity",
@@ -186,8 +182,8 @@
     }
   ],
   "attempt_rows": {
-    "source": 35,
-    "translated": 35,
-    "korean_chars_left": 13
+    "source": 38,
+    "translated": 38,
+    "korean_chars_left": 3
   }
 }

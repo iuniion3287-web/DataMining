@@ -41,6 +41,7 @@ ANALYSIS = [
     ("e05_extra_analyses",      "추가 점수: 정신질환, 개인별 차이"),
     ("e07_sensitivity",         "반례 점검: 약한 연결을 빼면 바뀌는가"),
     ("e08_aop_mechanism",       "AOP 도달 등급과 '같은 기전' 정의 3종 비교"),
+    ("e10_multiplicity",        "유형 분류 다중비교 보정 (BH / Bonferroni)"),
     ("e04_figures",             "그림 1-4"),
     ("e06_figures_validation",  "그림 5-7"),
     ("e09_figure_mechanism_defs", "그림 9"),

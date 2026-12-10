@@ -85,6 +85,10 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   한다.** 기준:
   `omega_025 > 0` → synergy · `omega_975 < 0` → antagonism · 구간이 0을 포함 → not distinguishable.
   `n_AB_event` 가 3 미만인 쌍은 분류하지 않는다.
+- **유형 분류에는 다중비교 보정을 적용한 수를 주 결과로 쓴다**
+  (`tables/multiplicity_summary.csv`). 보정 없이 163쌍을 각각 95% 구간으로 판정하면
+  기대 거짓양성이 8.2쌍이다. 보정으로 **몇 쌍이 떨어졌는지 반드시 숫자로 적는다.**
+  최종 조합 표에는 쌍마다 q 값과 보정 후 유지 여부를 함께 싣는다.
 - **적응증에 의한 교란을 반드시 분리해 쓴다.** `faers_interaction.csv` 의
   `pair_has_antiseizure_drug` 가 `yes` 인 쌍은 항경련제가 들어간 쌍이다. 이 약들은 발작
   환자에게 투여되므로 단독 발작 보고율이 매우 높다(`data/map_antiseizure_indication.csv`).
