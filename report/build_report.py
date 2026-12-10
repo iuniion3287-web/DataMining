@@ -204,6 +204,49 @@ def build_facts() -> dict[str, str]:
         "combinations, which carry regulatory co-prescribing warnings. The antagonism list "
         "includes morphine with buprenorphine, where buprenorphine is a partial agonist that "
         "competitively antagonises full agonists at the mu opioid receptor.")
+    # 과제 필수 내용 3: "최종적으로 찾아낸 조합"과 "왜 상승작용 가능성이 있는가".
+    # 분자 점수(순위), FAERS 신호(Omega), 약물 대사 공유를 한 표에 모아 둔다.
+    rank_of = {(r["name_a"], r["name_b"]): r for r in pairs}
+    pgx_of = {(r["name_a"], r["name_b"]): r for r in pgx}
+
+    def _look(d: dict, a: str, b: str) -> dict:
+        return d.get((a, b)) or d.get((b, a)) or {}
+
+    final_rows = []
+    for r in sorted(syn, key=lambda x: -float(x["omega"] or 0)):
+        ps = _look(rank_of, r["name_a"], r["name_b"])
+        px = _look(pgx_of, r["name_a"], r["name_b"])
+        final_rows.append({
+            "pair": f"{r['name_a']} + {r['name_b']}",
+            "group_pair": r["group_pair"],
+            "omega": r["omega"], "omega_025": r["omega_025"],
+            "n_AB_event": r["n_AB_event"],
+            "shared_idf": ps.get("shared_idf", ""), "rank": ps.get("rank", ""),
+            "shared_metabolic_enzymes": px.get("shared_metabolic_enzymes", "none"),
+            "best_cpic_level": px.get("best_cpic_level", ""),
+        })
+    f["final_combinations"] = (
+        f"Final combinations put forward: the {len(final_rows)} pairs classified as synergy "
+        "in the primary set (>=3 co-reported seizure cases, no antiseizure drug). "
+        "'rank' is the pair's position in the molecular shared-node ranking of 861 pairs, "
+        "so a high rank number means the molecular score did NOT flag the pair.\n"
+        + table_md(final_rows, ["pair", "group_pair", "omega", "omega_025", "n_AB_event",
+                                "shared_idf", "rank", "shared_metabolic_enzymes",
+                                "best_cpic_level"], 24) + "\n"
+        "Why synergy is plausible for these pairs, in order of evidence strength:\n"
+        "(1) Complementary mechanism. Opioid plus CNS-depressant pairs combine respiratory "
+        "and central depression through different receptors, so the combined effect exceeds "
+        "the multiplicative-independence expectation. These combinations carry regulatory "
+        "co-prescribing warnings.\n"
+        "(2) Shared metabolism. Where the table names a shared enzyme, both substances "
+        "compete for the same polymorphic enzyme, so exposure to one can rise when the "
+        "other is present. CPIC level A is the strongest evidence tier in that column.\n"
+        "(3) Narrow credible interval with many co-reported events. A pair with hundreds of "
+        "events and an interval well above 0 rests on more reports than a pair with a wide "
+        "interval.\n"
+        "State the limit: these are reporting-level signals, not incidence or causation, and "
+        "a high molecular rank is not required for a pair to appear here.")
+
     anti = rd(DATA / "map_antiseizure_indication.csv")
     f["confounding"] = (
         "Confounding by indication: "
@@ -230,18 +273,20 @@ SECTIONS = [
     ("abstract", "Abstract", 120,
      ["scope", "db_inventory", "aop_network", "permutation", "validation",
       "interaction_counts"]),
-    ("s1", "1 Databases and what each answered", 260,
+    ("s1", "1 Databases and what each answered", 200,
      ["scope", "db_inventory", "aop_status", "faers_scope"]),
-    ("s2", "2 How the databases were joined", 320,
+    ("s2", "2 How the databases were joined", 240,
      ["db_inventory", "aop_network", "scope"]),
     ("s3a", "3.1 AOP structure", 200, ["aop_status", "aop_network"]),
     ("s3b", "3.2 Breaking the tie", 220, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 320, ["top_pairs", "permutation", "sensitivity"]),
-    ("s3d", "3.4 Validation against FAERS", 300, ["faers_scope", "validation"]),
-    ("s3e", "3.5 Interaction type", 280, ["interaction_counts", "interaction_top"]),
+    ("s3c", "3.3 Ranked pairs", 190, ["top_pairs", "permutation", "sensitivity"]),
+    ("s3d", "3.4 Validation against FAERS", 190, ["faers_scope", "validation"]),
+    ("s3e", "3.5 Interaction type", 170, ["interaction_counts", "interaction_top"]),
     ("s3f", "3.6 What the shared-node score actually measures", 320,
      ["mechanism", "validation", "interaction_counts"]),
-    ("s4", "4 Extra analyses", 260, ["extra_psychiatric", "extra_pharmacogenomic"]),
+    ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
+     ["final_combinations", "mechanism"]),
+    ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
     ("s6", "6 Limitations", 280,
      ["sensitivity", "faers_scope", "aop_status", "aop_network", "confounding"]),
 ]
@@ -472,6 +517,10 @@ def main() -> int:
         "- Write plain English prose. No markdown headings, no bullet lists unless asked, "
         "no bold.\n"
         "- Paragraphs of at most 3 sentences. Sentences of at most 25 words.\n"
+        "- To meet the word target, DROP facts that the tables already show and keep the "
+        "interpretation. Never meet it by packing more clauses into one sentence. Short "
+        "sentences are the goal, not a side effect: prefer two 12-word sentences to one "
+        "24-word sentence.\n"
         "- Do not use these words: significantly, proves, clearly demonstrates, novel, "
         "comprehensive, robust, crucial, it is important to note, delve, leverage, "
         "underscore, pivotal, myriad.\n"

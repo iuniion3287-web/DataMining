@@ -45,7 +45,7 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
 |---|------|------|------|
 | 1 | 사용한 DB에서 추출한 정보 | **표 1장**: DB · 답한 질문 · 레코드 수 · 파일 | `experiment/tables/db_inventory.csv` |
 | 2 | 서로 다른 데이터를 연결한 방법 | **연결 지도 그림** + 식별자·종·조건 설명 | `figures/fig1_db_link_map.png`, `tables/node_summary.csv` |
-| 3 | 최종 조합과 상호작용이 높다고 본 이유 | 공통 노드 수·근거·**반례**·한계 | `tables/pair_scores.csv`, `tables/faers_interaction.csv` |
+| 3 | 최종 조합과 **왜 상승작용 가능성이 있는지** | 조합 목록 표 + 근거 3가지(상보적 기전·대사 공유·좁은 신뢰구간) + **반례**·한계 | `tables/pair_scores.csv`, `tables/faers_interaction.csv`, `tables/extra_pharmacogenomic.csv` |
 | 4 | DB 밖 논문·공신력 기관 자료 | **저자·연도·DOI·URL 을 모두 적는다.** 하나라도 빠지면 미완성. **블로그·출처 불명 금지** | `data/literature.csv` |
 | 5 | 시도·실수·배운 점·개선 결과 | **표 1장**, 완료/예정 구분 | `experiment/attempt_log.md` |
 | 6 | 영문, 20쪽 이하, 그림은 matplotlib | — | `experiment/figures/` |
@@ -109,17 +109,23 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
 
 - **20쪽 이하.** 표와 그림을 먼저 두고 본문은 해석 한두 문장만 쓴다.
 - **문단은 3문장 이하.** 한 문장은 25단어 이하.
+- **분량을 줄일 때는 표가 이미 보여주는 사실을 빼서 줄인다.** 문장에 절을 더 넣어
+  뭉뚱그리지 않는다. 24단어 한 문장보다 12단어 두 문장이 낫다.
 - 쪽 예산(상한). 넘으면 문장을 지우고 표·그림으로 옮긴다.
 
   | 절 | 쪽 |
   |---|---|
-  | 1 Databases and what each answered | 2 |
-  | 2 How the databases were joined | 3 |
-  | 3 Results: ranking and interaction type | 5 |
-  | 4 Extra analyses (psychiatric, inter-individual) | 2 |
-  | 5 Attempts, mistakes and improvements | 1 |
+  | 1 Databases and what each answered | 1.5 |
+  | 2 How the databases were joined | 2 |
+  | 3 Results (3.1~3.7) | 6 |
+  | 4 Extra analyses (psychiatric, inter-individual) | 1.5 |
+  | 5 Attempts, mistakes and improvements | 2 |
   | 6 Limitations | 1 |
   | References | 1 |
+
+- **표가 이미 보여주는 수치를 본문에서 되풀이하지 않는다.** 표를 가리키고 해석 한두
+  문장만 쓴다. 채점 기준이 "글을 줄이고 시각화 자료와 표를 적절히 배치"이고, 같은
+  점수면 분량이 적은 쪽에 가산점이 있다.
 
 - **문단 분할은 두 번째 패스에서 강제한다.** 한 번에 쓰게 하면 분량·금지표현은 지켜도
   문단 분할은 자주 놓친다. 그래서 절을 쓴 뒤 같은 모델에게 **"줄바꿈만 넣어라, 단어와 수는
@@ -154,6 +160,7 @@ Abstract        120단어 이하. 무엇을 했고 무엇이 나왔는지.
   3.4 Validation against FAERS          그림 5 + 표 4
   3.5 Interaction type                  그림 6
   3.6 What the score actually measures  그림 8 + 표 5   <- 핵심 결론
+  3.7 Final combinations                표 6           <- 필수 내용 3
 4 Extra analyses                        그림 7 + 표 6
 5 Attempts, mistakes and improvements   표 7
 6 Limitations                           불릿 6개 이하
@@ -165,6 +172,8 @@ References                              저자·연도·URL
 # 8. 출력과 완료 점검
 
 - 보고서(DOCX)와 생성 스크립트를 `report/` 에 저장한다.
+- **보고서 첫 쪽에 실제 작성에 쓴 모델명을 적는다.** 사람이 손으로 적지 않고
+  `report/generation_log.json` 의 `model` 값을 읽어 넣는다. 모델을 바꾸면 표기도 따라간다.
 - 마지막 답변에 **완료 점검표**를 붙인다. 필수 6개 각각이 보고서의 어느 절에 있는지,
   하지 않은 항목과 그 이유를 쓴다.
 - `python skill/evidence-report/check_report.py report/report.docx` 를 실행해

@@ -9,12 +9,10 @@
     {
       "section": "Abstract",
       "target_words": 120,
-      "returned_words": 170,
+      "returned_words": 139,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
-      "spelled_numbers_before": [
-        "Twelve"
-      ],
+      "spelled_numbers_before": [],
       "spelled_numbers_after": [],
       "facts_used": [
         "scope",
@@ -27,16 +25,19 @@
     },
     {
       "section": "1 Databases and what each answered",
-      "target_words": 260,
-      "returned_words": 351,
-      "long_paragraphs_before_reflow": 3,
+      "target_words": 200,
+      "returned_words": 181,
+      "long_paragraphs_before_reflow": 4,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [
         "Forty",
-        "Fourteen",
+        "Thirty",
         "Twelve",
+        "Twenty",
         "eighteen",
-        "fourteen"
+        "hundred",
+        "thousand",
+        "twenty"
       ],
       "spelled_numbers_after": [],
       "facts_used": [
@@ -48,9 +49,9 @@
     },
     {
       "section": "2 How the databases were joined",
-      "target_words": 320,
-      "returned_words": 339,
-      "long_paragraphs_before_reflow": 6,
+      "target_words": 240,
+      "returned_words": 241,
+      "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -63,8 +64,8 @@
     {
       "section": "3.1 AOP structure",
       "target_words": 200,
-      "returned_words": 132,
-      "long_paragraphs_before_reflow": 1,
+      "returned_words": 157,
+      "long_paragraphs_before_reflow": 2,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -76,7 +77,7 @@
     {
       "section": "3.2 Breaking the tie",
       "target_words": 220,
-      "returned_words": 170,
+      "returned_words": 187,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -87,8 +88,8 @@
     },
     {
       "section": "3.3 Ranked pairs",
-      "target_words": 320,
-      "returned_words": 259,
+      "target_words": 190,
+      "returned_words": 334,
       "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -101,11 +102,13 @@
     },
     {
       "section": "3.4 Validation against FAERS",
-      "target_words": 300,
-      "returned_words": 229,
-      "long_paragraphs_before_reflow": 3,
+      "target_words": 190,
+      "returned_words": 152,
+      "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
-      "spelled_numbers_before": [],
+      "spelled_numbers_before": [
+        "Thirty"
+      ],
       "spelled_numbers_after": [],
       "facts_used": [
         "faers_scope",
@@ -114,9 +117,9 @@
     },
     {
       "section": "3.5 Interaction type",
-      "target_words": 280,
-      "returned_words": 276,
-      "long_paragraphs_before_reflow": 3,
+      "target_words": 170,
+      "returned_words": 140,
+      "long_paragraphs_before_reflow": 2,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -128,8 +131,8 @@
     {
       "section": "3.6 What the shared-node score actually measures",
       "target_words": 320,
-      "returned_words": 250,
-      "long_paragraphs_before_reflow": 2,
+      "returned_words": 293,
+      "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -140,10 +143,23 @@
       ]
     },
     {
+      "section": "3.7 Final combinations and why synergy is plausible",
+      "target_words": 230,
+      "returned_words": 318,
+      "long_paragraphs_before_reflow": 3,
+      "long_paragraphs_after_reflow": 0,
+      "spelled_numbers_before": [],
+      "spelled_numbers_after": [],
+      "facts_used": [
+        "final_combinations",
+        "mechanism"
+      ]
+    },
+    {
       "section": "4 Extra analyses",
-      "target_words": 260,
-      "returned_words": 201,
-      "long_paragraphs_before_reflow": 2,
+      "target_words": 180,
+      "returned_words": 137,
+      "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
@@ -155,12 +171,10 @@
     {
       "section": "6 Limitations",
       "target_words": 280,
-      "returned_words": 288,
-      "long_paragraphs_before_reflow": 2,
+      "returned_words": 237,
+      "long_paragraphs_before_reflow": 5,
       "long_paragraphs_after_reflow": 0,
-      "spelled_numbers_before": [
-        "Thirty"
-      ],
+      "spelled_numbers_before": [],
       "spelled_numbers_after": [],
       "facts_used": [
         "sensitivity",
