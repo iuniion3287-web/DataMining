@@ -101,7 +101,8 @@ def main() -> int:
     def is_prose(p: str) -> bool:
         if re.match(r"^(Figure|Table)\s+\d+\.", p):
             return False
-        if re.match(r"^[A-Z][^()]{0,200}\(\d{4}\)\.", p):   # 참고문헌 항목
+        # 참고문헌 항목. 저자가 20명이 넘는 논문도 있어 길이 제한을 두지 않는다.
+        if re.match(r"^[A-Z][^()]*\(\d{4}\)\.", p):
             return False
         return True
 

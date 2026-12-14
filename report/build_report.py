@@ -247,6 +247,42 @@ def build_facts() -> dict[str, str]:
         "State the limit: these are reporting-level signals, not incidence or causation, and "
         "a high molecular rank is not required for a pair to appear here.")
 
+    # 숫자로 된 선택마다 근거를 밝힌다. 출처가 있으면 출처를, 없으면 값을 바꿔 본 결과를.
+    thr = rd(TAB / "threshold_sensitivity.csv")
+    f["thresholds"] = (
+        "Every numeric cut-off in the join, and what justifies it. Three come from the "
+        "source databases or from published method, and are cited. Three were chosen by the "
+        "analyst with no external basis; for those the value was varied and the effect on "
+        "the result is reported instead of a justification.\n"
+        "| Cut-off | Value | Basis |\n|---|---|---|\n"
+        "| Substance identity | InChIKey exact match | structure-based identifier; "
+        "name matching is used only as a fallback and is marked inferred |\n"
+        "| ChEMBL activity | pChEMBL >= 5.0 (10 uM) | pChEMBL as defined by ChEMBL (L8) |\n"
+        "| STRING partners | combined score >= 0.700 | the 'high confidence' tier defined "
+        "by STRING (L7) |\n"
+        "| Node weighting | inverse document frequency | sparsity weighting from text "
+        "retrieval (L9) |\n"
+        "| Inferred-link weight | 0.5 | analyst choice, no external basis; varied below |\n"
+        "| STRING partners per target | <= 25 | analyst choice, no external basis; "
+        "varied below |\n"
+        "| Minimum co-reports for typing | >= 3 | analyst choice, no external basis; "
+        "varied below |\n"
+        "| Species | Homo sapiens only (ChEMBL, CTD, Reactome, STRING) | the adverse "
+        "outcome is human seizure |\n"
+        "| Seizure definition | 8 MedDRA preferred terms | assembled by the analyst to "
+        "approximate the convulsion term group; the list is in data/db_faers_event_terms.csv "
+        "and is not a licensed Standardised MedDRA Query |\n\n"
+        "Result of varying the three analyst-chosen values:\n"
+        + table_md(thr, ["setting", "n_pairs_in_validation", "spearman_rho_vs_omega",
+                         "p_vs_omega", "spearman_rho_vs_base_ranking", "top20_kept",
+                         "top_pair"], 10) + "\n"
+        "Across all 10 settings the correlation keeps its sign and stays below p 0.05, so "
+        "the conclusion does not rest on any of the three. Raising the minimum co-report "
+        "count strengthens the correlation (-0.2767 at 5, -0.3418 at 20) while reducing the "
+        "number of pairs, which is what a real signal measured with less noise looks like. "
+        "Top-20 membership is the part that moves: raising the inferred-link weight to 1.0 "
+        "keeps only 12 of 20 pairs.")
+
     # 한 DB 의존도. 노드 수가 아니라 점수 기여분으로 봐야 한다.
     ctd = rd(TAB / "ctd_dependence.csv")
     bias = next((r for r in ctd if r["node_set"].startswith("literature-bias")), {})
@@ -383,21 +419,21 @@ SECTIONS = [
       "interaction_counts"]),
     ("s1", "1 Databases and what each answered", 200,
      ["scope", "db_inventory", "aop_status", "faers_scope"]),
-    ("s2", "2 How the databases were joined", 240,
-     ["db_inventory", "aop_network", "scope"]),
-    ("s3a", "3.1 AOP structure and how substances reach it", 250,
+    ("s2", "2 How the databases were joined", 250,
+     ["db_inventory", "aop_network", "scope", "thresholds"]),
+    ("s3a", "3.1 AOP structure and how substances reach it", 190,
      ["aop_status", "aop_network", "aop_reach"]),
-    ("s3b", "3.2 Breaking the tie", 220, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 190, ["top_pairs", "permutation", "sensitivity"]),
-    ("s3d", "3.4 Validation against FAERS", 190, ["faers_scope", "validation"]),
-    ("s3e", "3.5 Interaction type and multiple comparisons", 230,
+    ("s3b", "3.2 Breaking the tie", 150, ["ties"]),
+    ("s3c", "3.3 Ranked pairs", 150, ["top_pairs", "permutation", "sensitivity"]),
+    ("s3d", "3.4 Validation against FAERS", 150, ["faers_scope", "validation"]),
+    ("s3e", "3.5 Interaction type and multiple comparisons", 180,
      ["interaction_counts", "interaction_top", "multiplicity"]),
-    ("s3f", "3.6 What the shared-node score actually measures", 300,
+    ("s3f", "3.6 What the shared-node score actually measures", 240,
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
      ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
-    ("s6", "6 Limitations", 300,
+    ("s6", "6 Limitations", 260,
      ["no_prediction", "ctd_dependence", "sensitivity", "faers_scope", "confounding"]),
 ]
 

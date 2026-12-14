@@ -103,7 +103,8 @@ class Builder:
         p.paragraph_format.space_after = Pt(9)
 
     def table(self, rows: list[dict], cols: list[tuple[str, str]], caption: str,
-              limit: int = 12, widths: list[float] | None = None) -> None:
+              limit: int = 12, widths: list[float] | None = None,
+              cellcap: int = 90) -> None:
         if not rows:
             self.note(f"[table has no rows: {caption}]")
             return
@@ -134,10 +135,10 @@ class Builder:
                 # 길면 줄이되 **낱말 가운데를 자르지 않는다.**
                 # 예전에는 'hydrocodone' 이 'hydrocodon…' 으로 잘려 물질명 철자
                 # 점검에 오타로 걸렸다. 줄인 표시는 남기고 경계에서만 끊는다.
-                if len(v) <= 90:
+                if len(v) <= cellcap:
                     cells[i].text = v
                 else:
-                    cut = v[:88]
+                    cut = v[:cellcap - 2]
                     sp = cut.rfind(" ")
                     cells[i].text = (cut[:sp] if sp > 50 else cut).rstrip(" ,;") + " …"
         for ri, row in enumerate(t.rows):
@@ -244,6 +245,17 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "Identifiers used to join the databases. Solid arrows are relationships "
              "the database records; dashed arrows are links proposed by the analyst. "
              "FAERS is held out and never contributes to the shared-node score.", 6.3)
+
+    b.table(rd(TAB / "threshold_sensitivity.csv"),
+            [("setting", "Setting"), ("n_pairs_in_validation", "Pairs"),
+             ("spearman_rho_vs_omega", "ρ vs Ω"), ("p_vs_omega", "p"),
+             ("spearman_rho_vs_base_ranking", "ρ vs base ranking"),
+             ("top20_kept", "Top-20 kept"), ("top_pair", "Top pair")],
+            "Numeric cut-offs that the analyst chose without an external basis, varied one "
+            "at a time. The correlation keeps its sign and stays below p 0.05 in every "
+            "setting, so the conclusion does not rest on these values. Top-20 membership "
+            "is the part that moves.",
+            limit=10, widths=[1.35, 0.5, 0.6, 0.65, 0.95, 0.6, 1.45])
 
     b.heading("3 Results")
     b.heading("3.1 AOP structure", 10)
@@ -428,7 +440,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                        ("status", "Status")],
             "Attempts, mistakes and improvements. Translated from "
             "experiment/attempt_log.md by the same model that wrote the report.",
-            limit=200,
+            limit=200, cellcap=84,
             widths=[0.25, 1.5, 1.3, 1.4, 1.5, 0.55])
 
     b.heading("6 Limitations")
@@ -449,8 +461,11 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
     for r in lit:
         p = b.doc.add_paragraph(style="List Number")
         p.paragraph_format.space_after = Pt(2)
+        # 저자가 많은 논문은 관례대로 6명까지만 적고 et al. 로 줄인다.
+        au = [a.strip() for a in r["authors"].split(";") if a.strip()]
+        authors = "; ".join(au[:6]) + (" et al." if len(au) > 6 else "")
         run = p.add_run(
-            f"{r['authors']} ({r['year']}). {r['title']}. {r['container']}"
+            f"{authors} ({r['year']}). {r['title']}. {r['container']}"
             + (f" {r['volume']}" if r.get("volume") else "")
             + (f"({r['issue']})" if r.get("issue") else "")
             + (f": {r['pages']}" if r.get("pages") else "")

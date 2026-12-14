@@ -1,0 +1,11 @@
+﻿knob,value,setting,n_pairs_in_validation,spearman_rho_vs_omega,p_vs_omega,same_sign_as_base,spearman_rho_vs_base_ranking,top20_kept,top_pair
+-,-,baseline,163,-0.1997,0.0106,yes,1.0,20,COCAINE + PHENOBARBITAL
+inferred_weight,0.25,inferred weight = 0.25,163,-0.1999,0.0105,yes,0.9963,17,COCAINE + PHENOBARBITAL
+inferred_weight,0.75,inferred weight = 0.75,163,-0.1982,0.0112,yes,0.9974,16,COCAINE + PHENOBARBITAL
+inferred_weight,1.0,inferred weight = 1.0,163,-0.1899,0.0152,yes,0.9932,12,COCAINE + PHENOBARBITAL
+string_cap,5,STRING neighbours <= 5,163,-0.2056,0.00846,yes,0.9593,16,COCAINE + PHENOBARBITAL
+string_cap,10,STRING neighbours <= 10,163,-0.2047,0.00877,yes,0.9691,17,COCAINE + PHENOBARBITAL
+string_cap,15,STRING neighbours <= 15,163,-0.2176,0.00527,yes,0.9836,17,COCAINE + PHENOBARBITAL
+min_co_reports,5,co-reports >= 5,143,-0.2767,0.000822,yes,1.0,20,COCAINE + PHENOBARBITAL
+min_co_reports,10,co-reports >= 10,121,-0.295,0.00102,yes,1.0,20,COCAINE + PHENOBARBITAL
+min_co_reports,20,co-reports >= 20,88,-0.3418,0.00112,yes,1.0,20,COCAINE + PHENOBARBITAL

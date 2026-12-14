@@ -10,4 +10,4 @@ ClinPGx / CPIC,"Which pharmacogenes change this drug's exposure, and at what evi
 AOP-Wiki,"Which key events lead from a molecular trigger to seizure, and are they OECD-endorsed?",node source,56,data/db_aopwiki_aops.csv; data/db_aopwiki_events.csv; data/db_aopwiki_kers.csv; data/db_aopwiki_stressors.csv
 openFDA FAERS,How often were the two substances co-reported with a seizure term? (held out),validation,606,data/db_faers_totals.csv; data/db_faers_single.csv; data/db_faers_cooccur.csv; data/db_faers_event_terms.csv
 ClinicalTrials.gov,Which psychiatric conditions has the substance been studied in?,validation,10171,data/db_clinicaltrials_conditions.csv
-Crossref,"Does the cited DOI resolve to the authors, year and title we wrote down?",literature,6,data/literature.csv
+Crossref,"Does the cited DOI resolve to the authors, year and title we wrote down?",literature,9,data/literature.csv
