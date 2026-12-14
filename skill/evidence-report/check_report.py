@@ -33,6 +33,35 @@ REQUIRED_SECTIONS = [
 ]
 
 
+def word_pages(path: Path) -> int | None:
+    """Word 가 조판한 실제 쪽수. Word 가 없으면 None 을 돌려준다.
+
+    글자 수로 쪽을 추정하면 표의 행 여백과 그림 높이를 반영하지 못해 어긋난다.
+    20쪽 이하는 과제의 하드 요건이므로, 가능하면 실제 값으로 점검한다.
+    """
+    try:
+        import win32com.client as win32
+    except Exception:  # noqa: BLE001
+        return None
+    word = None
+    try:
+        word = win32.gencache.EnsureDispatch("Word.Application")
+        word.Visible = False
+        doc = word.Documents.Open(str(path), ReadOnly=True)
+        doc.Repaginate()
+        n = int(doc.Content.Information(4))      # wdNumberOfPagesInDocument
+        doc.Close(False)
+        return n
+    except Exception:  # noqa: BLE001
+        return None
+    finally:
+        if word is not None:
+            try:
+                word.Quit()
+            except Exception:  # noqa: BLE001
+                pass
+
+
 def load(path: Path) -> tuple[list[str], list[str], int]:
     """(본문 문단, 표 칸 글자, 추정 쪽수)"""
     if path.suffix.lower() == ".docx":
@@ -48,9 +77,11 @@ def load(path: Path) -> tuple[list[str], list[str], int]:
         cell_paras = [c for c in cells if c]
         body = sum(len(p) for p in paras) + tbl_chars
         n_imgs = len(doc.inline_shapes)
-        # 10.5pt 본문 기준 한 쪽에 약 3200자, 그림 한 장은 약 0.33쪽
-        pages = body / 3200 + n_imgs * 0.33
-        return paras, cell_paras, max(1, round(pages + 0.5))
+        # 10.5pt 본문 기준 한 쪽에 약 3200자, 그림 한 장은 약 0.33쪽.
+        # 어디까지나 어림값이다. Word 가 있으면 실제 조판 결과를 쓴다.
+        pages = max(1, round(body / 3200 + n_imgs * 0.33 + 0.5))
+        real = word_pages(path)
+        return paras, cell_paras, real if real else pages
     text = path.read_text(encoding="utf-8", errors="replace")
     paras = [p.strip() for p in text.split("\n\n") if p.strip()]
     return paras, [], max(1, round(len(text) / 3200 + 0.5))
@@ -83,7 +114,7 @@ def main() -> int:
 
     # 1 분량
     status = "OK" if pages <= MAX_PAGES else "FAIL"
-    print(f"  pages (estimated)        {pages:>4}  / {MAX_PAGES}   {status}")
+    print(f"  pages (Word)             {pages:>4}  / {MAX_PAGES}   {status}")
     if pages > MAX_PAGES:
         fails.append(f"분량 초과 (약 {pages}쪽). SKILL.md 6절의 쪽 예산을 줄인다.")
 

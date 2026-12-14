@@ -104,7 +104,7 @@ class Builder:
 
     def table(self, rows: list[dict], cols: list[tuple[str, str]], caption: str,
               limit: int = 12, widths: list[float] | None = None,
-              cellcap: int = 90) -> None:
+              cellcap: int = 90, fontsize: float = 8.0) -> None:
         if not rows:
             self.note(f"[table has no rows: {caption}]")
             return
@@ -127,7 +127,7 @@ class Builder:
             for pp in c.paragraphs:
                 for rr in pp.runs:
                     rr.bold = True
-                    rr.font.size = Pt(8)
+                    rr.font.size = Pt(fontsize)
         for row in rows[:limit]:
             cells = t.add_row().cells
             for i, k in enumerate(keys):
@@ -146,17 +146,20 @@ class Builder:
                     if cut.count("`") % 2:
                         cut += "`"
                     cells[i].text = cut + " …"
+        # 표를 한 쪽에 붙들어 두는 것(keep_with_next)은 작은 표에서만 쓴다.
+        # 긴 표에 걸면 쪽을 넘길 때 앞쪽에 빈 공간이 크게 남아 쪽수가 늘어난다.
+        hold = len(t.rows) <= 12
         for ri, row in enumerate(t.rows):
             trPr = row._tr.get_or_add_trPr()
             trPr.append(OxmlElement("w:cantSplit"))
             for i, c in enumerate(row.cells):
                 for pp in c.paragraphs:
-                    pp.paragraph_format.space_after = Pt(1)
-                    if ri < len(t.rows) - 1:
+                    pp.paragraph_format.space_after = Pt(0.5)
+                    if hold and ri < len(t.rows) - 1:
                         pp.paragraph_format.keep_with_next = True
                     for rr in pp.runs:
                         if ri:
-                            rr.font.size = Pt(8)
+                            rr.font.size = Pt(fontsize)
                 if widths and i < len(widths):
                     c.width = Inches(widths[i])
         self.doc.add_paragraph().paragraph_format.space_after = Pt(4)
@@ -423,7 +426,8 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "each row can be judged on its own. 'Mol. rank' is the pair's position among "
             "861 pairs on the shared-node score, shown because a synergy signal does not "
             "require a high molecular rank.",
-            limit=24, widths=[1.65, 1.0, 0.45, 0.9, 0.55, 0.6, 0.5, 0.5, 0.65])
+            limit=24, fontsize=7.0,
+            widths=[1.65, 1.0, 0.45, 0.9, 0.55, 0.6, 0.5, 0.5, 0.65])
 
     b.heading("4 Extra analyses")
     b.body(sec.get("s4", ""))
@@ -448,7 +452,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                        ("status", "Status")],
             "Attempts, mistakes and improvements. Translated from "
             "experiment/attempt_log.md by the same model that wrote the report.",
-            limit=200, cellcap=72,
+            limit=200, cellcap=84, fontsize=7.0,
             widths=[0.25, 1.5, 1.3, 1.4, 1.5, 0.55])
 
     b.heading("6 Limitations")

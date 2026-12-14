@@ -54,16 +54,19 @@ def build_sets(nodes: list[dict], inferred_w: float, string_cap: int
     캐시가 required_score=700, 표적당 25개로 받아 둔 자료이므로 상한을 내리는
     방향으로만 바꿀 수 있다. 올리는 쪽은 자료가 없어 시도하지 않는다.
     """
-    # STRING 행을 물질별로 모아 점수 순으로 자른다
-    by_sub_string: dict[str, list[tuple[float, str]]] = defaultdict(list)
+    # STRING 행은 **(물질, 표적 유전자)** 묶음으로 모아 점수 순으로 자른다.
+    # 원래 수집이 '표적 하나당 최대 25개 이웃' 이었으므로 상한도 같은 단위여야 한다.
+    # 물질 단위로 자르면 기준값조차 재현되지 않는다 (물질당 노드는 중앙값 50개다).
+    import re as _re
+    by_target: dict[tuple[str, str], list[tuple[float, str]]] = defaultdict(list)
     others: list[dict] = []
     for r in nodes:
         if r["node_type"] == "STRING_NB":
             # evidence 예: "high-confidence partner of target SLC6A2 (combined score 0.842)"
-            import re as _re
-            m = _re.search(r"combined score ([0-9.]+)", r.get("evidence", ""))
-            sc = float(m.group(1)) if m else 0.0
-            by_sub_string[r["ids_code"]].append((sc, r["node_id"]))
+            ms = _re.search(r"combined score ([0-9.]+)", r.get("evidence", ""))
+            mt = _re.search(r"target (\w+)", r.get("evidence", ""))
+            sc = float(ms.group(1)) if ms else 0.0
+            by_target[(r["ids_code"], mt.group(1) if mt else "?")].append((sc, r["node_id"]))
         else:
             others.append(r)
 
@@ -72,7 +75,7 @@ def build_sets(nodes: list[dict], inferred_w: float, string_cap: int
         k = (r["node_type"], r["node_id"])
         w = 1.0 if r["link_type"] == "observed" else inferred_w
         out[r["ids_code"]][k] = max(out[r["ids_code"]].get(k, 0.0), w)
-    for ids, lst in by_sub_string.items():
+    for (ids, _target), lst in by_target.items():
         for _, node in sorted(lst, key=lambda x: -x[0])[:string_cap]:
             k = ("STRING_NB", node)
             out[ids][k] = max(out[ids].get(k, 0.0), inferred_w)
@@ -149,7 +152,7 @@ def main() -> None:
 
     print("\n2) 표적당 STRING 이웃 상한 (근거 없이 25 로 정한 값)")
     for cap in (5, 10, 15):
-        rows.append(evaluate(f"STRING neighbours <= {cap}", "string_cap", cap,
+        rows.append(evaluate(f"STRING neighbours per target <= {cap}", "string_cap", cap,
                              build_sets(nodes, BASE_INFERRED_W, cap), BASE_MIN_EVENT))
 
     print("\n3) 유형 분류에 요구한 최소 동시보고 수")
