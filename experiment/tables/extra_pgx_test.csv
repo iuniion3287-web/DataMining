@@ -1,0 +1,2 @@
+﻿comparison,pairs_with,synergy_with,pct_with,pairs_without,synergy_without,pct_without,odds_ratio,fisher_p,substances_with_data,reading
+pair shares a pharmacogene vs pair does not,35,6,17.1,128,18,14.1,1.264,0.601,16/46,"no association detected; a pair without a shared gene is often a pair without data, so this is not evidence that genotype does not matter"

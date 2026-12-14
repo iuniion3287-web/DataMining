@@ -209,6 +209,44 @@ def pharmacogenomic(inter: list[dict], subs_all: list[dict]) -> None:
         n = sum(1 for r in rows if r[f"shared_{k}"] != "-")
         print(f"   {k:11} 공유 쌍 {n:3}")
 
+    # 약물유전자를 공유하는 것이 상호작용 유형과 맞물리는가.
+    # 검정을 건너뛰고 "표본이 작다"고만 적으면 판단을 미룬 것이다. 돌려 보고
+    # 결과가 없으면 없다고 적는다. 음성 결과도 결과다.
+    nm = {}
+    for r in inter:
+        nm[r["ids_a"]] = r["name_a"]
+        nm[r["ids_b"]] = r["name_b"]
+    usable = {frozenset((nm.get(r["ids_a"], r["ids_a"]), nm.get(r["ids_b"], r["ids_b"]))): r
+              for r in inter
+              if r.get("pair_has_antiseizure_drug") == "no"
+              and r.get("interaction_type") in ("synergy", "antagonism", ND)}
+    shares = {frozenset((r["name_a"], r["name_b"])) for r in rows}
+    with_n = with_s = without_n = without_s = 0
+    for k, ir in usable.items():
+        syn = ir["interaction_type"] == "synergy"
+        if k in shares:
+            with_n += 1
+            with_s += syn
+        else:
+            without_n += 1
+            without_s += syn
+    orr, p = fisher(with_s, with_n - with_s, without_s, without_n - without_s)
+    n_have = sum(1 for r in cov if r["has_any"] == "yes")
+    test = [{
+        "comparison": "pair shares a pharmacogene vs pair does not",
+        "pairs_with": with_n, "synergy_with": with_s,
+        "pct_with": round(100 * with_s / with_n, 1) if with_n else "",
+        "pairs_without": without_n, "synergy_without": without_s,
+        "pct_without": round(100 * without_s / without_n, 1) if without_n else "",
+        "odds_ratio": round(orr, 3), "fisher_p": f"{p:.3g}",
+        "substances_with_data": f"{n_have}/{len(cov)}",
+        "reading": ("no association detected; a pair without a shared gene is often a pair "
+                    "without data, so this is not evidence that genotype does not matter"),
+    }]
+    write(TAB / "extra_pgx_test.csv", test)
+    print(f"   공유 여부와 상승작용: {with_s}/{with_n} vs {without_s}/{without_n}  "
+          f"OR={orr:.3f} p={p:.3g}  (자료 있는 물질 {n_have}/{len(cov)})")
+
 
 def main() -> None:
     inter = rd(TAB / "faers_interaction.csv")

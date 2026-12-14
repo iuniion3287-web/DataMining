@@ -460,6 +460,7 @@ def build_facts() -> dict[str, str]:
     ptest = rd(TAB / "extra_psych_test.csv")
     pk = rd(TAB / "extra_pgx_kinds.csv")
     pcov = rd(TAB / "extra_pgx_coverage.csv")
+    ptest2 = rd(TAB / "extra_pgx_test.csv")
     f["extra_deep"] = (
         "Both tables are SHOWN AS TABLES in the report; do not restate their rows.\n"
         "Both extra analyses were counted at too coarse a grain at first, and splitting "
@@ -496,10 +497,17 @@ def build_facts() -> dict[str, str]:
               "pairs_sharing": sum(1 for r in pk if r[f"shared_{k}"] != "-")}
              for k in ("response", "metabolism", "transport")],
             ["kind", "what_it_changes", "genes", "pairs_sharing"], 3) + "\n"
-        f"Coverage is the limit here: pharmacogene records exist for "
-        f"{sum(1 for r in pcov if r['has_any'] == 'yes')} of {len(pcov)} substances, so "
-        "the absence of a shared gene usually means absence of data rather than absence "
-        "of an effect. Say so rather than treating the blanks as negatives.")
+        "Whether sharing a pharmacogene goes with the interaction type was tested rather "
+        "than left open. " + (lambda r: (
+            f"Of {r['pairs_with']} pairs that share one, {r['synergy_with']} are synergy "
+            f"({r['pct_with']}%), against {r['synergy_without']} of {r['pairs_without']} "
+            f"({r['pct_without']}%) among pairs that do not: odds ratio "
+            f"{r['odds_ratio']}, Fisher p {r['fisher_p']}. No association is detected.")
+        )(ptest2[0]) + " "
+        f"Coverage is why that null reading is weak rather than strong: pharmacogene "
+        f"records exist for {sum(1 for r in pcov if r['has_any'] == 'yes')} of {len(pcov)} "
+        "substances, so a pair without a shared gene is often a pair without data. The "
+        "blanks are missing values, not negatives, and the test cannot tell the two apart.")
 
     f["extra_psychiatric"] = table_md(psy, ["name_a", "name_b",
                                             "n_shared_psychiatric_diseases", "jaccard",
@@ -533,7 +541,7 @@ SECTIONS = [
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 120,
      ["final_combinations", "multiplicity"]),
-    ("s4", "4 Extra analyses", 140, ["extra_deep", "extra_psychiatric"]),
+    ("s4", "4 Extra analyses", 170, ["extra_deep", "extra_psychiatric"]),
     ("s6", "6 Limitations", 180,
      ["no_prediction", "ctd_dependence", "confounding", "next_steps"]),
 ]
