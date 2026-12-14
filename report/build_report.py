@@ -327,6 +327,7 @@ def build_facts() -> dict[str, str]:
     ctd = rd(TAB / "ctd_dependence.csv")
     bias = next((r for r in ctd if r["node_set"].startswith("literature-bias")), {})
     f["ctd_dependence"] = (
+        "The three node sets are SHOWN AS A TABLE; do not restate the rows.\n"
         "Dependence on a single database. CTD supplies 1,723 of 2,472 distinct nodes "
         "(69.5%), which raises the question of whether one database carries the result. "
         "Node count is the wrong measure: most CTD genes attach to one substance only and "
@@ -533,8 +534,8 @@ SECTIONS = [
     ("s3g", "3.7 Final combinations and why synergy is plausible", 120,
      ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 140, ["extra_deep", "extra_psychiatric"]),
-    ("s6", "6 Limitations", 150,
-     ["no_prediction", "ctd_dependence", "sensitivity", "confounding", "next_steps"]),
+    ("s6", "6 Limitations", 180,
+     ["no_prediction", "ctd_dependence", "confounding", "next_steps"]),
 ]
 
 
