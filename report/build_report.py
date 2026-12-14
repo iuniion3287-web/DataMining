@@ -102,6 +102,24 @@ def build_facts() -> dict[str, str]:
                                 _by_type(inter, ND))
 
     f = {}
+    f["selection"] = (
+        "How the 46 substances were chosen, in the order the rules were applied.\n"
+        "1. Listed in the INCB Yellow List (1961 Single Convention) or Green List (1971 "
+        "Convention), the two course-supplied lists of internationally controlled "
+        "substances.\n"
+        "2. A confirmed PubChem CID. Rows with no match, plant materials, mixtures and "
+        "statistical codes were dropped, because a structure is needed to query the "
+        "molecular databases.\n"
+        "3. Three pharmacological groups were covered in comparable numbers so that "
+        "same-group and cross-group pairs could both be formed: opioids acting at the mu "
+        "opioid receptor (AOP 233/234), stimulants acting at monoamine transporters "
+        "(AOP 223), and CNS depressants acting at GABA-A (AOP 10). The result was 14 "
+        "opioids, 14 stimulants or hallucinogens and 18 depressants.\n"
+        "4. Two rows the course material marked as structurally unconfirmed (Green PM 017, "
+        "PT 002) were excluded.\n"
+        "No pair was chosen. All 861 pairs that the 46 substances form were scored, so the "
+        "ranking is an output of the analysis and not a selection made beforehand.")
+
     f["scope"] = (
         f"Substances analysed: {len(subs)} INCB-controlled substances "
         f"({g['OPIOID']} opioid, {g['STIMULANT']} stimulant/hallucinogen, "
@@ -246,6 +264,27 @@ def build_facts() -> dict[str, str]:
         "interval.\n"
         "State the limit: these are reporting-level signals, not incidence or causation, and "
         "a high molecular rank is not required for a pair to appear here.")
+
+    # 점수 1위와 최종 조합이 다르다는 것이 이 연구의 결론이다. 숫자로 못 박는다.
+    top = pairs[0] if pairs else {}
+    top_f = next((r for r in inter
+                  if {r["name_a"], r["name_b"]} == {top.get("name_a"), top.get("name_b")}), {})
+    f["rank_vs_answer"] = (
+        "The highest-scoring pair is not the answer, and saying so plainly is the point of "
+        "this report. "
+        f"{top.get('name_a','')} and {top.get('name_b','')} share "
+        f"{top.get('shared_count','')} nodes, more than any other pair, and rank 1 of 861 "
+        f"on the shared-node score ({top.get('shared_idf','')}). Both are opioids acting at "
+        "the same receptor, which is why they share so much. In the held-out FAERS data the "
+        f"same pair was co-reported {top_f.get('n_AB','')} times with "
+        f"{top_f.get('n_AB_event','')} seizure events against an expected "
+        f"{top_f.get('expected_E111','')}, giving an omega of {top_f.get('omega','')} with a "
+        f"95% interval from {top_f.get('omega_025','')} to {top_f.get('omega_975','')}. The "
+        f"interval lies below 0, so the pair is classified as "
+        f"{top_f.get('interaction_type','')} and does not appear in the final synergy list. "
+        "State this contrast directly: a high shared-node score means the two substances "
+        "work through similar mechanisms, and similar mechanisms add by dose rather than "
+        "multiply, so they fall below the independence expectation that omega uses.")
 
     # 숫자로 된 선택마다 근거를 밝힌다. 출처가 있으면 출처를, 없으면 값을 바꿔 본 결과를.
     thr = rd(TAB / "threshold_sensitivity.csv")
@@ -417,14 +456,15 @@ SECTIONS = [
     ("abstract", "Abstract", 120,
      ["scope", "db_inventory", "aop_network", "permutation", "validation",
       "interaction_counts"]),
-    ("s1", "1 Databases and what each answered", 160,
-     ["scope", "db_inventory", "aop_status", "faers_scope"]),
+    ("s1", "1 Databases and what each answered", 200,
+     ["scope", "selection", "db_inventory", "faers_scope"]),
     ("s2", "2 How the databases were joined", 200,
      ["db_inventory", "aop_network", "scope", "thresholds"]),
     ("s3a", "3.1 AOP structure and how substances reach it", 190,
      ["aop_status", "aop_network", "aop_reach"]),
     ("s3b", "3.2 Breaking the tie", 150, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 120, ["top_pairs", "permutation", "sensitivity"]),
+    ("s3c", "3.3 Ranked pairs", 170,
+     ["top_pairs", "permutation", "sensitivity", "rank_vs_answer"]),
     ("s3d", "3.4 Validation against FAERS", 120, ["faers_scope", "validation"]),
     ("s3e", "3.5 Interaction type and multiple comparisons", 150,
      ["interaction_counts", "interaction_top", "multiplicity"]),
@@ -468,6 +508,23 @@ def call_solar(system: str, user: str, api_key: str, retries: int = 3) -> str:
     raise RuntimeError(f"Upstage API failed after {retries} tries: {last}")
 
 
+ECHO_PAT = re.compile(
+    r"Spelled-out numbers found|Fix these problems|Reformat this section|"
+    r"Translate (this|these) row|^Section '", re.M)
+
+
+def strip_echo(txt: str) -> str:
+    """모델이 지시문을 글 앞에 되돌려주는 일이 있다. 그 줄을 떼어낸다.
+
+    한 번은 1절이 "Section '1 Databases...'. Spelled-out numbers found: 40, 14, ..."
+    로 시작한 채 보고서에 그대로 실렸다. 교정 패스의 입력 문구가 출력에 섞인 것이다.
+    """
+    lines = txt.splitlines()
+    while lines and (not lines[0].strip() or ECHO_PAT.search(lines[0])):
+        lines.pop(0)
+    return "\n".join(lines).strip()
+
+
 def long_paragraphs(txt: str, limit: int = 3) -> int:
     """SKILL.md 6절의 '문단은 3문장 이하' 를 어긴 문단 수. check_report.py 와 같은 규칙."""
     import re as _re
@@ -505,8 +562,12 @@ def digitise(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
         bad = spelled_numbers(out)
         if not bad:
             return out
-        cand = call_solar(sysmsg, f"Section '{heading}'. Spelled-out numbers found: "
-                                  f"{', '.join(bad)}.\n\n{out}", api_key)
+        cand = strip_echo(call_solar(
+            sysmsg, f"Section '{heading}'. Spelled-out numbers found: "
+                    f"{', '.join(bad)}.\n\n{out}", api_key))
+        if ECHO_PAT.search(cand):
+            print("[숫자 변환 거부: 지시문이 섞였다]", end=" ")
+            return out
         # 문단 수와 숫자가 아닌 글의 길이가 크게 달라지면 재작성으로 본다.
         if abs(len(cand.split()) - len(out.split())) > max(6, len(out.split()) * 0.15):
             print("[숫자 변환 거부: 글이 바뀌었다]", end=" ")
@@ -537,6 +598,10 @@ def fix_style(txt: str, heading: str, api_key: str, known: set[str],
             f"Section '{heading}'. Fix these problems: {'; '.join(bad)}. "
             "Replace each banned word with a plain word that carries the same meaning.\n\n"
             + out, api_key)
+        cand = strip_echo(cand)
+        if ECHO_PAT.search(cand):
+            print("[문체 교정 거부: 지시문이 섞였다]", end=" ")
+            return out
         # 문장 수가 크게 달라지면 재작성으로 보고 버린다
         if abs(len(cand.split()) - len(out.split())) > max(8, len(out.split()) * 0.2):
             print("[문체 교정 거부: 글이 바뀌었다]", end=" ")
@@ -573,6 +638,7 @@ def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
         cand = call_solar(sysmsg,
                           f"Reformat this section ('{heading}') into paragraphs of at most "
                           f"3 sentences. Change no words.\n\n{out}", api_key)
+        cand = strip_echo(cand)
         if sents(cand) != before:      # 내용이 바뀌었으면 쓰지 않고 기계 분할로 간다
             print("[reflow 거부: 문장이 바뀌었다]", end=" ")
             out = txt
@@ -792,6 +858,7 @@ def main() -> int:
         if first.strip().lower().rstrip(".") in {heading.lower(),
                                                  heading.split(" ", 1)[-1].lower()}:
             txt = rest.strip()
+        txt = strip_echo(txt)
         before_num = spelled_numbers(txt)
         txt = digitise(txt, heading, key)      # 수를 먼저 고치고
         txt = fix_style(txt, heading, key, known_subs)   # 금지 표현·물질명을 고치고

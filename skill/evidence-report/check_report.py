@@ -173,6 +173,18 @@ def main() -> int:
         if not ok:
             fails.append(f"필수 절 누락: {label}")
 
+    # 4-a 지시문 누수. 교정 패스에 넣은 문구가 본문에 되돌아온 적이 있다.
+    echo_pat = re.compile(r"Spelled-out numbers found|Fix these problems|"
+                          r"Reformat this section|Translate th\w+ rows?|^Section '", re.M)
+    echoes = [p[:70] for p in body_paras if echo_pat.search(p)]
+    print(f"  prompt text in report    {len(echoes):>4}        "
+          f"{'OK' if not echoes else 'FAIL'}")
+    for e in echoes[:3]:
+        print(f"      {e}…")
+    if echoes:
+        fails.append(f"생성 지시문이 보고서에 섞였다 ({len(echoes)}건). "
+                     "교정 패스의 출력에서 지시문 줄을 떼어낸다.")
+
     # 4-b 본문의 번호 참조. 표·그림 번호는 조판기가 매기므로 생성 모델은 알 수 없다.
     # 전에는 본문이 "Table 3" 이라 썼는데 실제로는 Table 6 이었다.
     numrefs = sorted({m.group(0) for p in body_paras
