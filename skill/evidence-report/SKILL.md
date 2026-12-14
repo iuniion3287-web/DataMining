@@ -159,6 +159,9 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   풀어 쓰게 두었더니 222 가 "twenty-two" 로 바뀌어 틀린 수가 보고서에 들어갔다.
 - **물질 이름은 자료에서 한 글자씩 옮긴다.** 기억으로 쓰지 않는다.
   (alprazolam 을 "alprrazolam" 으로 적은 적이 있다. `check_report.py` 가 자동으로 잡는다.)
+- **본문에 표·그림 번호를 쓰지 않는다.** 번호는 조판 단계에서 매겨지므로 글을 쓰는
+  시점에는 알 수 없다. 추측해서 쓰면 "Table 3" 이 실제로는 Table 6 을 가리키게 된다.
+  "아래 표", "아래 그림" 으로 쓰거나 사실만 적는다. 번호는 캡션이 달고 있다.
 - 문장을 "This study..." 로 시작하지 않는다. 결과를 주어로 쓴다.
   좋은 예: "Codeine and oxycodone share 41 nodes, 12 of them from CTD."
 

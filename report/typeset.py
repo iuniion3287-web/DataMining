@@ -140,7 +140,12 @@ class Builder:
                 else:
                     cut = v[:cellcap - 2]
                     sp = cut.rfind(" ")
-                    cells[i].text = (cut[:sp] if sp > 50 else cut).rstrip(" ,;") + " …"
+                    cut = (cut[:sp] if sp > 50 else cut).rstrip(" ,;")
+                    # 역따옴표 구간 가운데를 자르면 닫는 따옴표가 사라진다.
+                    # 그러면 파일명 안의 한글이 영문 점검에 그대로 걸린다. 닫아 준다.
+                    if cut.count("`") % 2:
+                        cut += "`"
+                    cells[i].text = cut + " …"
         for ri, row in enumerate(t.rows):
             trPr = row._tr.get_or_add_trPr()
             trPr.append(OxmlElement("w:cantSplit"))
@@ -296,19 +301,27 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
     b.figure("fig4_pair_landscape.png",
              "Left: shared-node score by pharmacological pairing; the black bar is the "
              "median. Right: the 15 highest-scoring pairs, coloured by group.", 6.5)
-    b.table(pairs, [("rank", "#"), ("name_a", "Substance A"), ("name_b", "Substance B"),
-                    ("group_pair", "Groups"), ("shared_count", "Shared nodes"),
-                    ("shared_idf", "Score"), ("top_shared_nodes", "Highest-weight shared nodes")],
-            "The ten highest-scoring pairs. 'Score' is the IDF-weighted shared-node score; "
-            "'Shared nodes' is the unweighted count, shown because the two can disagree.",
-            limit=10, widths=[0.3, 1.1, 1.1, 1.1, 0.7, 0.6, 2.0])
-    b.table(perm, [("name_a", "Substance A"), ("name_b", "Substance B"),
-                   ("observed_shared_idf", "Observed"), ("null_mean", "Null mean"),
-                   ("z_score", "z"), ("q_value_BH", "q (BH)")],
-            "Pairs sharing more than their own degree-preserving null. The null swaps edges "
-            "within node type, so node frequency, substance degree and node-type mix are all "
-            "preserved. P-values use a normal approximation to the null.",
-            limit=8, widths=[1.3, 1.3, 0.9, 0.9, 0.6, 0.9])
+    # 순열 검정 표는 같은 상위 쌍을 다시 싣고 있었다. 통계량만 열로 붙인다.
+    perm_by = {frozenset((r["name_a"], r["name_b"])): r for r in perm}
+    top_rows = []
+    for r in pairs[:10]:
+        pm = perm_by.get(frozenset((r["name_a"], r["name_b"])), {})
+        top_rows.append({**r,
+                         "null_mean": pm.get("null_mean", "-"),
+                         "z_score": pm.get("z_score", "-"),
+                         "q_value_BH": pm.get("q_value_BH", "-")})
+    b.table(top_rows,
+            [("rank", "#"), ("name_a", "Substance A"), ("name_b", "Substance B"),
+             ("group_pair", "Groups"), ("shared_count", "Nodes"),
+             ("shared_idf", "Score"), ("null_mean", "Null mean"),
+             ("z_score", "z"), ("q_value_BH", "q (BH)"),
+             ("top_shared_nodes", "Highest-weight shared nodes")],
+            "The ten highest-scoring pairs, with each pair's own permutation null beside it. "
+            "'Score' is the IDF-weighted shared-node score and 'Nodes' the unweighted count, "
+            "shown because the two can disagree. The null swaps edges within node type, so "
+            "node frequency, substance degree and node-type mix are preserved; p-values use "
+            "a normal approximation to that null.",
+            limit=10, widths=[0.25, 0.95, 0.95, 0.9, 0.5, 0.55, 0.6, 0.45, 0.6, 1.3])
     b.table(sens, [("variant", "Variant"), ("what_changed", "What was removed"),
                    ("spearman_rho", "Rank ρ"), ("top20_retained", "Top 20 kept"),
                    ("new_top_pair", "New top pair")],
@@ -355,15 +368,6 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "more often than pairs with complementary mechanisms. Ω compares the observed "
              "count with a multiplicative-independence expectation, so dose-additive "
              "combinations fall below it.", 6.4)
-    b.table(rd(TAB / "mechanism_test.csv"),
-            [("outcome", "Classified as"), ("same_mechanism_n", "Same mechanism"),
-             ("same_mechanism_pct", "%"), ("complementary_n", "Complementary"),
-             ("complementary_pct", "%"),
-             ("odds_ratio_same_vs_complementary", "OR"), ("fisher_p", "p")],
-            "Same mechanism class against complementary mechanisms. Pairs containing a drug "
-            "with an antiseizure indication are excluded.",
-            limit=4, widths=[1.1, 1.1, 0.5, 1.1, 0.5, 0.6, 0.9])
-
     b.figure("fig9_mechanism_definitions.png",
              "Left: the antagonism rate under three definitions of 'same mechanism'. The "
              "pharmacological class label, sharing a ChEMBL target and sharing an AOP entry "
@@ -372,12 +376,16 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
     b.table(rd(TAB / "mechanism_definitions.csv"),
             [("definition", "Definition of 'same mechanism'"),
              ("same_n", "Same n"), ("same_antagonism_pct", "Antag. %"),
+             ("same_synergy", "Syn. n"),
              ("different_n", "Diff. n"), ("different_antagonism_pct", "Antag. %"),
+             ("different_synergy", "Syn. n"),
              ("odds_ratio_antagonism", "OR"), ("fisher_p", "p")],
-            "The same test under three definitions. The class label gives the largest odds "
-            "ratio, so it overstates the effect; the two molecular definitions are smaller "
-            "but still below p 0.01.",
-            limit=3, widths=[2.1, 0.5, 0.65, 0.5, 0.65, 0.5, 0.75])
+            "The antagonism test under three definitions of 'same mechanism', with the "
+            "synergy counts beside them. The first row is the pharmacological class label "
+            "used in the text; it gives the largest odds ratio, so the label overstates the "
+            "effect. The two molecular definitions are smaller but still below p 0.01. "
+            "Pairs containing a drug with an antiseizure indication are excluded.",
+            limit=3, widths=[1.75, 0.45, 0.6, 0.45, 0.45, 0.6, 0.45, 0.45, 0.65])
 
     # 과제 필수 내용 3: 최종 조합과 상승작용 가능성의 근거.
     b.heading("3.7 Final combinations and why synergy is plausible", 10)
@@ -440,7 +448,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                        ("status", "Status")],
             "Attempts, mistakes and improvements. Translated from "
             "experiment/attempt_log.md by the same model that wrote the report.",
-            limit=200, cellcap=84,
+            limit=200, cellcap=72,
             widths=[0.25, 1.5, 1.3, 1.4, 1.5, 0.55])
 
     b.heading("6 Limitations")

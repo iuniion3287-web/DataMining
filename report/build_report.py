@@ -417,22 +417,22 @@ SECTIONS = [
     ("abstract", "Abstract", 120,
      ["scope", "db_inventory", "aop_network", "permutation", "validation",
       "interaction_counts"]),
-    ("s1", "1 Databases and what each answered", 200,
+    ("s1", "1 Databases and what each answered", 160,
      ["scope", "db_inventory", "aop_status", "faers_scope"]),
-    ("s2", "2 How the databases were joined", 250,
+    ("s2", "2 How the databases were joined", 200,
      ["db_inventory", "aop_network", "scope", "thresholds"]),
     ("s3a", "3.1 AOP structure and how substances reach it", 190,
      ["aop_status", "aop_network", "aop_reach"]),
     ("s3b", "3.2 Breaking the tie", 150, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 150, ["top_pairs", "permutation", "sensitivity"]),
-    ("s3d", "3.4 Validation against FAERS", 150, ["faers_scope", "validation"]),
-    ("s3e", "3.5 Interaction type and multiple comparisons", 180,
+    ("s3c", "3.3 Ranked pairs", 120, ["top_pairs", "permutation", "sensitivity"]),
+    ("s3d", "3.4 Validation against FAERS", 120, ["faers_scope", "validation"]),
+    ("s3e", "3.5 Interaction type and multiple comparisons", 150,
      ["interaction_counts", "interaction_top", "multiplicity"]),
     ("s3f", "3.6 What the shared-node score actually measures", 240,
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
-    ("s3g", "3.7 Final combinations and why synergy is plausible", 230,
+    ("s3g", "3.7 Final combinations and why synergy is plausible", 180,
      ["final_combinations", "multiplicity"]),
-    ("s4", "4 Extra analyses", 180, ["extra_psychiatric", "extra_pharmacogenomic"]),
+    ("s4", "4 Extra analyses", 140, ["extra_psychiatric", "extra_pharmacogenomic"]),
     ("s6", "6 Limitations", 260,
      ["no_prediction", "ctd_dependence", "sensitivity", "faers_scope", "confounding"]),
 ]
@@ -514,6 +514,36 @@ def digitise(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
         out = cand
     if spelled_numbers(out):
         print(f"[풀어 쓴 수 남음: {', '.join(spelled_numbers(out))}]", end=" ")
+    return out
+
+
+def fix_style(txt: str, heading: str, api_key: str, known: set[str],
+              tries: int = 2) -> str:
+    """금지 표현과 물질명 오타를 고친다. 시도 기록표에만 있던 점검을 본문에도 쓴다.
+
+    지침에 적어 두어도 모델이 가끔 어긴다. 'robust' 한 단어가 본문에 남은 적이 있다.
+    사람이 보고서를 고치는 대신 같은 모델에게 그 자리만 고치게 한다.
+    """
+    out = txt
+    for _ in range(tries):
+        bad = style_problems(out, known)
+        if not bad:
+            return out
+        cand = call_solar(
+            "You revise English scientific prose. Keep every number, identifier, statistic "
+            "and substance name exactly as written, except where the instruction says a "
+            "name is misspelled. Keep the meaning and the sentence count. Return the prose "
+            "only.",
+            f"Section '{heading}'. Fix these problems: {'; '.join(bad)}. "
+            "Replace each banned word with a plain word that carries the same meaning.\n\n"
+            + out, api_key)
+        # 문장 수가 크게 달라지면 재작성으로 보고 버린다
+        if abs(len(cand.split()) - len(out.split())) > max(8, len(out.split()) * 0.2):
+            print("[문체 교정 거부: 글이 바뀌었다]", end=" ")
+            return out
+        out = cand
+    if style_problems(out, known):
+        print(f"[문체 교정 실패: {'; '.join(style_problems(out, known))}]", end=" ")
     return out
 
 
@@ -703,6 +733,7 @@ def main() -> int:
             print(f"  {k:24} {len(v):6} chars")
         return 0
 
+    known_subs = _known_substances()
     key = ENV.get("UPSTAGE_API_KEY", "")
     if not key:
         print("UPSTAGE_API_KEY 가 없다. .env.example 을 보고 .env 에 넣는다.")
@@ -731,8 +762,11 @@ def main() -> int:
         "Spelling them out has turned 222 into 'twenty-two'.\n"
         "- Copy every substance name letter for letter from the facts. Check each name "
         "before writing it; 'alprazolam' has been mistyped as 'alprrazolam'.\n"
-        "- Tables and figures are inserted separately. Do not reproduce the tables. "
-        "Refer to them as 'Table n' / 'Figure n' only if the instruction says so.\n"
+        "- Tables and figures are inserted separately and NUMBERED BY THE BUILD SCRIPT, "
+        "not by you. Never write 'Table 3', 'Figure 5' or any numbered reference: you "
+        "cannot know the number and every such reference has come out wrong. Write 'the "
+        "table below', 'the figure below', or simply state the fact. Do not reproduce the "
+        "table contents as prose.\n"
         "- Report negative or inconclusive results as they are.\n"
         "- A fact block may end with a note like '(12 more rows in the CSV)'. That is "
         "bookkeeping about the file, not a finding. Never write a sentence about it.\n"
@@ -760,6 +794,7 @@ def main() -> int:
             txt = rest.strip()
         before_num = spelled_numbers(txt)
         txt = digitise(txt, heading, key)      # 수를 먼저 고치고
+        txt = fix_style(txt, heading, key, known_subs)   # 금지 표현·물질명을 고치고
         before_long = long_paragraphs(txt)
         txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
         written[key_name] = txt

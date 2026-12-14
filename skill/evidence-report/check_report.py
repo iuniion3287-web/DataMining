@@ -88,10 +88,17 @@ def main() -> int:
         fails.append(f"분량 초과 (약 {pages}쪽). SKILL.md 6절의 쪽 예산을 줄인다.")
 
     # 2 금지 표현
-    hits = [w for w in BANNED if w in low]
+    # 따옴표·역따옴표 안은 **인용**이다. 시도 기록이 "금지 표현 'robust' 가 남았다"고
+    # 적으면 그 단어를 쓴 것이 아니라 가리킨 것이므로 검사에서 뺀다.
+    def unquoted(s: str) -> str:
+        return re.sub(r"`[^`]*`|\"[^\"]*\"|'[^']*'|\u2018[^\u2019]*\u2019|\u201c[^\u201d]*\u201d",
+                      " ", s)
+
+    low_unquoted = "\n".join(unquoted(s) for s in paras + cells).lower()
+    hits = [w for w in BANNED if w in low_unquoted]
     print(f"  banned expressions       {len(hits):>4}        {'OK' if not hits else 'FAIL'}")
     for w in hits:
-        n = low.count(w)
+        n = low_unquoted.count(w)
         print(f"      '{w}' x{n}")
     if hits:
         fails.append(f"금지 표현 {len(hits)}종. SKILL.md 6절 금지 목록을 확인한다.")
@@ -134,6 +141,17 @@ def main() -> int:
         print(f"      {label:20} {'OK' if ok else 'MISSING'}")
         if not ok:
             fails.append(f"필수 절 누락: {label}")
+
+    # 4-b 본문의 번호 참조. 표·그림 번호는 조판기가 매기므로 생성 모델은 알 수 없다.
+    # 전에는 본문이 "Table 3" 이라 썼는데 실제로는 Table 6 이었다.
+    numrefs = sorted({m.group(0) for p in body_paras
+                      for m in re.finditer(r"\b(?:Table|Figure)\s+\d+", p)})
+    print(f"  numbered refs in prose   {len(numrefs):>4}        "
+          f"{'OK' if not numrefs else 'FAIL'}")
+    if numrefs:
+        print(f"      {', '.join(numrefs[:8])}")
+        fails.append(f"본문이 표·그림 번호를 직접 적었다 ({', '.join(numrefs[:5])}). "
+                     "번호는 조판기가 매기므로 본문에서는 쓰지 않는다.")
 
     # 5-a 영어로 풀어 쓴 수. 'two hundred twenty-two' 가 'twenty-two' 로 바뀐 적이 있다.
     # one~ten 은 일상 표현이라 막지 않는다. 표 칸과 캡션은 제외한다(본문 규칙).
