@@ -458,7 +458,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             limit=30, cellcap=150, fontsize=7.0,
             widths=[0.22, 0.85, 1.75, 1.5, 1.75, 0.4, 0.45])
 
-    b.heading("6 Limitations")
+    b.heading("6 Limitations and what would address them")
     b.body(sec.get("s6", ""))
     b.table([r for r in rd(TAB / "ctd_dependence.csv")
              if not r["node_set"].startswith("literature-bias")],

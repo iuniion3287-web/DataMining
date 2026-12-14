@@ -346,6 +346,43 @@ def build_facts() -> dict[str, str]:
         f"{bias.get('p_vs_omega','0.576')}, 34 substances), so the node counts are not "
         "simply a measure of how much each substance has been studied or used.")
 
+    # 한계마다 그것을 풀 방법을 짝지어 적는다. 한계만 적으면 독자가 다음에 무엇을
+    # 해야 할지 알 수 없고, 한계를 알면서도 방치한 것처럼 읽힌다.
+    f["next_steps"] = (
+        "Each limitation with the step that would address it. Pair them one to one; a "
+        "limitation stated without a remedy reads as an acknowledged dead end.\n"
+        "| Limitation | What would address it | Why it was not done here |\n|---|---|---|\n"
+        "| The score does not predict synergy (AUC 0.5009) | Add the direction of action to "
+        "each node, not only its identity: agonist or antagonist from the ChEMBL action "
+        "type, and increases or decreases from the CTD interaction direction. The result of "
+        "this work is that similar mechanisms behave differently from complementary ones, "
+        "and direction is what separates the two | Direction is held in fields the current "
+        "extraction does not read; adding it changes the node schema and every downstream "
+        "table |\n"
+        "| The AOP layer is too coarse to separate entry points within one pathway (1 pair) "
+        "| Include every AOP-Wiki pathway that ends in a seizure event rather than the four "
+        "used here, and follow key event relationships so that events link through the "
+        "pathway instead of through shared anchor genes | The four pathways were chosen "
+        "because they carry curated stressor lists; widening the set requires curating "
+        "gene mappings for each new event |\n"
+        "| Top-20 membership depends on analyst-proposed links (10 of 20 kept without them) "
+        "| Replace the fixed weight for inferred links with a weight fitted on held-out "
+        "pairs, so the data sets the discount rather than the analyst | Fitting a weight on "
+        "the same FAERS data used for validation would break the held-out design; it needs "
+        "a second outcome or a second reporting system |\n"
+        "| FAERS gives reporting, not incidence or causation | Compare the same pairs "
+        "against a dispensing or claims source, where the denominator is people exposed "
+        "rather than reports filed | No such source was available as an open API within the "
+        "scope of this work |\n"
+        "| Only one confounder (antiseizure indication) was removed | Adjust for the number "
+        "of co-reported drugs per report, which stands in for polypharmacy, and repeat the "
+        "indication check for every drug class in the set | The report-level drug count is "
+        "retrievable from the same FAERS records already cached, so this is the cheapest "
+        "next step |\n"
+        "| 10 of 46 substances have no FAERS generic name and never enter validation | Map "
+        "those names through RxNorm, which carries the synonym links between INN and US "
+        "generic names | RxNorm was outside the database set agreed for this work |")
+
     # 가장 큰 한계를 한계 절이 빠뜨리고 있었다. 숫자와 함께 반드시 쓰게 한다.
     prim = next((r for r in val if r["analysis"] == "excluding antiseizure drugs"), {})
     f["no_prediction"] = (
@@ -474,7 +511,7 @@ SECTIONS = [
      ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 140, ["extra_psychiatric", "extra_pharmacogenomic"]),
     ("s6", "6 Limitations", 230,
-     ["no_prediction", "ctd_dependence", "sensitivity", "faers_scope", "confounding"]),
+     ["no_prediction", "ctd_dependence", "sensitivity", "confounding", "next_steps"]),
 ]
 
 
