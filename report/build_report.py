@@ -289,6 +289,7 @@ def build_facts() -> dict[str, str]:
     # 숫자로 된 선택마다 근거를 밝힌다. 출처가 있으면 출처를, 없으면 값을 바꿔 본 결과를.
     thr = rd(TAB / "threshold_sensitivity.csv")
     f["thresholds"] = (
+        "The variation results are SHOWN AS A TABLE; do not restate the rows.\n"
         "Every numeric cut-off in the join, and what justifies it. Three come from the "
         "source databases or from published method, and are cited. Three were chosen by the "
         "analyst with no external basis; for those the value was varied and the effect on "
@@ -348,40 +349,15 @@ def build_facts() -> dict[str, str]:
 
     # 한계마다 그것을 풀 방법을 짝지어 적는다. 한계만 적으면 독자가 다음에 무엇을
     # 해야 할지 알 수 없고, 한계를 알면서도 방치한 것처럼 읽힌다.
+    # 이 표는 조판에서 표로 들어간다. 사실 묶음에는 행을 넣지 않는다.
+    # 표를 markdown 으로 넘기면 모델이 그 행을 전부 산문으로 풀어 쓴다. 6절이
+    # 분량 목표의 3배가 된 원인이 이것이었다.
     f["next_steps"] = (
-        "Each limitation with the step that would address it. Pair them one to one; a "
-        "limitation stated without a remedy reads as an acknowledged dead end.\n"
-        "| Limitation | What would address it | Why it was not done here |\n|---|---|---|\n"
-        "| The score does not predict synergy (AUC 0.5009) | Add the direction of action to "
-        "each node, not only its identity: agonist or antagonist from the ChEMBL action "
-        "type, and increases or decreases from the CTD interaction direction. The result of "
-        "this work is that similar mechanisms behave differently from complementary ones, "
-        "and direction is what separates the two | Direction is held in fields the current "
-        "extraction does not read; adding it changes the node schema and every downstream "
-        "table |\n"
-        "| The AOP layer is too coarse to separate entry points within one pathway (1 pair) "
-        "| Include every AOP-Wiki pathway that ends in a seizure event rather than the four "
-        "used here, and follow key event relationships so that events link through the "
-        "pathway instead of through shared anchor genes | The four pathways were chosen "
-        "because they carry curated stressor lists; widening the set requires curating "
-        "gene mappings for each new event |\n"
-        "| Top-20 membership depends on analyst-proposed links (10 of 20 kept without them) "
-        "| Replace the fixed weight for inferred links with a weight fitted on held-out "
-        "pairs, so the data sets the discount rather than the analyst | Fitting a weight on "
-        "the same FAERS data used for validation would break the held-out design; it needs "
-        "a second outcome or a second reporting system |\n"
-        "| FAERS gives reporting, not incidence or causation | Compare the same pairs "
-        "against a dispensing or claims source, where the denominator is people exposed "
-        "rather than reports filed | No such source was available as an open API within the "
-        "scope of this work |\n"
-        "| Only one confounder (antiseizure indication) was removed | Adjust for the number "
-        "of co-reported drugs per report, which stands in for polypharmacy, and repeat the "
-        "indication check for every drug class in the set | The report-level drug count is "
-        "retrievable from the same FAERS records already cached, so this is the cheapest "
-        "next step |\n"
-        "| 10 of 46 substances have no FAERS generic name and never enter validation | Map "
-        "those names through RxNorm, which carries the synonym links between INN and US "
-        "generic names | RxNorm was outside the database set agreed for this work |")
+        "SHOWN AS A TABLE in the report: each limitation, the step that would address it, "
+        "and why it was not done here. Do not restate the rows. Write two sentences: that "
+        f"every limitation carries a paired next step ({len(rd(ROOT / 'experiment' / 'next_steps.csv'))} "
+        "of them), and that the cheapest one is adjusting for the number of co-reported "
+        "drugs per report, because that count is already in the cached FAERS records.")
 
     # 가장 큰 한계를 한계 절이 빠뜨리고 있었다. 숫자와 함께 반드시 쓰게 한다.
     prim = next((r for r in val if r["analysis"] == "excluding antiseizure drugs"), {})
@@ -407,6 +383,7 @@ def build_facts() -> dict[str, str]:
     syn_lost = [r for r in mrows
                 if r["type_uncorrected"] == "synergy" and r["type_BH"] != "synergy"]
     f["multiplicity"] = (
+        "The correction counts are SHOWN AS A TABLE; do not restate the rows.\n"
         "Multiple comparisons. The permutation test was Benjamini-Hochberg corrected, but "
         "the interaction-type classification was not: each of 163 pairs was judged against "
         "its own 95% credible interval. If every true value were 0, about 8.2 pairs would "
@@ -483,6 +460,7 @@ def build_facts() -> dict[str, str]:
     pk = rd(TAB / "extra_pgx_kinds.csv")
     pcov = rd(TAB / "extra_pgx_coverage.csv")
     f["extra_deep"] = (
+        "Both tables are SHOWN AS TABLES in the report; do not restate their rows.\n"
         "Both extra analyses were counted at too coarse a grain at first, and splitting "
         "them changes what they mean.\n"
         "Psychiatric overlap. CTD records why a chemical is linked to a disease: "
@@ -538,24 +516,24 @@ SECTIONS = [
     ("abstract", "Abstract", 110,
      ["scope", "db_inventory", "aop_network", "permutation", "validation",
       "interaction_counts"]),
-    ("s1", "1 Databases and what each answered", 200,
+    ("s1", "1 Databases and what each answered", 130,
      ["scope", "selection", "db_inventory", "faers_scope"]),
-    ("s2", "2 How the databases were joined", 200,
+    ("s2", "2 How the databases were joined", 140,
      ["db_inventory", "aop_network", "scope", "thresholds"]),
     ("s3a", "3.1 AOP structure and how substances reach it", 150,
      ["aop_status", "aop_network", "aop_reach"]),
     ("s3b", "3.2 Breaking the tie", 110, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 150,
+    ("s3c", "3.3 Ranked pairs", 110,
      ["top_pairs", "permutation", "sensitivity", "rank_vs_answer"]),
     ("s3d", "3.4 Validation against FAERS", 120, ["faers_scope", "validation"]),
     ("s3e", "3.5 Interaction type and multiple comparisons", 150,
      ["interaction_counts", "interaction_top", "multiplicity"]),
-    ("s3f", "3.6 What the shared-node score actually measures", 200,
+    ("s3f", "3.6 What the shared-node score actually measures", 150,
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
-    ("s3g", "3.7 Final combinations and why synergy is plausible", 180,
+    ("s3g", "3.7 Final combinations and why synergy is plausible", 120,
      ["final_combinations", "multiplicity"]),
-    ("s4", "4 Extra analyses", 230, ["extra_deep", "extra_psychiatric"]),
-    ("s6", "6 Limitations", 230,
+    ("s4", "4 Extra analyses", 140, ["extra_deep", "extra_psychiatric"]),
+    ("s6", "6 Limitations", 150,
      ["no_prediction", "ctd_dependence", "sensitivity", "confounding", "next_steps"]),
 ]
 
@@ -727,34 +705,42 @@ def split_long(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
 
 
 def polish(txt: str, heading: str, api_key: str, known: set[str],
-           tries: int = 3) -> str:
+           target: int = 0, tries: int = 3) -> str:
     """문장 길이·금지 표현·물질명 철자를 **한 번에** 고친다.
 
     따로 돌리면 서로를 되돌린다. 문장을 끊으면 표현이 바뀌어 금지 표현이 다시
     들어오고, 금지 표현을 고치면 문장이 다시 길어졌다. 제약을 한 요청에 모아
     둘 다 만족하는 글을 받는다.
     """
-    sysmsg = ("You revise English scientific prose under three constraints at once. "
+    sysmsg = ("You revise English scientific prose under four constraints at once. "
               "(1) No sentence may exceed 25 words; split long ones. "
               "(2) Do not use the listed banned words; replace each with a plain word. "
               "(3) Spell every substance name exactly as the instruction gives it. "
+              "(4) Meet the word count the instruction gives, by cutting facts that a "
+              "table already shows, never by merging sentences. "
               "Keep every number, statistic and identifier unchanged. Do not add, remove "
               "or reorder any fact, and do not merge sentences. Return the prose only.")
     out = txt
     for _ in range(tries):
         bad = style_problems(out, known)
         longs = long_sentences(out)
-        if not bad and not longs:
+        n = len(out.split())
+        over = target and n > target * 1.15
+        if not bad and not longs and not over:
             return out
         what = []
         if bad:
             what.append("banned words or misspellings: " + "; ".join(bad))
         if longs:
             what.append(f"{len(longs)} sentences exceed 25 words")
+        if over:
+            what.append(f"the section is {n} words and must be about {target}, so cut "
+                        f"roughly {n - target} words of restated table rows")
         cand = strip_echo(call_solar(
             sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key))
-        if ECHO_PAT.search(cand) or abs(len(cand.split()) - len(out.split())) > max(
-                12, len(out.split()) * 0.2):
+        grew = len(cand.split()) > len(out.split()) * 1.2 + 12
+        shrank_too_far = target and len(cand.split()) < target * 0.6
+        if ECHO_PAT.search(cand) or grew or shrank_too_far:
             print("[다듬기 거부: 글이 바뀌었다]", end=" ")
             return out
         out = cand
@@ -980,6 +966,11 @@ def main() -> int:
         "Spelling them out has turned 222 into 'twenty-two'.\n"
         "- Copy every substance name letter for letter from the facts. Check each name "
         "before writing it; 'alprazolam' has been mistyped as 'alprrazolam'.\n"
+        "- EVERY markdown table inside the facts is ALSO printed as a real table in the "
+        "report. Never restate its rows in prose: that doubles the length and tells the "
+        "reader nothing the table does not already show. Give the one or two numbers the "
+        "argument turns on, then say what the table means. If a fact block says SHOWN AS A "
+        "TABLE, write interpretation only.\n"
         "- Tables and figures are inserted separately and NUMBERED BY THE BUILD SCRIPT, "
         "not by you. Never write 'Table 3', 'Figure 5' or any numbered reference: you "
         "cannot know the number and every such reference has come out wrong. Write 'the "
@@ -1013,7 +1004,9 @@ def main() -> int:
         txt = strip_echo(txt)
         before_num = spelled_numbers(txt)
         txt = digitise(txt, heading, key)      # 수를 먼저 고치고
-        txt = polish(txt, heading, key, known_subs)      # 문장 길이·금지 표현·철자를 한 번에
+        # 분량·문장 길이·금지 표현·철자를 한 요청에 모아 고친다.
+        # 따로 돌리면 줄이기와 문장 끊기가 서로를 되돌린다.
+        txt = polish(txt, heading, key, known_subs, target=words)
         before_long = long_paragraphs(txt)
         txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
         written[key_name] = txt

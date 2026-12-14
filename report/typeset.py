@@ -477,6 +477,13 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
 
     b.heading("6 Limitations and what would address them")
     b.body(sec.get("s6", ""))
+    b.table(rd(ROOT / "experiment" / "next_steps.csv"),
+            [("limitation", "Limitation"),
+             ("what_would_address_it", "What would address it"),
+             ("why_not_done_here", "Why it was not done here")],
+            "Each limitation with the step that would address it. The steps come from what "
+            "this work found, not from a general wish for more data.",
+            limit=10, fontsize=7.0, cellcap=200, widths=[1.5, 2.6, 2.2])
     b.table([r for r in rd(TAB / "ctd_dependence.csv")
              if not r["node_set"].startswith("literature-bias")],
             [("node_set", "Node set"), ("spearman_rho_vs_omega", "ρ vs Ω"),

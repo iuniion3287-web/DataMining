@@ -118,6 +118,21 @@ def main() -> int:
     if pages > MAX_PAGES:
         fails.append(f"분량 초과 (약 {pages}쪽). SKILL.md 6절의 쪽 예산을 줄인다.")
 
+    # 1-b 글과 표·그림의 균형. 채점 기준이 "글을 줄이고 시각화와 표를 배치"이므로
+    # 비율을 숫자로 본다. 캡션은 표·그림에 딸린 설명이라 글 쪽에 넣지 않는다.
+    cap_chars = sum(len(s) for s in paras if re.match(r"^(Table|Figure)\s+\d+\.", s))
+    prose_chars = sum(len(s) for s in paras) - cap_chars
+    tbl_chars2 = sum(len(s) for s in cells)
+    total_chars = prose_chars + cap_chars + tbl_chars2
+    share = 100 * prose_chars / total_chars if total_chars else 0
+    status2 = "OK" if share <= 50 else ("WARN" if share <= 60 else "FAIL")
+    print(f"  prose share              {share:>4.0f}%  / 50   {status2}")
+    if status2 == "FAIL":
+        fails.append(f"본문이 전체 글자의 {share:.0f}% 다. 표가 이미 보여주는 사실을 "
+                     "본문에서 빼고 해석만 남긴다.")
+    elif status2 == "WARN":
+        warns.append(f"prose is {share:.0f}% of the text")
+
     # 2 금지 표현
     # 따옴표·역따옴표 안은 **인용**이다. 시도 기록이 "금지 표현 'robust' 가 남았다"고
     # 적으면 그 단어를 쓴 것이 아니라 가리킨 것이므로 검사에서 뺀다.
