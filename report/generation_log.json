@@ -9,7 +9,7 @@
     {
       "section": "Abstract",
       "target_words": 110,
-      "returned_words": 108,
+      "returned_words": 84,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [
@@ -29,8 +29,8 @@
     {
       "section": "1 Databases and what each answered",
       "target_words": 200,
-      "returned_words": 192,
-      "long_paragraphs_before_reflow": 2,
+      "returned_words": 214,
+      "long_paragraphs_before_reflow": 4,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [
         "Twelve"
@@ -47,12 +47,12 @@
     {
       "section": "2 How the databases were joined",
       "target_words": 200,
-      "returned_words": 197,
-      "long_paragraphs_before_reflow": 2,
+      "returned_words": 272,
+      "long_paragraphs_before_reflow": 4,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
-      "long_sentences_after": 2,
+      "long_sentences_after": 4,
       "facts_used": [
         "db_inventory",
         "aop_network",
@@ -63,7 +63,7 @@
     {
       "section": "3.1 AOP structure and how substances reach it",
       "target_words": 150,
-      "returned_words": 141,
+      "returned_words": 140,
       "long_paragraphs_before_reflow": 2,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -78,7 +78,7 @@
     {
       "section": "3.2 Breaking the tie",
       "target_words": 110,
-      "returned_words": 88,
+      "returned_words": 97,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -91,12 +91,12 @@
     {
       "section": "3.3 Ranked pairs",
       "target_words": 150,
-      "returned_words": 198,
-      "long_paragraphs_before_reflow": 3,
+      "returned_words": 261,
+      "long_paragraphs_before_reflow": 2,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
-      "long_sentences_after": 1,
+      "long_sentences_after": 3,
       "facts_used": [
         "top_pairs",
         "permutation",
@@ -107,7 +107,7 @@
     {
       "section": "3.4 Validation against FAERS",
       "target_words": 120,
-      "returned_words": 98,
+      "returned_words": 106,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -121,7 +121,7 @@
     {
       "section": "3.5 Interaction type and multiple comparisons",
       "target_words": 150,
-      "returned_words": 126,
+      "returned_words": 151,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -136,7 +136,7 @@
     {
       "section": "3.6 What the shared-node score actually measures",
       "target_words": 200,
-      "returned_words": 245,
+      "returned_words": 259,
       "long_paragraphs_before_reflow": 3,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
@@ -151,12 +151,12 @@
     {
       "section": "3.7 Final combinations and why synergy is plausible",
       "target_words": 180,
-      "returned_words": 257,
+      "returned_words": 214,
       "long_paragraphs_before_reflow": 1,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
-      "long_sentences_after": 4,
+      "long_sentences_after": 3,
       "facts_used": [
         "final_combinations",
         "multiplicity"
@@ -164,27 +164,27 @@
     },
     {
       "section": "4 Extra analyses",
-      "target_words": 140,
-      "returned_words": 128,
-      "long_paragraphs_before_reflow": 1,
+      "target_words": 230,
+      "returned_words": 295,
+      "long_paragraphs_before_reflow": 2,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
-      "long_sentences_after": 0,
+      "long_sentences_after": 2,
       "facts_used": [
-        "extra_psychiatric",
-        "extra_pharmacogenomic"
+        "extra_deep",
+        "extra_psychiatric"
       ]
     },
     {
       "section": "6 Limitations",
       "target_words": 230,
-      "returned_words": 701,
+      "returned_words": 710,
       "long_paragraphs_before_reflow": 5,
       "long_paragraphs_after_reflow": 0,
       "spelled_numbers_before": [],
       "spelled_numbers_after": [],
-      "long_sentences_after": 0,
+      "long_sentences_after": 5,
       "facts_used": [
         "no_prediction",
         "ctd_dependence",
@@ -195,8 +195,8 @@
     }
   ],
   "attempt_rows": {
-    "source": 15,
-    "translated": 15,
+    "source": 16,
+    "translated": 16,
     "korean_chars_left": 0
   }
 }

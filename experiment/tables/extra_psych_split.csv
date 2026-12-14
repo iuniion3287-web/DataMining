@@ -1,0 +1,664 @@
+﻿ids_a,name_a,ids_b,name_b,shared_therapeutic,shared_marker_mechanism,only_therapeutic,only_marker_mechanism,example_therapeutic,example_marker_mechanism,db,evidence
+NC 004,COCAINE,PM 005,METAMFETAMINE,1,25,no,no,Cocaine-Related Disorders,AIDS Dementia Complex; Agoraphobia; Antisocial Personality Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PD 002,DEXAMFETAMINE,3,22,no,no,Attention Deficit Disorder with Hyperactivity; Cocaine-Related Disorders; Depressive Disorder,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PD 002,DEXAMFETAMINE,5,20,no,no,Amnesia; Attention Deficit Disorder with Hyperactivity; Cataplexy,Amphetamine-Related Disorders; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PM 007,METHYLPHENIDATE,8,17,no,no,Amphetamine-Related Disorders; Attention Deficit Disorder with Hyperactivity; Cataplexy,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PA 003,AMFETAMINE,1,22,no,no,Attention Deficit Disorder with Hyperactivity,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PM 007,METHYLPHENIDATE,3,19,no,no,Attention Deficit Disorder with Hyperactivity; Cocaine-Related Disorders; Depressive Disorder,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PL 004,LORAZEPAM,12,9,no,no,Alcohol Withdrawal Delirium; Anxiety Disorders; Bipolar Disorder,"Amnesia; Amnesia, Anterograde; Anxiety Disorders",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PM 007,METHYLPHENIDATE,5,15,no,no,Attention Deficit Disorder with Hyperactivity; Bipolar Disorder; Cataplexy,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NM 002,METHADONE,1,18,no,no,Cocaine-Related Disorders,Child Behavior Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PD 006,DIAZEPAM,2,17,no,no,Cocaine-Related Disorders; Depressive Disorder,Agoraphobia; Anxiety Disorders; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PD 006,DIAZEPAM,8,11,no,no,Agoraphobia; Anxiety Disorders; Bipolar Disorder,Amnesia; Anxiety Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PM 005,METAMFETAMINE,2,17,no,no,Cocaine-Related Disorders; Narcolepsy,Amphetamine-Related Disorders; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PM 007,METHYLPHENIDATE,7,12,no,no,Bipolar Disorder; Cocaine-Related Disorders; Cognition Disorders,Amnesia; Anxiety Disorders; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PM 011,MDMA,0,19,no,yes,,Alcoholism; Amphetamine-Related Disorders; Anxiety Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PM 011,MDMA,0,18,no,yes,,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PL 004,LORAZEPAM,8,10,no,no,Anxiety Disorders; Bipolar Disorder; Depressive Disorder,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PA 004,ALPRAZOLAM,1,16,no,no,Depressive Disorder,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PM 005,METAMFETAMINE,1,16,no,no,Narcolepsy,Amphetamine-Related Disorders; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PD 006,DIAZEPAM,11,6,no,no,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,"Disorders of Excessive Somnolence; Disruptive, Impulse Control, and Conduct Disorders; Paranoid Disorders",CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PD 006,DIAZEPAM,5,12,no,no,Cocaine-Related Disorders; Conduct Disorder; Depressive Disorder,Anxiety Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NM 009,MORPHINE,1,15,no,no,Depressive Disorder,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PD 006,DIAZEPAM,3,13,no,no,Delirium; Depressive Disorder; Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Capgras Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PM 011,MDMA,0,16,no,yes,,Amphetamine-Related Disorders; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PA 004,ALPRAZOLAM,2,13,no,no,Bipolar Disorder; Schizophrenia,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PD 002,DEXAMFETAMINE,3,12,no,no,Depressive Disorder; Schizophrenia; Sleep Initiation and Maintenance Disorders,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PM 005,METAMFETAMINE,1,14,no,no,Cocaine-Related Disorders,Agoraphobia; Anxiety Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PM 007,METHYLPHENIDATE,2,13,no,no,Cocaine-Related Disorders; Narcolepsy,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Bipolar Disorder,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PA 003,AMFETAMINE,1,13,no,no,Amnesia,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PM 007,METHYLPHENIDATE,3,11,no,no,Consciousness Disorders; Depressive Disorder; Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PM 011,MDMA,0,14,no,yes,,Amphetamine-Related Disorders; Anxiety Disorders; Attention Deficit Disorder with Hyperactivity,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PM 016,MIDAZOLAM,4,10,no,no,Cocaine-Related Disorders; Cognition Disorders; Sleep Initiation and Maintenance Disorders,"Amnesia; Amnesia, Anterograde; Amnesia, Retrograde",CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PM 007,METHYLPHENIDATE,5,9,no,no,Bipolar Disorder; Child Behavior Disorders; Depressive Disorder,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PA 004,ALPRAZOLAM,2,11,no,no,Depressive Disorder; Personality Disorders,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PD 002,DEXAMFETAMINE,2,11,no,no,Amnesia; Depressive Disorder,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PD 006,DIAZEPAM,2,11,no,no,Bipolar Disorder; Schizophrenia,Anxiety Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PM 007,METHYLPHENIDATE,2,11,no,no,Bipolar Disorder; Depressive Disorder,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PD 002,DEXAMFETAMINE,5,8,no,no,Conduct Disorder; Depressive Disorder; Obsessive-Compulsive Disorder,"Bipolar Disorder; Disruptive, Impulse Control, and Conduct Disorders; Paranoid Disorders",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PM 007,METHYLPHENIDATE,6,7,no,no,Bipolar Disorder; Cognition Disorders; Conduct Disorder,"Bipolar Disorder; Disorders of Excessive Somnolence; Disruptive, Impulse Control, and Conduct Disorders",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PM 011,MDMA,0,13,no,yes,,Anxiety Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PM 011,MDMA,0,13,no,yes,,Anxiety Disorders; Attention Deficit Disorder with Hyperactivity; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 009,PHENTERMINE,1,11,no,no,Cocaine-Related Disorders,Anxiety Disorders; Bipolar Disorder; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,NM 009,MORPHINE,2,10,no,no,Opioid-Related Disorders; Substance Withdrawal Syndrome,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PD 006,DIAZEPAM,2,10,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Cocaine-Related Disorders; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PL 004,LORAZEPAM,3,9,no,no,Delirium; Depressive Disorder; Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PM 005,METAMFETAMINE,0,12,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PD 006,DIAZEPAM,6,6,no,no,Alcohol Withdrawal Delirium; Anxiety Disorders; Cocaine-Related Disorders,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PL 004,LORAZEPAM,8,4,no,no,Anxiety Disorders; Bipolar Disorder; Depressive Disorder,Bipolar Disorder; Disorders of Excessive Somnolence; Erectile Dysfunction,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PT 005,TRIAZOLAM,2,10,no,no,Sleep Initiation and Maintenance Disorders; Substance Withdrawal Syndrome,"Amnesia; Amnesia, Anterograde; Anxiety Disorders",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PZ 002,ZOLPIDEM,3,9,no,no,Anxiety Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PL 004,LORAZEPAM,1,10,no,no,Depressive Disorder,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PA 003,AMFETAMINE,0,11,no,yes,,Child Behavior Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PD 002,DEXAMFETAMINE,1,10,no,no,Cocaine-Related Disorders,Child Behavior Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PM 005,METAMFETAMINE,1,10,no,no,Cocaine-Related Disorders,Cognition Disorders; Delirium; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PM 007,METHYLPHENIDATE,2,9,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Cocaine-Related Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PT 005,TRIAZOLAM,1,10,no,no,Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PL 004,LORAZEPAM,3,8,no,no,Bipolar Disorder; Child Behavior Disorders; Schizophrenia,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PC 005,CLONAZEPAM,6,5,no,no,Anxiety Disorders; Bipolar Disorder; Depressive Disorder,Bipolar Disorder; Disorders of Excessive Somnolence; Paranoid Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PM 011,MDMA,0,11,no,yes,,Anxiety Disorders; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 009,PHENTERMINE,2,9,no,no,Binge-Eating Disorder; Cocaine-Related Disorders,Anxiety Disorders; Bipolar Disorder; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 009,PHENTERMINE,1,10,no,no,Cocaine-Related Disorders,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PT 005,TRIAZOLAM,1,10,no,no,Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PT 005,TRIAZOLAM,3,8,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,"Amnesia; Amnesia, Anterograde; Cognition Disorders",CTD,CTD DirectEvidence field
+NC 004,COCAINE,PC 005,CLONAZEPAM,1,9,no,no,Depressive Disorder,"Bipolar Disorder; Disorders of Excessive Somnolence; Disruptive, Impulse Control, and Conduct Disorders",CTD,CTD DirectEvidence field
+NM 002,METHADONE,PB 006,BUPRENORPHINE,5,5,no,no,Cocaine-Related Disorders; Heroin Dependence; Opioid-Related Disorders,Depressive Disorder; Developmental Disabilities; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PM 011,MDMA,0,10,no,yes,,Cocaine-Related Disorders; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PM 005,METAMFETAMINE,0,10,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PM 016,MIDAZOLAM,2,8,no,no,Personality Disorders; Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PZ 002,ZOLPIDEM,1,9,no,no,Depressive Disorder,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PM 016,MIDAZOLAM,2,8,no,no,Personality Disorders; Sleep Initiation and Maintenance Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 008,PHENOBARBITAL,2,8,no,no,Personality Disorders; Schizophrenia,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PZ 002,ZOLPIDEM,3,7,no,no,Anxiety Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 008,PHENOBARBITAL,1,9,no,no,Schizophrenia,Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PT 005,TRIAZOLAM,1,9,no,no,Sleep Initiation and Maintenance Disorders,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 008,PHENOBARBITAL,4,6,no,no,Alcohol Withdrawal Seizures; Neonatal Abstinence Syndrome; Schizophrenia,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PT 005,TRIAZOLAM,2,8,no,no,Sleep Initiation and Maintenance Disorders; Substance Withdrawal Syndrome,"Amnesia; Amnesia, Anterograde; Anxiety Disorders",CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PZ 002,ZOLPIDEM,3,7,no,no,Anxiety Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PZ 002,ZOLPIDEM,2,8,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PT 005,TRIAZOLAM,PZ 002,ZOLPIDEM,2,8,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PM 016,MIDAZOLAM,1,8,no,no,Cocaine-Related Disorders,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 008,PHENOBARBITAL,0,9,no,yes,,Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PT 005,TRIAZOLAM,0,9,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PA 004,ALPRAZOLAM,0,9,no,yes,,Cognition Disorders; Delirium; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PL 004,LORAZEPAM,1,8,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Delirium; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PM 016,MIDAZOLAM,2,7,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PM 011,MDMA,0,9,no,yes,,Anxiety Disorders; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PD 006,DIAZEPAM,2,7,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 008,PHENOBARBITAL,1,8,no,no,Schizophrenia,Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PT 005,TRIAZOLAM,0,9,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PT 005,TRIAZOLAM,1,8,no,no,Sleep Initiation and Maintenance Disorders,Amnesia; Anxiety Disorders; Bipolar Disorder,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PL 004,LORAZEPAM,5,4,no,no,Alcohol Withdrawal Delirium; Anxiety Disorders; Delirium,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PL 004,LORAZEPAM,3,6,no,no,Depressive Disorder; Schizophrenia; Sleep Initiation and Maintenance Disorders,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PO 001,OXAZEPAM,5,4,no,no,Anxiety Disorders; Cocaine-Related Disorders; Panic Disorder,Anxiety Disorders; Learning Disabilities; Somnambulism,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PM 016,MIDAZOLAM,2,7,no,no,Sleep Initiation and Maintenance Disorders; Substance Withdrawal Syndrome,"Amnesia; Amnesia, Anterograde; Cognition Disorders",CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PT 005,TRIAZOLAM,0,9,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 009,PHENTERMINE,1,8,no,no,Cocaine-Related Disorders,Anxiety Disorders; Bipolar Disorder; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 009,PHENTERMINE,0,9,no,yes,,Anxiety Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 011,MDMA,PT 005,TRIAZOLAM,0,9,no,yes,,Anxiety Disorders; Cognition Disorders; Consciousness Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 014,PENTAZOCINE,0,8,no,yes,,Depressive Disorder; Disorders of Excessive Somnolence; Mental Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PZ 002,ZOLPIDEM,1,7,no,no,Depressive Disorder,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NM 009,MORPHINE,2,6,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PD 006,DIAZEPAM,2,6,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 014,PENTAZOCINE,0,8,no,yes,,Depressive Disorder; Disorders of Excessive Somnolence; Drug Overdose,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PT 005,TRIAZOLAM,1,7,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,NP 001,PETHIDINE,2,6,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PC 003,CHLORDIAZEPOXIDE,2,6,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 014,PENTAZOCINE,0,8,no,yes,,Amnesia; Disorders of Excessive Somnolence; Drug Overdose,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 009,PHENTERMINE,0,8,no,yes,,Anxiety Disorders; Bipolar Disorder; Cocaine-Related Disorders,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PM 016,MIDAZOLAM,2,6,no,no,Cocaine-Related Disorders; Sleep Initiation and Maintenance Disorders,Cognition Disorders; Learning Disabilities; Mental Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 009,PHENTERMINE,1,7,no,no,Cocaine-Related Disorders,Anxiety Disorders; Cocaine-Related Disorders; Cognition Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 014,PENTAZOCINE,0,8,no,yes,,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PL 004,LORAZEPAM,4,4,no,no,Depressive Disorder; Major Depressive Disorder; Psychotic Disorders,"Amnesia; Amnesia, Anterograde; Disorders of Excessive Somnolence",CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PM 005,METAMFETAMINE,0,8,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PM 016,MIDAZOLAM,1,7,no,no,Cocaine-Related Disorders,Cognition Disorders; Delirium; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PM 016,MIDAZOLAM,3,5,no,no,Cocaine-Related Disorders; Cognition Disorders; Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PZ 002,ZOLPIDEM,1,7,no,no,Depressive Disorder,Amnesia; Cognition Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NP 001,PETHIDINE,0,7,no,yes,,Delirium; Disorders of Excessive Somnolence; Mood Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PL 004,LORAZEPAM,2,5,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 002,METHADONE,NO 002,OXYCODONE,0,7,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 008,PHENOBARBITAL,1,6,no,no,Substance Withdrawal Syndrome,Child Behavior Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 009,PHENTERMINE,1,6,no,no,Cocaine-Related Disorders,Cocaine-Related Disorders; Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PZ 002,ZOLPIDEM,0,7,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,NO 002,OXYCODONE,0,7,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PC 005,CLONAZEPAM,2,5,no,no,Depressive Disorder; Substance Withdrawal Syndrome,Bipolar Disorder; Disorders of Excessive Somnolence; Paranoid Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PN 002,NITRAZEPAM,1,6,no,no,Depressive Disorder,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 008,PHENOBARBITAL,2,5,no,no,Personality Disorders; Substance Withdrawal Syndrome,Cognition Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PC 005,CLONAZEPAM,1,6,no,no,Bipolar Disorder,"Bipolar Disorder; Disruptive, Impulse Control, and Conduct Disorders; Paranoid Disorders",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PM 016,MIDAZOLAM,0,7,no,yes,,Cognition Disorders; Drug Overdose; Learning Disabilities,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PF 002,FLUNITRAZEPAM,3,4,no,no,Depressive Disorder; Major Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Disorders of Excessive Somnolence; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PM 007,METHYLPHENIDATE,2,5,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PM 016,MIDAZOLAM,2,5,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PM 016,MIDAZOLAM,4,3,no,no,Cognition Disorders; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,"Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PT 005,TRIAZOLAM,3,4,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,"Bipolar Disorder; Psychoses, Substance-Induced; Sleep Initiation and Maintenance Disorders",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PZ 002,ZOLPIDEM,4,3,no,no,Anxiety Disorders; Depressive Disorder; Sleep Initiation and Maintenance Disorders,"Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PZ 002,ZOLPIDEM,2,5,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,"Cognition Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PF 002,FLUNITRAZEPAM,3,4,no,no,Depressive Disorder; Psychotic Disorders; Sleep Initiation and Maintenance Disorders,"Amnesia; Amnesia, Anterograde; Disorders of Excessive Somnolence",CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PM 011,MDMA,0,7,no,yes,,Anxiety Disorders; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PO 001,OXAZEPAM,5,2,no,no,Alcoholism; Anxiety Disorders; Panic Disorder,Anxiety Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 008,PHENOBARBITAL,1,6,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 014,PENTAZOCINE,0,7,no,yes,,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 008,PHENOBARBITAL,2,5,no,no,Personality Disorders; Substance Withdrawal Syndrome,Cognition Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PT 005,TRIAZOLAM,1,6,no,no,Sleep Wake Disorders,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PZ 002,ZOLPIDEM,2,5,no,no,Depressive Disorder; Sleep Wake Disorders,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NC 005,CODEINE,0,6,no,yes,,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PC 003,CHLORDIAZEPOXIDE,1,5,no,no,Cocaine-Related Disorders,Anxiety Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PN 002,NITRAZEPAM,1,5,no,no,Depressive Disorder,"Cognition Disorders; Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NM 002,METHADONE,1,5,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Delirium; Psychotic Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PA 004,ALPRAZOLAM,0,6,no,yes,,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PM 005,METAMFETAMINE,0,6,no,yes,,Cognition Disorders; Consciousness Disorders; Delirium,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PM 016,MIDAZOLAM,1,5,no,no,Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PT 005,TRIAZOLAM,1,5,no,no,Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Consciousness Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PC 005,CLONAZEPAM,1,5,no,no,Substance Withdrawal Syndrome,"Disorders of Excessive Somnolence; Erectile Dysfunction; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NM 002,METHADONE,PN 002,NITRAZEPAM,0,6,no,yes,,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PL 004,LORAZEPAM,0,6,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PZ 002,ZOLPIDEM,0,6,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PL 004,LORAZEPAM,2,4,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PM 005,METAMFETAMINE,0,6,no,yes,,Delirium; Mood Disorders; Paranoid Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PM 007,METHYLPHENIDATE,1,5,no,no,Substance Withdrawal Syndrome,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 014,PENTAZOCINE,0,6,no,yes,,Depressive Disorder; Drug Overdose; Mental Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PZ 002,ZOLPIDEM,0,6,no,yes,,Cognition Disorders; Drug Overdose; Learning Disabilities,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PC 003,CHLORDIAZEPOXIDE,1,5,no,no,Anxiety Disorders,Amnesia; Anxiety Disorders; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 009,PHENTERMINE,0,6,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 014,PENTAZOCINE,0,6,no,yes,,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PC 005,CLONAZEPAM,3,3,no,no,"Anxiety Disorders; Psychoses, Substance-Induced; Substance Withdrawal Syndrome","Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PO 001,OXAZEPAM,3,3,no,no,Anxiety Disorders; Cocaine-Related Disorders; Substance Withdrawal Syndrome,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PT 005,TRIAZOLAM,1,5,no,no,Substance Withdrawal Syndrome,Amnesia; Anxiety Disorders; Learning Disabilities,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PZ 002,ZOLPIDEM,1,5,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PM 005,METAMFETAMINE,0,6,no,yes,,"Bipolar Disorder; Disruptive, Impulse Control, and Conduct Disorders; Paranoid Disorders",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PM 011,MDMA,0,6,no,yes,,"Disruptive, Impulse Control, and Conduct Disorders; Paranoid Disorders; Personality Disorders",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PM 003,MEPROBAMATE,2,4,no,no,Alcohol Withdrawal Delirium; Psychotic Disorders,Amnesia; Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PN 002,NITRAZEPAM,2,4,no,no,Depressive Disorder; Psychotic Disorders,"Cognition Disorders; Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PM 007,METHYLPHENIDATE,2,4,no,no,Depressive Disorder; Psychotic Disorders,Amnesia; Disorders of Excessive Somnolence; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PN 002,NITRAZEPAM,2,4,no,no,Depressive Disorder; Psychotic Disorders,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PP 008,PHENOBARBITAL,2,4,no,no,Schizophrenia; Substance Withdrawal Syndrome,Cognition Disorders; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PP 014,PENTAZOCINE,0,6,no,yes,,Amnesia; Depressive Disorder; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 014,PENTAZOCINE,0,6,no,yes,,"Depressive Disorder; Mental Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PZ 002,ZOLPIDEM,0,6,no,yes,,Cognition Disorders; Delirium; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PN 002,NITRAZEPAM,2,4,no,no,Depressive Disorder; Psychotic Disorders,"Cognition Disorders; Psychoses, Substance-Induced; Sleep Wake Disorders",CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PO 001,OXAZEPAM,3,3,no,no,Cocaine-Related Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,Anxiety Disorders; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 008,PHENOBARBITAL,0,6,no,yes,,Cognition Disorders; Depressive Disorder; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 011,MDMA,PZ 002,ZOLPIDEM,0,6,no,yes,,Cognition Disorders; Delirium; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PN 002,NITRAZEPAM,1,5,no,no,Sleep Wake Disorders,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 014,PENTAZOCINE,0,6,no,yes,,Amnesia; Disorders of Excessive Somnolence; Drug Overdose,CTD,CTD DirectEvidence field
+PP 014,PENTAZOCINE,PZ 002,ZOLPIDEM,0,6,no,yes,,Amnesia; Disorders of Excessive Somnolence; Drug Overdose,CTD,CTD DirectEvidence field
+PT 003,TEMAZEPAM,PZ 002,ZOLPIDEM,3,3,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Amnesia; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NF 001,FENTANYL,0,5,no,yes,,Cognition Disorders; Delirium; Psychotic Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NO 002,OXYCODONE,0,5,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PB 006,BUPRENORPHINE,1,4,no,no,Cocaine-Related Disorders,Depressive Disorder; Developmental Disabilities; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PF 002,FLUNITRAZEPAM,1,4,no,no,Depressive Disorder,Disorders of Excessive Somnolence; Motor Skills Disorders; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NM 002,METHADONE,0,5,no,yes,,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PD 006,DIAZEPAM,0,5,no,yes,,Delirium; Depressive Disorder; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PM 005,METAMFETAMINE,0,5,no,yes,,Delirium; Depressive Disorder; Obsessive-Compulsive Disorder,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PM 011,MDMA,0,5,no,yes,,Delirium; Depressive Disorder; Obsessive-Compulsive Disorder,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NO 002,OXYCODONE,2,3,no,no,Restless Legs Syndrome; Tourette Syndrome,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NP 001,PETHIDINE,2,3,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Delirium; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PM 007,METHYLPHENIDATE,1,4,no,no,Substance Withdrawal Syndrome,Amnesia; Cognition Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PM 011,MDMA,0,5,no,yes,,Cognition Disorders; Consciousness Disorders; Delirium,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PZ 002,ZOLPIDEM,0,5,no,yes,,Amnesia; Cognition Disorders; Delirium,CTD,CTD DirectEvidence field
+NM 002,METHADONE,NP 001,PETHIDINE,1,4,no,no,Substance Withdrawal Syndrome,"Delirium; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NM 002,METHADONE,PC 003,CHLORDIAZEPOXIDE,2,3,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,"Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PB 006,BUPRENORPHINE,2,3,no,no,Opioid-Related Disorders; Substance Withdrawal Syndrome,Neonatal Abstinence Syndrome; Opioid-Related Disorders; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PF 002,FLUNITRAZEPAM,1,4,no,no,Depressive Disorder,Amnesia; Disorders of Excessive Somnolence; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 002,PENTOBARBITAL,0,5,no,yes,,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 009,PHENTERMINE,0,5,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PA 004,ALPRAZOLAM,0,5,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PD 006,DIAZEPAM,0,5,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PM 007,METHYLPHENIDATE,0,5,no,yes,,Cognition Disorders; Disorders of Excessive Somnolence; Pica,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PM 016,MIDAZOLAM,0,5,no,yes,,Cognition Disorders; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PP 014,PENTAZOCINE,0,5,no,yes,,Disorders of Excessive Somnolence; Drug Overdose; Opioid-Related Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PA 004,ALPRAZOLAM,0,5,no,yes,,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PC 003,CHLORDIAZEPOXIDE,2,3,no,no,Delirium; Substance Withdrawal Syndrome,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PM 011,MDMA,0,5,no,yes,,Delirium; Mood Disorders; Paranoid Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PM 016,MIDAZOLAM,1,4,no,no,Substance Withdrawal Syndrome,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PP 014,PENTAZOCINE,0,5,no,yes,,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PZ 002,ZOLPIDEM,0,5,no,yes,,Amnesia; Delirium; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PN 002,NITRAZEPAM,0,5,no,yes,,"Cognition Disorders; Drug Overdose; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PM 003,MEPROBAMATE,0,5,no,yes,,Amnesia; Mental Disorders; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PN 002,NITRAZEPAM,1,4,no,no,Depressive Disorder,Cognition Disorders; Delirium; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PO 001,OXAZEPAM,2,3,no,no,Anxiety Disorders; Panic Disorder,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 002,PENTOBARBITAL,1,4,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PM 007,METHYLPHENIDATE,2,3,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Depressive Disorder; Pica; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PD 002,DEXAMFETAMINE,1,4,no,no,Cocaine-Related Disorders,"Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PM 005,METAMFETAMINE,1,4,no,no,Cocaine-Related Disorders,"Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PP 002,PENTOBARBITAL,1,4,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PP 008,PHENOBARBITAL,2,3,no,no,Learning Disabilities; Substance Withdrawal Syndrome,Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PP 008,PHENOBARBITAL,1,4,no,no,Substance Withdrawal Syndrome,Disorders of Excessive Somnolence; Personality Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PN 002,NITRAZEPAM,1,4,no,no,Depressive Disorder,"Cognition Disorders; Psychoses, Substance-Induced; Sleep Wake Disorders",CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 014,PENTAZOCINE,0,5,no,yes,,"Depressive Disorder; Mental Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 002,PENTOBARBITAL,1,4,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PT 003,TEMAZEPAM,2,3,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PM 016,MIDAZOLAM,1,4,no,no,Sleep Initiation and Maintenance Disorders,"Amnesia; Amnesia, Anterograde; Disorders of Excessive Somnolence",CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PT 005,TRIAZOLAM,1,4,no,no,Sleep Initiation and Maintenance Disorders,"Amnesia; Amnesia, Anterograde; Sleep Wake Disorders",CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PZ 002,ZOLPIDEM,2,3,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PM 003,MEPROBAMATE,2,3,no,no,Alcohol Withdrawal Delirium; Psychotic Disorders,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PM 007,METHYLPHENIDATE,1,4,no,no,Psychotic Disorders,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 008,PHENOBARBITAL,0,5,no,yes,,Cognition Disorders; Depressive Disorder; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 011,MDMA,PM 016,MIDAZOLAM,0,5,no,yes,,Cognition Disorders; Delirium; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 011,MDMA,PN 002,NITRAZEPAM,0,5,no,yes,,"Cognition Disorders; Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PT 005,TRIAZOLAM,1,4,no,no,Substance Withdrawal Syndrome,Anxiety Disorders; Learning Disabilities; Somnambulism,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PZ 002,ZOLPIDEM,1,4,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PT 005,TRIAZOLAM,1,4,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Learning Disabilities; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PP 009,PHENTERMINE,PT 005,TRIAZOLAM,0,5,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PT 003,TEMAZEPAM,PT 005,TRIAZOLAM,2,3,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Amnesia; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PM 003,MEPROBAMATE,0,4,no,yes,,Mental Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PO 001,OXAZEPAM,1,3,no,no,Cocaine-Related Disorders,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NM 009,MORPHINE,0,4,no,yes,,Delirium; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PA 004,ALPRAZOLAM,0,4,no,yes,,Delirium; Depressive Disorder; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PD 002,DEXAMFETAMINE,0,4,no,yes,,Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PL 004,LORAZEPAM,0,4,no,yes,,Delirium; Depressive Disorder; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PM 007,METHYLPHENIDATE,0,4,no,yes,,Depressive Disorder; Obsessive-Compulsive Disorder; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PP 014,PENTAZOCINE,0,4,no,yes,,Depressive Disorder; Neonatal Abstinence Syndrome; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NM 002,METHADONE,1,3,no,no,Substance Withdrawal Syndrome,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NM 009,MORPHINE,1,3,no,no,Substance Withdrawal Syndrome,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PL 004,LORAZEPAM,1,3,no,no,Substance Withdrawal Syndrome,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NO 002,OXYCODONE,0,4,no,yes,,Cognition Disorders; Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PA 003,AMFETAMINE,0,4,no,yes,,Cognition Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PC 003,CHLORDIAZEPOXIDE,2,2,no,no,Delirium; Substance Withdrawal Syndrome,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PD 002,DEXAMFETAMINE,0,4,no,yes,,Cognition Disorders; Psychotic Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,NM 002,METHADONE,2,2,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PM 007,METHYLPHENIDATE,2,2,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PF 002,FLUNITRAZEPAM,0,4,no,yes,,Disorders of Excessive Somnolence; Motor Skills Disorders; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PM 003,MEPROBAMATE,0,4,no,yes,,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PO 001,OXAZEPAM,1,3,no,no,Substance Withdrawal Syndrome,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PA 003,AMFETAMINE,0,4,no,yes,,Cognition Disorders; Drug Overdose; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PM 005,METAMFETAMINE,0,4,no,yes,,Cognition Disorders; Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PM 011,MDMA,0,4,no,yes,,Cognition Disorders; Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PN 002,NITRAZEPAM,0,4,no,yes,,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PT 005,TRIAZOLAM,0,4,no,yes,,Cognition Disorders; Delirium; Drug Overdose,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PC 005,CLONAZEPAM,1,3,no,no,Substance Withdrawal Syndrome,"Disorders of Excessive Somnolence; Paranoid Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PT 005,TRIAZOLAM,1,3,no,no,Substance Withdrawal Syndrome,"Amnesia; Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PC 003,CHLORDIAZEPOXIDE,0,4,no,yes,,"Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PM 003,MEPROBAMATE,0,4,no,yes,,Mental Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PT 003,TEMAZEPAM,2,2,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PD 006,DIAZEPAM,2,2,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Depressive Disorder; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PM 011,MDMA,0,4,no,yes,,"Anxiety Disorders; Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PP 014,PENTAZOCINE,0,4,no,yes,,"Amnesia; Disorders of Excessive Somnolence; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PF 002,FLUNITRAZEPAM,2,2,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PN 002,NITRAZEPAM,2,2,no,no,Depressive Disorder; Sleep Wake Disorders,"Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PO 001,OXAZEPAM,3,1,no,no,Anxiety Disorders; Panic Disorder; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PP 009,PHENTERMINE,0,4,no,yes,,"Bipolar Disorder; Paranoid Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PT 003,TEMAZEPAM,3,1,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PF 002,FLUNITRAZEPAM,2,2,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PM 003,MEPROBAMATE,0,4,no,yes,,Mental Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PO 001,OXAZEPAM,1,3,no,no,Cocaine-Related Disorders,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PM 003,MEPROBAMATE,1,3,no,no,Psychotic Disorders,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PN 002,NITRAZEPAM,2,2,no,no,Depressive Disorder; Psychotic Disorders,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PT 003,TEMAZEPAM,2,2,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PP 002,PENTOBARBITAL,1,3,no,no,Anxiety Disorders,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PP 009,PHENTERMINE,0,4,no,yes,,Anxiety Disorders; Bipolar Disorder; Cognition Disorders,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PT 003,TEMAZEPAM,2,2,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PP 014,PENTAZOCINE,0,4,no,yes,,Amnesia; Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PN 002,NITRAZEPAM,0,4,no,yes,,"Cognition Disorders; Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PO 001,OXAZEPAM,1,3,no,no,Cocaine-Related Disorders,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 002,PENTOBARBITAL,0,4,no,yes,,Amnesia; Disorders of Excessive Somnolence; Narcolepsy,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PT 003,TEMAZEPAM,1,3,no,no,Depressive Disorder,Amnesia; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 014,PENTAZOCINE,0,4,no,yes,,"Depressive Disorder; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PO 001,OXAZEPAM,2,2,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 002,PENTOBARBITAL,0,4,no,yes,,Amnesia; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PT 003,TEMAZEPAM,2,2,no,no,Sleep Initiation and Maintenance Disorders; Sleep Wake Disorders,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PZ 002,ZOLPIDEM,1,3,no,no,Anxiety Disorders,Learning Disabilities; Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PT 005,TRIAZOLAM,0,4,no,yes,,Amnesia; Consciousness Disorders; Learning Disabilities,CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PP 014,PENTAZOCINE,0,4,no,yes,,Depressive Disorder; Disorders of Excessive Somnolence; Mental Disorders,CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PZ 002,ZOLPIDEM,0,4,no,yes,,Cognition Disorders; Disorders of Excessive Somnolence; Learning Disabilities,CTD,CTD DirectEvidence field
+PP 014,PENTAZOCINE,PT 005,TRIAZOLAM,0,4,no,yes,,"Amnesia; Drug Overdose; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NC 004,COCAINE,NH 004,HYDROMORPHONE,1,2,no,no,Cocaine-Related Disorders,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 002,PENTOBARBITAL,0,3,no,yes,,Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 005,PHENCYCLIDINE,0,3,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD,CTD DirectEvidence field
+NC 005,CODEINE,NF 001,FENTANYL,0,3,no,yes,,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NO 002,OXYCODONE,0,3,no,yes,,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PA 003,AMFETAMINE,0,3,no,yes,,Depressive Disorder; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PZ 002,ZOLPIDEM,0,3,no,yes,,Delirium; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NF 001,FENTANYL,1,2,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PA 003,AMFETAMINE,0,3,no,yes,,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PD 006,DIAZEPAM,1,2,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PM 007,METHYLPHENIDATE,1,2,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PM 016,MIDAZOLAM,1,2,no,no,Substance Withdrawal Syndrome,Drug Overdose; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PP 014,PENTAZOCINE,0,3,no,yes,,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PT 005,TRIAZOLAM,1,2,no,no,Substance Withdrawal Syndrome,Drug Overdose; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PZ 002,ZOLPIDEM,0,3,no,yes,,Drug Overdose; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PC 018,CARISOPRODOL,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PM 003,MEPROBAMATE,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PN 002,NITRAZEPAM,0,3,no,yes,,Cognition Disorders; Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PP 002,PENTOBARBITAL,0,3,no,yes,,Amnesia; Consciousness Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PP 008,PHENOBARBITAL,1,2,no,no,Substance Withdrawal Syndrome,Cognition Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PP 014,PENTAZOCINE,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,NM 009,MORPHINE,1,2,no,no,Substance Withdrawal Syndrome,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PB 006,BUPRENORPHINE,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Sleep Wake Disorders,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PC 003,CHLORDIAZEPOXIDE,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PD 002,DEXAMFETAMINE,1,2,no,no,Cocaine-Related Disorders,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PD 006,DIAZEPAM,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PM 016,MIDAZOLAM,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PO 001,OXAZEPAM,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PP 008,PHENOBARBITAL,1,2,no,no,Substance Withdrawal Syndrome,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PT 005,TRIAZOLAM,1,2,no,no,Substance Withdrawal Syndrome,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PM 003,MEPROBAMATE,0,3,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PO 001,OXAZEPAM,2,1,no,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PC 018,CARISOPRODOL,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PT 003,TEMAZEPAM,1,2,no,no,Depressive Disorder,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,NP 001,PETHIDINE,0,3,no,yes,,Delirium; Disorders of Excessive Somnolence; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PD 002,DEXAMFETAMINE,0,3,no,yes,,Cognition Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PP 008,PHENOBARBITAL,0,3,no,yes,,Cognition Disorders; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PA 003,AMFETAMINE,0,3,no,yes,,"Paranoid Disorders; Psychoses, Substance-Induced; Substance-Related Disorders",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PD 002,DEXAMFETAMINE,0,3,no,yes,,"Paranoid Disorders; Psychoses, Substance-Induced; Substance-Related Disorders",CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PB 006,BUPRENORPHINE,0,3,no,yes,,Depressive Disorder; Developmental Disabilities; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PO 001,OXAZEPAM,0,3,no,yes,,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 002,PENTOBARBITAL,0,3,no,yes,,Learning Disabilities; Narcolepsy; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 005,PHENCYCLIDINE,0,3,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PB 006,BUPRENORPHINE,1,2,no,no,Major Depressive Disorder,Depressive Disorder; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PC 004,CLOBAZAM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PC 018,CARISOPRODOL,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PC 003,CHLORDIAZEPOXIDE,3,0,yes,no,Alcohol-Induced Disorders; Cocaine-Related Disorders; Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PD 002,DEXAMFETAMINE,1,2,no,no,Cocaine-Related Disorders,Depressive Disorder; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PL 004,LORAZEPAM,2,1,no,no,Major Depressive Disorder; Substance Withdrawal Syndrome,Depressive Disorder,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PP 008,PHENOBARBITAL,1,2,no,no,Substance Withdrawal Syndrome,Depressive Disorder; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PP 014,PENTAZOCINE,0,3,no,yes,,Depressive Disorder; Neonatal Abstinence Syndrome; Opioid-Related Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PC 004,CLOBAZAM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PF 002,FLUNITRAZEPAM,0,3,no,yes,,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PM 003,MEPROBAMATE,1,2,no,no,Alcohol Withdrawal Delirium,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PP 009,PHENTERMINE,1,2,no,no,Cocaine-Related Disorders,"Anxiety Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PC 005,CLONAZEPAM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PD 006,DIAZEPAM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PL 004,LORAZEPAM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PP 002,PENTOBARBITAL,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PZ 002,ZOLPIDEM,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PP 002,PENTOBARBITAL,1,2,no,no,Anxiety Disorders,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PP 014,PENTAZOCINE,0,3,no,yes,,"Disorders of Excessive Somnolence; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PD 006,DIAZEPAM,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PL 004,LORAZEPAM,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PM 003,MEPROBAMATE,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PM 007,METHYLPHENIDATE,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PP 014,PENTAZOCINE,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PZ 002,ZOLPIDEM,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PT 003,TEMAZEPAM,2,1,no,no,Depressive Disorder; Sleep Initiation and Maintenance Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PP 002,PENTOBARBITAL,0,3,no,yes,,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PP 008,PHENOBARBITAL,0,3,no,yes,,Disorders of Excessive Somnolence; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PP 014,PENTAZOCINE,0,3,no,yes,,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PM 005,METAMFETAMINE,0,3,no,yes,,Mental Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PM 011,MDMA,0,3,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PM 016,MIDAZOLAM,0,3,no,yes,,Amnesia; Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PN 002,NITRAZEPAM,1,2,no,no,Psychotic Disorders,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PP 008,PHENOBARBITAL,0,3,no,yes,,Mental Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PT 005,TRIAZOLAM,0,3,no,yes,,Amnesia; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PZ 002,ZOLPIDEM,0,3,no,yes,,Amnesia; Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 002,PENTOBARBITAL,0,3,no,yes,,Consciousness Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 005,PHENCYCLIDINE,0,3,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced; Schizophrenia",CTD,CTD DirectEvidence field
+PM 011,MDMA,PO 001,OXAZEPAM,0,3,no,yes,,Anxiety Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 002,PENTOBARBITAL,0,3,no,yes,,Consciousness Disorders; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 009,PHENTERMINE,1,2,no,no,Cocaine-Related Disorders,"Cognition Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 008,PHENOBARBITAL,0,3,no,yes,,Cognition Disorders; Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 014,PENTAZOCINE,0,3,no,yes,,"Drug Overdose; Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PT 003,TEMAZEPAM,2,1,no,no,Depressive Disorder; Sleep Wake Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PP 002,PENTOBARBITAL,1,2,no,no,Anxiety Disorders,Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PP 008,PHENOBARBITAL,1,2,no,no,Substance Withdrawal Syndrome,Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PP 008,PHENOBARBITAL,0,3,no,yes,,Disorders of Excessive Somnolence; Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PP 014,PENTAZOCINE,0,3,no,yes,,Amnesia; Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,ND 004,DEXTROPROPOXYPHENE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NO 003,OXYMORPHONE,0,2,no,yes,,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,NS 001,SUFENTANIL,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PC 004,CLOBAZAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PT 003,TEMAZEPAM,1,1,no,no,Depressive Disorder,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,ND 004,DEXTROPROPOXYPHENE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NP 001,PETHIDINE,0,2,no,yes,,Delirium; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PB 006,BUPRENORPHINE,0,2,no,yes,,Depressive Disorder; Neonatal Abstinence Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PM 003,MEPROBAMATE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PM 016,MIDAZOLAM,0,2,no,yes,,Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PN 002,NITRAZEPAM,0,2,no,yes,,Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PP 008,PHENOBARBITAL,0,2,no,yes,,Depressive Disorder; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PP 009,PHENTERMINE,0,2,no,yes,,Depressive Disorder; Obsessive-Compulsive Disorder,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PT 005,TRIAZOLAM,0,2,no,yes,,Delirium; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NH 004,HYDROMORPHONE,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NP 001,PETHIDINE,1,1,no,no,Substance Withdrawal Syndrome,Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PA 004,ALPRAZOLAM,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PC 003,CHLORDIAZEPOXIDE,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PC 005,CLONAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PD 002,DEXAMFETAMINE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PM 003,MEPROBAMATE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PM 005,METAMFETAMINE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PM 011,MDMA,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PN 002,NITRAZEPAM,0,2,no,yes,,Drug Overdose; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PO 001,OXAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PP 008,PHENOBARBITAL,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NH 004,HYDROMORPHONE,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PC 005,CLONAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PG 002,gamma-HYDROXYBUTIRIC ACID,1,1,no,no,Substance Withdrawal Syndrome,Consciousness Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PO 001,OXAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PA 003,AMFETAMINE,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PA 004,ALPRAZOLAM,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PC 005,CLONAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PL 004,LORAZEPAM,1,1,no,no,Substance Withdrawal Syndrome,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PM 003,MEPROBAMATE,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PM 005,METAMFETAMINE,1,1,no,no,Cocaine-Related Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PM 011,MDMA,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PN 002,NITRAZEPAM,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,NO 003,OXYMORPHONE,0,2,no,yes,,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PC 004,CLOBAZAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 002,PENTOBARBITAL,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PC 004,CLOBAZAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PB 006,BUPRENORPHINE,0,2,no,yes,,Opioid-Related Disorders; Pica,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PC 003,CHLORDIAZEPOXIDE,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PC 004,CLOBAZAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PC 005,CLONAZEPAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PM 003,MEPROBAMATE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PP 002,PENTOBARBITAL,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PC 005,CLONAZEPAM,0,2,no,yes,,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PD 006,DIAZEPAM,0,2,no,yes,,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PM 007,METHYLPHENIDATE,0,2,no,yes,,Disorders of Excessive Somnolence; Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PC 018,CARISOPRODOL,0,2,no,yes,,Amnesia; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Amnesia; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PM 003,MEPROBAMATE,0,2,no,yes,,Amnesia; Substance-Related Disorders,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PN 002,NITRAZEPAM,0,2,no,yes,,"Delirium; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PP 002,PENTOBARBITAL,0,2,no,yes,,Amnesia; Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PP 008,PHENOBARBITAL,1,1,no,no,Substance Withdrawal Syndrome,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PP 009,PHENTERMINE,0,2,no,yes,,"Paranoid Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PA 003,AMFETAMINE,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PA 004,ALPRAZOLAM,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PD 002,DEXAMFETAMINE,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PD 006,DIAZEPAM,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PM 003,MEPROBAMATE,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PM 005,METAMFETAMINE,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PM 016,MIDAZOLAM,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PP 008,PHENOBARBITAL,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PP 014,PENTAZOCINE,0,2,no,yes,,Mental Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PC 018,CARISOPRODOL,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PF 002,FLUNITRAZEPAM,1,1,no,no,Major Depressive Disorder,Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PM 005,METAMFETAMINE,1,1,no,no,Cocaine-Related Disorders,Depressive Disorder,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PM 011,MDMA,0,2,no,yes,,Depressive Disorder; Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PM 016,MIDAZOLAM,2,0,yes,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PO 001,OXAZEPAM,2,0,yes,no,Cocaine-Related Disorders; Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PP 009,PHENTERMINE,1,1,no,no,Cocaine-Related Disorders,Depressive Disorder,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PT 005,TRIAZOLAM,1,1,no,no,Substance Withdrawal Syndrome,Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PC 018,CARISOPRODOL,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PN 002,NITRAZEPAM,0,2,no,yes,,"Psychoses, Substance-Induced; Substance Withdrawal Syndrome",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PM 007,METHYLPHENIDATE,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PM 016,MIDAZOLAM,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PO 001,OXAZEPAM,1,1,no,no,Anxiety Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PP 008,PHENOBARBITAL,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PP 014,PENTAZOCINE,0,2,no,yes,,Disorders of Excessive Somnolence; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PD 002,DEXAMFETAMINE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PF 002,FLUNITRAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PM 005,METAMFETAMINE,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PM 011,MDMA,0,2,no,yes,,Substance Withdrawal Syndrome; Substance-Related Disorders,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PM 016,MIDAZOLAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PP 002,PENTOBARBITAL,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PT 005,TRIAZOLAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 002,PENTOBARBITAL,0,2,no,yes,,Learning Disabilities; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PM 005,METAMFETAMINE,0,2,no,yes,,Motor Skills Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PM 011,MDMA,0,2,no,yes,,Sleep Wake Disorders; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PF 002,FLUNITRAZEPAM,PO 001,OXAZEPAM,1,1,no,no,Psychotic Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PT 005,TRIAZOLAM,1,1,no,no,Substance Withdrawal Syndrome,Consciousness Disorders,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PO 001,OXAZEPAM,1,1,no,no,Psychotic Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PP 002,PENTOBARBITAL,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 003,MEPROBAMATE,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 005,PHENCYCLIDINE,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PO 001,OXAZEPAM,1,1,no,no,Psychotic Disorders,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 009,PHENTERMINE,0,2,no,yes,,"Cognition Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PP 009,PHENTERMINE,1,1,no,no,Cocaine-Related Disorders,Anxiety Disorders,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PT 003,TEMAZEPAM,0,2,no,yes,,Somnambulism; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 005,PHENCYCLIDINE,PP 009,PHENTERMINE,0,2,no,yes,,"Psychoses, Substance-Induced; Schizophrenia",CTD,CTD DirectEvidence field
+PP 005,PHENCYCLIDINE,PT 005,TRIAZOLAM,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PP 005,PHENCYCLIDINE,PZ 002,ZOLPIDEM,0,2,no,yes,,"Learning Disabilities; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PP 009,PHENTERMINE,0,2,no,yes,,Cognition Disorders; Depressive Disorder,CTD,CTD DirectEvidence field
+PP 009,PHENTERMINE,PP 014,PENTAZOCINE,0,2,no,yes,,"Depressive Disorder; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PP 009,PHENTERMINE,PZ 002,ZOLPIDEM,0,2,no,yes,,"Cognition Disorders; Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PP 014,PENTAZOCINE,PT 003,TEMAZEPAM,0,2,no,yes,,Amnesia; Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 004,COCAINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NH 004,HYDROMORPHONE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PC 003,CHLORDIAZEPOXIDE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PC 005,CLONAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PF 002,FLUNITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PO 001,OXAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PP 002,PENTOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NC 005,CODEINE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PB 006,BUPRENORPHINE,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PF 002,FLUNITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PP 002,PENTOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+ND 004,DEXTROPROPOXYPHENE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PB 006,BUPRENORPHINE,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PP 009,PHENTERMINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NF 001,FENTANYL,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,NO 002,OXYCODONE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,NP 001,PETHIDINE,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PC 018,CARISOPRODOL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PP 002,PENTOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PP 009,PHENTERMINE,1,0,yes,no,Cocaine-Related Disorders,,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PP 014,PENTAZOCINE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NH 004,HYDROMORPHONE,PZ 002,ZOLPIDEM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 005,PHENCYCLIDINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NM 002,METHADONE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NM 002,METHADONE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,NO 003,OXYMORPHONE,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NM 009,MORPHINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,NO 003,OXYMORPHONE,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,NS 001,SUFENTANIL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PO 001,OXAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PP 009,PHENTERMINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+NO 002,OXYCODONE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,NP 001,PETHIDINE,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PA 004,ALPRAZOLAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PC 003,CHLORDIAZEPOXIDE,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PC 004,CLOBAZAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PD 002,DEXAMFETAMINE,0,1,no,yes,,Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PF 002,FLUNITRAZEPAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PL 004,LORAZEPAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PM 005,METAMFETAMINE,0,1,no,yes,,Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PM 011,MDMA,0,1,no,yes,,Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PM 016,MIDAZOLAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PP 002,PENTOBARBITAL,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PP 008,PHENOBARBITAL,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PP 009,PHENTERMINE,0,1,no,yes,,Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PP 014,PENTAZOCINE,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PT 005,TRIAZOLAM,0,1,no,yes,,Sleep Initiation and Maintenance Disorders,CTD,CTD DirectEvidence field
+NO 003,OXYMORPHONE,PZ 002,ZOLPIDEM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PB 006,BUPRENORPHINE,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PC 004,CLOBAZAM,0,1,no,yes,,Disorders of Excessive Somnolence,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PO 001,OXAZEPAM,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PP 005,PHENCYCLIDINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+NP 001,PETHIDINE,PT 003,TEMAZEPAM,0,1,no,yes,,Amnesia,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PC 003,CHLORDIAZEPOXIDE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PC 005,CLONAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PC 018,CARISOPRODOL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PF 002,FLUNITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PL 004,LORAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PM 007,METHYLPHENIDATE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PM 011,MDMA,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PN 002,NITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PO 001,OXAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PP 002,PENTOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PT 005,TRIAZOLAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+NS 001,SUFENTANIL,PZ 002,ZOLPIDEM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PC 004,CLOBAZAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PA 003,AMFETAMINE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 005,PHENCYCLIDINE,0,1,no,yes,,Learning Disabilities,CTD,CTD DirectEvidence field
+PA 004,ALPRAZOLAM,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PC 005,CLONAZEPAM,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PM 003,MEPROBAMATE,0,1,no,yes,,Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PB 006,BUPRENORPHINE,PN 002,NITRAZEPAM,0,1,no,yes,,Sleep Wake Disorders,CTD,CTD DirectEvidence field
+PC 003,CHLORDIAZEPOXIDE,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PC 018,CARISOPRODOL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PD 002,DEXAMFETAMINE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PM 003,MEPROBAMATE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PM 005,METAMFETAMINE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PM 011,MDMA,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PN 002,NITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 004,CLOBAZAM,PT 005,TRIAZOLAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PC 018,CARISOPRODOL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PM 003,MEPROBAMATE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 005,CLONAZEPAM,PP 005,PHENCYCLIDINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PN 002,NITRAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PO 001,OXAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PC 018,CARISOPRODOL,PP 008,PHENOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PD 002,DEXAMFETAMINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PG 002,gamma-HYDROXYBUTIRIC ACID,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PD 006,DIAZEPAM,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PL 004,LORAZEPAM,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PM 005,METAMFETAMINE,0,1,no,yes,,Consciousness Disorders,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PM 007,METHYLPHENIDATE,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PM 011,MDMA,0,1,no,yes,,Consciousness Disorders,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PM 016,MIDAZOLAM,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PO 001,OXAZEPAM,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PP 002,PENTOBARBITAL,0,1,no,yes,,Consciousness Disorders,CTD,CTD DirectEvidence field
+PG 002,gamma-HYDROXYBUTIRIC ACID,PP 008,PHENOBARBITAL,1,0,yes,no,Substance Withdrawal Syndrome,,CTD,CTD DirectEvidence field
+PL 004,LORAZEPAM,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PM 005,METAMFETAMINE,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 005,PHENCYCLIDINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PM 007,METHYLPHENIDATE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PM 011,MDMA,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PM 011,MDMA,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PM 016,MIDAZOLAM,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 002,PENTOBARBITAL,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 005,PHENCYCLIDINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PN 002,NITRAZEPAM,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PP 005,PHENCYCLIDINE,0,1,no,yes,,Learning Disabilities,CTD,CTD DirectEvidence field
+PO 001,OXAZEPAM,PP 014,PENTAZOCINE,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 002,PENTOBARBITAL,PP 005,PHENCYCLIDINE,0,1,no,yes,,Learning Disabilities,CTD,CTD DirectEvidence field
+PP 005,PHENCYCLIDINE,PP 008,PHENOBARBITAL,0,1,no,yes,,Learning Disabilities,CTD,CTD DirectEvidence field
+PP 005,PHENCYCLIDINE,PP 014,PENTAZOCINE,0,1,no,yes,,"Psychoses, Substance-Induced",CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PP 008,PHENOBARBITAL,PT 003,TEMAZEPAM,0,1,no,yes,,Substance Withdrawal Syndrome,CTD,CTD DirectEvidence field
+PP 009,PHENTERMINE,PP 013,PSILOCYBINE,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PP 013,PSILOCYBINE,PT 005,TRIAZOLAM,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field
+PP 013,PSILOCYBINE,PZ 002,ZOLPIDEM,0,1,no,yes,,Cognition Disorders,CTD,CTD DirectEvidence field

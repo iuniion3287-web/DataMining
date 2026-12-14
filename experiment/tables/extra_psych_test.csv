@@ -1,0 +1,3 @@
+﻿grouping,pairs_with,synergy_with,pct_with,pairs_without,synergy_without,pct_without,odds_ratio,fisher_p
+shares a treated psychiatric disease,64,5,7.8,99,19,19.2,0.357,0.0685
+shares an associated psychiatric disease,122,15,12.3,41,9,22.0,0.498,0.136

@@ -44,9 +44,11 @@ ANALYSIS = [
     ("e10_multiplicity",        "유형 분류 다중비교 보정 (BH / Bonferroni)"),
     ("e11_ctd_dependence",      "CTD 한 DB 의존도와 문헌 편향 점검"),
     ("e12_threshold_sensitivity","임계값을 바꿔도 결론이 유지되는가"),
+    ("e13_extra_deep",          "추가 점수 심화: 정신질환 두 갈래, 반응 차이 세 경로"),
     ("e04_figures",             "그림 1-4"),
     ("e06_figures_validation",  "그림 5-7"),
     ("e09_figure_mechanism_defs", "그림 9"),
+    ("e14_figure_extra_deep",   "그림 10"),
 ]
 
 NEEDED = [

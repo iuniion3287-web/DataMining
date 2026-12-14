@@ -443,6 +443,23 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "substances are handled by the same polymorphic enzyme.",
             limit=10, widths=[1.5, 1.5, 2.0, 1.0])
 
+    b.figure("fig10_extra_deep.png",
+             "Left: a shared psychiatric disease means two different things. Splitting the "
+             "CTD evidence field separates diseases both drugs treat from diseases both "
+             "drugs are associated with. Right: three reasons a combination varies between "
+             "people, with the pharmacogenes behind each. The receptor group is the "
+             "largest and was missing from the first version of this analysis.", 6.5)
+    b.table(rd(TAB / "extra_pgx_kinds.csv"),
+            [("name_a", "Substance A"), ("name_b", "Substance B"),
+             ("shared_response", "Response"), ("shared_metabolism", "Metabolism"),
+             ("shared_transport", "Transport"), ("best_cpic_level", "CPIC"),
+             ("interpretation", "What varies together")],
+            "Pairs whose combined effect is expected to differ between people, by the kind "
+            "of pharmacogene they share. A dash means no shared gene of that kind; it is "
+            "not evidence of no effect, because records exist for only 16 of 46 substances.",
+            limit=12, fontsize=7.0,
+            widths=[1.05, 1.05, 0.9, 0.95, 0.65, 0.4, 1.3])
+
     b.heading("5 Attempts, mistakes and improvements")
     b.note("Grouped from the full log in experiment/attempt_log.md, which holds all 61 "
            "records. Work not carried out is marked as such rather than dropped.")

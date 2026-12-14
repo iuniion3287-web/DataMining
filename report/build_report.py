@@ -477,6 +477,51 @@ def build_facts() -> dict[str, str]:
         "containing them are excluded from the primary analysis.\n"
         + table_md([r for r in anti if r["antiseizure_indication"] == "yes"],
                    ["incb_name", "role", "basis"], 8))
+    # 추가 점수를 한 단계 깊게. 두 분석 모두 '합쳐 세면 뜻이 흐려지는' 문제가 있었다.
+    psplit = rd(TAB / "extra_psych_split.csv")
+    ptest = rd(TAB / "extra_psych_test.csv")
+    pk = rd(TAB / "extra_pgx_kinds.csv")
+    pcov = rd(TAB / "extra_pgx_coverage.csv")
+    f["extra_deep"] = (
+        "Both extra analyses were counted at too coarse a grain at first, and splitting "
+        "them changes what they mean.\n"
+        "Psychiatric overlap. CTD records why a chemical is linked to a disease: "
+        "'therapeutic' means the chemical treats it, 'marker/mechanism' means the chemical "
+        "is associated with it. Counting them together puts two drugs that treat the same "
+        "condition in the same cell as two drugs that cause it. This is the same confusion "
+        "between indication and adverse effect that the antiseizure drugs produced in the "
+        "main analysis. "
+        f"Of {len(psplit)} pairs with any shared psychiatric disease, "
+        f"{sum(1 for r in psplit if int(r['shared_therapeutic']) > 0)} share a disease they "
+        f"both treat and "
+        f"{sum(1 for r in psplit if int(r['shared_marker_mechanism']) > 0)} share one they "
+        "are both associated with.\n"
+        + table_md(ptest, ["grouping", "pairs_with", "pct_with", "pairs_without",
+                           "pct_without", "odds_ratio", "fisher_p"], 2) + "\n"
+        "Pairs that treat the same psychiatric condition are classified as synergy less "
+        "often than pairs that do not, which is the direction the mechanism result "
+        "predicts: drugs used for the same condition tend to work the same way. Neither "
+        "comparison reaches p 0.05, so report the direction and the p value, not a claim.\n"
+        "Inter-individual difference. A combination can vary between people for three "
+        "different reasons, and the first version counted only one of them. Metabolism "
+        "genes set how much drug remains, transporter genes set where it goes, and "
+        "receptor genes set how strongly it acts. The receptor group is the largest and "
+        "had been left out.\n"
+        + table_md(
+            [{"kind": k,
+              "what_it_changes": {"metabolism": "how much drug remains",
+                                  "transport": "where the drug goes",
+                                  "response": "how strongly it acts"}[k],
+              "genes": ", ".join(sorted({g for r in pk if r[f"shared_{k}"] != "-"
+                                         for g in r[f"shared_{k}"].split(";")})),
+              "pairs_sharing": sum(1 for r in pk if r[f"shared_{k}"] != "-")}
+             for k in ("response", "metabolism", "transport")],
+            ["kind", "what_it_changes", "genes", "pairs_sharing"], 3) + "\n"
+        f"Coverage is the limit here: pharmacogene records exist for "
+        f"{sum(1 for r in pcov if r['has_any'] == 'yes')} of {len(pcov)} substances, so "
+        "the absence of a shared gene usually means absence of data rather than absence "
+        "of an effect. Say so rather than treating the blanks as negatives.")
+
     f["extra_psychiatric"] = table_md(psy, ["name_a", "name_b",
                                             "n_shared_psychiatric_diseases", "jaccard",
                                             "example_shared_diseases"], 8)
@@ -509,7 +554,7 @@ SECTIONS = [
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 180,
      ["final_combinations", "multiplicity"]),
-    ("s4", "4 Extra analyses", 140, ["extra_psychiatric", "extra_pharmacogenomic"]),
+    ("s4", "4 Extra analyses", 230, ["extra_deep", "extra_psychiatric"]),
     ("s6", "6 Limitations", 230,
      ["no_prediction", "ctd_dependence", "sensitivity", "confounding", "next_steps"]),
 ]
