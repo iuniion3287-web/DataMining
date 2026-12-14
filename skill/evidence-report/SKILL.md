@@ -127,6 +127,14 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
 
 - **20쪽 이하.** 표와 그림을 먼저 두고 본문은 해석 한두 문장만 쓴다.
 - **문단은 3문장 이하.** 한 문장은 25단어 이하.
+- **시도·실수 표는 주제별 요약으로 싣는다**(`experiment/attempt_summary.md`).
+  전체 기록을 그대로 실으면 네 쪽을 넘는데, 읽는 사람이 알아야 할 것은 작업 순서가
+  아니라 '무엇을 배워 무엇을 바꿨는가'다. 묶음마다 **건수**를 적어 요약이 기록을
+  가린 것이 아님을 보이고, 전체 기록의 위치를 캡션에 적는다.
+- **쪽수는 어림이 아니라 실측으로 지킨다.** 글자 수로 추정하면 표의 행 여백과
+  그림 높이를 놓쳐 네 쪽까지 어긋난다. `check_report.py` 가 Word 로 실제 쪽수를 읽는다.
+- **표의 열은 필요한 것만 남긴다.** 열이 늘면 칸이 좁아져 줄바꿈이 늘고 행이 높아진다.
+  다른 열에서 알 수 있는 값(예: 물질 이름으로 알 수 있는 약리군)은 넣지 않는다.
 - **분량을 줄일 때는 표가 이미 보여주는 사실을 빼서 줄인다.** 문장에 절을 더 넣어
   뭉뚱그리지 않는다. 24단어 한 문장보다 12단어 두 문장이 낫다.
 - 쪽 예산(상한). 넘으면 문장을 지우고 표·그림으로 옮긴다.
@@ -137,7 +145,7 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   | 2 How the databases were joined | 2 |
   | 3 Results (3.1~3.7) | 6 |
   | 4 Extra analyses (psychiatric, inter-individual) | 1.5 |
-  | 5 Attempts, mistakes and improvements | 2 |
+  | 5 Attempts, mistakes and improvements | 1.5 |
   | 6 Limitations | 1.5 |
   | References | 1 |
 

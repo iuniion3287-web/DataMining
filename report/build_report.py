@@ -453,27 +453,27 @@ def build_facts() -> dict[str, str]:
 
 
 SECTIONS = [
-    ("abstract", "Abstract", 120,
+    ("abstract", "Abstract", 110,
      ["scope", "db_inventory", "aop_network", "permutation", "validation",
       "interaction_counts"]),
     ("s1", "1 Databases and what each answered", 200,
      ["scope", "selection", "db_inventory", "faers_scope"]),
     ("s2", "2 How the databases were joined", 200,
      ["db_inventory", "aop_network", "scope", "thresholds"]),
-    ("s3a", "3.1 AOP structure and how substances reach it", 190,
+    ("s3a", "3.1 AOP structure and how substances reach it", 150,
      ["aop_status", "aop_network", "aop_reach"]),
-    ("s3b", "3.2 Breaking the tie", 150, ["ties"]),
-    ("s3c", "3.3 Ranked pairs", 170,
+    ("s3b", "3.2 Breaking the tie", 110, ["ties"]),
+    ("s3c", "3.3 Ranked pairs", 150,
      ["top_pairs", "permutation", "sensitivity", "rank_vs_answer"]),
     ("s3d", "3.4 Validation against FAERS", 120, ["faers_scope", "validation"]),
     ("s3e", "3.5 Interaction type and multiple comparisons", 150,
      ["interaction_counts", "interaction_top", "multiplicity"]),
-    ("s3f", "3.6 What the shared-node score actually measures", 240,
+    ("s3f", "3.6 What the shared-node score actually measures", 200,
      ["mechanism", "mechanism_definitions", "interaction_counts"]),
     ("s3g", "3.7 Final combinations and why synergy is plausible", 180,
      ["final_combinations", "multiplicity"]),
     ("s4", "4 Extra analyses", 140, ["extra_psychiatric", "extra_pharmacogenomic"]),
-    ("s6", "6 Limitations", 260,
+    ("s6", "6 Limitations", 230,
      ["no_prediction", "ctd_dependence", "sensitivity", "faers_scope", "confounding"]),
 ]
 
@@ -612,6 +612,76 @@ def fix_style(txt: str, heading: str, api_key: str, known: set[str],
     return out
 
 
+def long_sentences(txt: str, limit: int = 25) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", txt)
+            if len(s.split()) > limit]
+
+
+def split_long(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
+    """25단어가 넘는 문장을 나눈다. 분량을 줄이면 모델이 문장을 뭉치는 경향이 있다.
+
+    긴 문장은 읽기 어렵다. 말을 덜어내는 것이 아니라 **끊는 것**이므로 단어 수는
+    거의 그대로여야 한다. 크게 달라지면 재작성으로 보고 버린다.
+    """
+    sysmsg = ("You split long English sentences into shorter ones. Keep every number, "
+              "statistic, identifier and substance name exactly. Do not add, remove or "
+              "reorder any fact. Do not merge sentences. Keep the paragraph breaks. "
+              "No sentence may exceed 25 words. Return the prose only.")
+    out = txt
+    for _ in range(tries):
+        bad = long_sentences(out)
+        if not bad:
+            return out
+        cand = strip_echo(call_solar(
+            sysmsg,
+            f"Section '{heading}'. {len(bad)} sentences exceed 25 words. Split them.\n\n"
+            + out, api_key))
+        if ECHO_PAT.search(cand) or abs(len(cand.split()) - len(out.split())) > max(
+                10, len(out.split()) * 0.15):
+            print("[문장 분할 거부: 글이 바뀌었다]", end=" ")
+            return out
+        out = cand
+    return out
+
+
+def polish(txt: str, heading: str, api_key: str, known: set[str],
+           tries: int = 3) -> str:
+    """문장 길이·금지 표현·물질명 철자를 **한 번에** 고친다.
+
+    따로 돌리면 서로를 되돌린다. 문장을 끊으면 표현이 바뀌어 금지 표현이 다시
+    들어오고, 금지 표현을 고치면 문장이 다시 길어졌다. 제약을 한 요청에 모아
+    둘 다 만족하는 글을 받는다.
+    """
+    sysmsg = ("You revise English scientific prose under three constraints at once. "
+              "(1) No sentence may exceed 25 words; split long ones. "
+              "(2) Do not use the listed banned words; replace each with a plain word. "
+              "(3) Spell every substance name exactly as the instruction gives it. "
+              "Keep every number, statistic and identifier unchanged. Do not add, remove "
+              "or reorder any fact, and do not merge sentences. Return the prose only.")
+    out = txt
+    for _ in range(tries):
+        bad = style_problems(out, known)
+        longs = long_sentences(out)
+        if not bad and not longs:
+            return out
+        what = []
+        if bad:
+            what.append("banned words or misspellings: " + "; ".join(bad))
+        if longs:
+            what.append(f"{len(longs)} sentences exceed 25 words")
+        cand = strip_echo(call_solar(
+            sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key))
+        if ECHO_PAT.search(cand) or abs(len(cand.split()) - len(out.split())) > max(
+                12, len(out.split()) * 0.2):
+            print("[다듬기 거부: 글이 바뀌었다]", end=" ")
+            return out
+        out = cand
+    rest = style_problems(out, known)
+    if rest:
+        print(f"[다듬기 실패: {'; '.join(rest)}]", end=" ")
+    return out
+
+
 def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
     """문단을 3문장 이하로 다시 나눈다. **단어와 수는 한 글자도 바꾸지 않는다.**
 
@@ -656,7 +726,7 @@ def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
     return "\n\n".join(fixed)
 
 
-ATTEMPT_COLS = ["n", "attempt", "result", "learned", "fix", "status"]
+ATTEMPT_COLS = ["n", "theme", "problem", "learned", "fix", "count", "status"]
 
 # check_report.py 의 금지 표현과 같은 목록. 시도 기록표를 영문으로 옮길 때도
 # 본문과 같은 문체 규칙을 적용해야 한다. 예전에는 번역된 표만 검사를 빠져나가
@@ -698,8 +768,8 @@ def parse_attempt_log(md: str) -> list[dict]:
         if not line.startswith("| ") or "---" in line:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 6 and cells[0].isdigit():
-            rows.append(dict(zip(ATTEMPT_COLS, cells[:6])))
+        if len(cells) >= len(ATTEMPT_COLS) and cells[0].isdigit():
+            rows.append(dict(zip(ATTEMPT_COLS, cells[:len(ATTEMPT_COLS)])))
     return rows
 
 
@@ -716,7 +786,7 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
               "statistic and English term exactly as written. Do not summarise, merge or "
               "drop a row. 'status' is 완료 -> done, 예정 -> planned. "
               "Return JSON only: {\"rows\": [{\"n\": ..., \"attempt\": ..., \"result\": ..., "
-              "\"learned\": ..., \"fix\": ..., \"status\": ...}, ...]}")
+              "\"learned\": ..., \"fix\": ..., \"count\": ..., \"status\": ...}, ...]}")
     import re as _re
 
     known = _known_substances()
@@ -750,7 +820,7 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
                         "Keep every number, identifier, file path and English term exactly. "
                         "Return the English text only, with no quotes around it.")
             fixed = dict(best)
-            for c in ("attempt", "result", "learned", "fix"):
+            for c in ("theme", "problem", "learned", "fix"):
                 if korean(fixed.get(c, "")):
                     fixed[c] = call_solar(cell_sys, fixed[c], api_key).strip().strip('"')
             fixed["status"] = {"완료": "done", "예정": "planned"}.get(
@@ -759,7 +829,7 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
             print(f"[{r['n']}번 칸 단위 번역{' 실패' if korean(json.dumps(best, ensure_ascii=False)) else ''}]",
                   end=" ")
         # 번역된 칸도 본문과 같은 문체 규칙을 지켜야 한다.
-        for c in ("attempt", "result", "learned", "fix"):
+        for c in ("theme", "problem", "learned", "fix"):
             for _ in range(2):
                 bad = style_problems(best.get(c, ""), known)
                 if not bad:
@@ -861,7 +931,7 @@ def main() -> int:
         txt = strip_echo(txt)
         before_num = spelled_numbers(txt)
         txt = digitise(txt, heading, key)      # 수를 먼저 고치고
-        txt = fix_style(txt, heading, key, known_subs)   # 금지 표현·물질명을 고치고
+        txt = polish(txt, heading, key, known_subs)      # 문장 길이·금지 표현·철자를 한 번에
         before_long = long_paragraphs(txt)
         txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
         written[key_name] = txt
@@ -871,12 +941,15 @@ def main() -> int:
                                 "long_paragraphs_after_reflow": long_paragraphs(txt),
                                 "spelled_numbers_before": before_num,
                                 "spelled_numbers_after": spelled_numbers(txt),
+                                "long_sentences_after": len(long_sentences(txt)),
                                 "facts_used": needed})
         print(f"{len(txt.split())} words  (long paras {before_long} -> "
               f"{long_paragraphs(txt)})")
 
     # 시도 기록표는 한국어로 쓰고 보고서에 넣을 때만 영문으로 옮긴다.
-    src = parse_attempt_log((ROOT / "experiment" / "attempt_log.md").read_text(encoding="utf-8"))
+    # 전체 로그(61건)는 저장소에 두고, 보고서에는 주제별 요약을 싣는다.
+    src = parse_attempt_log(
+        (ROOT / "experiment" / "attempt_summary.md").read_text(encoding="utf-8"))
     print(f"  {MODEL} -> attempt log ({len(src)} rows) ...", end=" ", flush=True)
     attempts_en = translate_attempts(src, key)
     written["attempts_table"] = json.dumps(attempts_en, ensure_ascii=False)

@@ -288,8 +288,8 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              ("event_title", "Title"), ("substances", "Substances"),
              ("direct", "Direct"), ("one_step", "1 STRING step"), ("lit", "CTD lit.")],
             "How substances reach each AOP event. 'Direct' is a ChEMBL target of the "
-            "substance and counts as observed; the other two columns are analyst-inferred "
-            "and are kept separate so the weaker evidence is never hidden inside a total.",
+            "substance and counts as observed. The other two columns are analyst-inferred. "
+            "They are kept separate so weaker evidence is not hidden inside a total.",
             limit=8, widths=[0.55, 0.4, 0.4, 2.0, 0.75, 0.5, 0.75, 0.55])
 
     b.heading("3.2 Breaking the tie", 10)
@@ -313,18 +313,21 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                          "null_mean": pm.get("null_mean", "-"),
                          "z_score": pm.get("z_score", "-"),
                          "q_value_BH": pm.get("q_value_BH", "-")})
+    for r in top_rows:        # 공통 노드 예시는 3개면 성격이 드러난다
+        r["top_shared_nodes"] = "; ".join(
+            r.get("top_shared_nodes", "").split("; ")[:3])
     b.table(top_rows,
             [("rank", "#"), ("name_a", "Substance A"), ("name_b", "Substance B"),
-             ("group_pair", "Groups"), ("shared_count", "Nodes"),
-             ("shared_idf", "Score"), ("null_mean", "Null mean"),
-             ("z_score", "z"), ("q_value_BH", "q (BH)"),
+             ("shared_count", "Nodes"), ("shared_idf", "Score"),
+             ("null_mean", "Null mean"), ("z_score", "z"), ("q_value_BH", "q (BH)"),
              ("top_shared_nodes", "Highest-weight shared nodes")],
             "The ten highest-scoring pairs, with each pair's own permutation null beside it. "
             "'Score' is the IDF-weighted shared-node score and 'Nodes' the unweighted count, "
             "shown because the two can disagree. The null swaps edges within node type, so "
             "node frequency, substance degree and node-type mix are preserved; p-values use "
             "a normal approximation to that null.",
-            limit=10, widths=[0.25, 0.95, 0.95, 0.9, 0.5, 0.55, 0.6, 0.45, 0.6, 1.3])
+            limit=10, fontsize=7.5,
+            widths=[0.25, 1.0, 1.0, 0.5, 0.6, 0.6, 0.45, 0.65, 1.75])
     b.table(sens, [("variant", "Variant"), ("what_changed", "What was removed"),
                    ("spearman_rho", "Rank ρ"), ("top20_retained", "Top 20 kept"),
                    ("new_top_pair", "New top pair")],
@@ -372,9 +375,8 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "count with a multiplicative-independence expectation, so dose-additive "
              "combinations fall below it.", 6.4)
     b.figure("fig9_mechanism_definitions.png",
-             "Left: the antagonism rate under three definitions of 'same mechanism'. The "
-             "pharmacological class label, sharing a ChEMBL target and sharing an AOP entry "
-             "event all point the same way, so the result does not rest on the label. "
+             "Left: the antagonism rate under three definitions of 'same mechanism'. All "
+             "three point the same way, so the result does not rest on the class label. "
              "Right: how many substances reach each AOP event, split by evidence tier.", 6.6)
     b.table(rd(TAB / "mechanism_definitions.csv"),
             [("definition", "Definition of 'same mechanism'"),
@@ -421,11 +423,10 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
                        ("keeps", "Survives"), ("rank", "Mol. rank"),
                        ("enz", "Shared enzyme")],
             "Combinations put forward: every pair classified as synergy in the primary set. "
-            "'q (BH)' is the Benjamini-Hochberg corrected posterior tail probability and "
-            "'Survives' says whether the pair is still synergy after that correction, so "
-            "each row can be judged on its own. 'Mol. rank' is the pair's position among "
-            "861 pairs on the shared-node score, shown because a synergy signal does not "
-            "require a high molecular rank.",
+            "'q (BH)' is the corrected posterior tail probability. 'Survives' says whether "
+            "the pair is still synergy after that correction, so each row can be judged on "
+            "its own. 'Mol. rank' is the pair's position among 861 pairs; a synergy signal "
+            "does not require a high rank.",
             limit=24, fontsize=7.0,
             widths=[1.65, 1.0, 0.45, 0.9, 0.55, 0.6, 0.5, 0.5, 0.65])
 
@@ -443,17 +444,19 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             limit=10, widths=[1.5, 1.5, 2.0, 1.0])
 
     b.heading("5 Attempts, mistakes and improvements")
-    b.note("Taken verbatim from experiment/attempt_log.md. Only work actually carried out "
-           "is listed; planned work is marked as such.")
+    b.note("Grouped from the full log in experiment/attempt_log.md, which holds all 61 "
+           "records. Work not carried out is marked as such rather than dropped.")
     # 영문 보고서이므로, 한국어 원본이 아니라 build_report.py 가 옮긴 영문 행을 쓴다.
     log_rows = json.loads(sec.get("attempts_table") or "[]")
-    b.table(log_rows, [("n", "#"), ("attempt", "Attempt"), ("result", "Result"),
-                       ("learned", "What we learned"), ("fix", "Improvement"),
-                       ("status", "Status")],
-            "Attempts, mistakes and improvements. Translated from "
-            "experiment/attempt_log.md by the same model that wrote the report.",
-            limit=200, cellcap=84, fontsize=7.0,
-            widths=[0.25, 1.5, 1.3, 1.4, 1.5, 0.55])
+    b.table(log_rows, [("n", "#"), ("theme", "Theme"), ("problem", "What went wrong"),
+                       ("learned", "What we learned"), ("fix", "What changed"),
+                       ("count", "Entries"), ("status", "Status")],
+            "Attempts, mistakes and improvements, grouped by theme. 'Entries' is how many "
+            "individual records the row summarises; the complete log of 61 records is in "
+            "experiment/attempt_log.md. Each row carries the record that actually changed a "
+            "result or a rule. Translated from Korean by the model that wrote the report.",
+            limit=30, cellcap=150, fontsize=7.0,
+            widths=[0.22, 0.85, 1.75, 1.5, 1.75, 0.4, 0.45])
 
     b.heading("6 Limitations")
     b.body(sec.get("s6", ""))
@@ -464,15 +467,16 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              ("spearman_rho_vs_full_ranking", "ρ vs full ranking"),
              ("top20_shared_with_full", "Top-20 kept"), ("top_pair", "Top pair")],
             "Dependence on one database. CTD supplies 69.5% of distinct nodes but 19.0% of "
-            "the score, because most CTD genes attach to a single substance and never "
-            "become a shared node. Removing CTD leaves the main correlation unchanged; CTD "
-            "alone does not reproduce it.",
+            "the score. Most CTD genes attach to a single substance and never become a "
+            "shared node. Removing CTD leaves the main correlation unchanged; CTD alone "
+            "does not reproduce it.",
             limit=3, widths=[1.0, 0.65, 0.6, 0.5, 0.95, 0.65, 1.5])
 
     b.heading("References")
     for r in lit:
         p = b.doc.add_paragraph(style="List Number")
-        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.0
         # 저자가 많은 논문은 관례대로 6명까지만 적고 et al. 로 줄인다.
         au = [a.strip() for a in r["authors"].split(";") if a.strip()]
         authors = "; ".join(au[:6]) + (" et al." if len(au) > 6 else "")
@@ -485,7 +489,7 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             # 과제 요건: 참고문헌에 저자·연도와 함께 **URL** 이 있어야 한다.
             + (f". {r['source_url']}" if r.get("source_url") else "")
         )
-        run.font.size = Pt(8.5)
+        run.font.size = Pt(7.5)
     b.note("Database records are cited in data/*.csv, where every row carries its database, "
            "record identifier, source URL and retrieval date. AOP-Wiki content is CC BY-SA.")
 
