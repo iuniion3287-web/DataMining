@@ -124,6 +124,10 @@ description: 이 저장소의 추출 자료(data/)와 분석 결과(experiment/)
   완곡하게 돌리지 않는다. 음성 결과를 성과처럼 쓰지 않는다.
 - **한 DB 의존도는 노드 수가 아니라 점수 기여분으로 적는다**(`tables/ctd_dependence.csv`).
   노드 수 비중과 점수 비중이 다르면 둘 다 적는다.
+- **안전 범위를 보고서 안에 둔다.** 통제물질을 다루므로 README 에만 적어서는 안 된다.
+  공개 데이터·문헌 분석이라는 것, 구매·합성·취급·투여와 독성 강화 탐색을 다루지
+  않는다는 것, 나온 조합이 치료제나 검증된 해독제가 아니며 중독 대응이나 복약 결정에
+  쓸 수 없다는 것을 적는다.
 - 자발 보고 자료로 발생률·인과를 주장하지 않는다. "reported more often than expected"
   까지만 쓴다.
 
@@ -213,6 +217,7 @@ Abstract        120단어 이하. 무엇을 했고 무엇이 나왔는지.
 5 Attempts, mistakes and improvements   표 7
 6 Limitations                           불릿 6개 이하
 References                              저자·연도·URL
+  Scope and safe use                      과제 안내문의 안전 범위
 ```
 
 ---

@@ -514,4 +514,18 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
     b.note("Database records are cited in data/*.csv, where every row carries its database, "
            "record identifier, source URL and retrieval date. AOP-Wiki content is CC BY-SA.")
 
+    # 과제 안내문의 안전 범위. 통제물질을 다루는 보고서이므로 보고서 자체에 둔다.
+    b.heading("Scope and safe use", 10)
+    b.body("This work analyses public databases and published literature. It does not "
+           "involve the purchase, synthesis, handling or administration of controlled "
+           "substances, and it does not search for combinations or doses that would "
+           "increase toxicity.\n\n"
+           "The combinations reported here are computational candidates for monitoring "
+           "and for preventing adverse events. They are not therapeutics and not "
+           "validated antidotes. They must not be used for poisoning response or for any "
+           "medication decision.\n\n"
+           "The shared-node score does not predict synergy, and the limitations section "
+           "states that with the numbers. No clinical reading of the ranking is "
+           "supported.")
+
     b.save(out)
