@@ -721,21 +721,23 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
     들어오고, 금지 표현을 고치면 문장이 다시 길어졌다. 제약을 한 요청에 모아
     둘 다 만족하는 글을 받는다.
     """
-    sysmsg = ("You revise English scientific prose under four constraints at once. "
+    sysmsg = ("You revise English scientific prose under five constraints at once. "
               "(1) No sentence may exceed 25 words; split long ones. "
               "(2) Do not use the listed banned words; replace each with a plain word. "
               "(3) Spell every substance name exactly as the instruction gives it. "
               "(4) Meet the word count the instruction gives, by cutting facts that a "
               "table already shows, never by merging sentences. "
+              "(5) Write every number as digits, never spelled out in words. "
               "Keep every number, statistic and identifier unchanged. Do not add, remove "
               "or reorder any fact, and do not merge sentences. Return the prose only.")
     out = txt
     for _ in range(tries):
         bad = style_problems(out, known)
         longs = long_sentences(out)
+        spelled = spelled_numbers(out)
         n = len(out.split())
         over = target and n > target * 1.15
-        if not bad and not longs and not over:
+        if not bad and not longs and not over and not spelled:
             return out
         what = []
         if bad:
@@ -745,6 +747,9 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
         if over:
             what.append(f"the section is {n} words and must be about {target}, so cut "
                         f"roughly {n - target} words of restated table rows")
+        if spelled:
+            what.append("numbers written as words: " + ", ".join(spelled)
+                        + " (write them as digits)")
         cand = strip_echo(call_solar(
             sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key))
         grew = len(cand.split()) > len(out.split()) * 1.2 + 12
@@ -753,7 +758,7 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
             print("[다듬기 거부: 글이 바뀌었다]", end=" ")
             return out
         out = cand
-    rest = style_problems(out, known)
+    rest = style_problems(out, known) + spelled_numbers(out)
     if rest:
         print(f"[다듬기 실패: {'; '.join(rest)}]", end=" ")
     return out
