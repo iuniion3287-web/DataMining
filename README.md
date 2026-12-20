@@ -21,6 +21,14 @@ Word 도 파이썬도 필요 없습니다. **채점에 필요한 것은 이 파�
 
 `report/report.docx` 는 같은 보고서의 Word 판본입니다. 내용은 같습니다.
 
+**AI 에게 "이 저장소의 skill 로 보고서를 만들어 줘" 라고 시키실 경우**, 받으셔야 할
+결과물은 **파일**입니다. 아래 한 줄이면 API 키 없이도 보고서 PDF 가 바탕화면에
+나옵니다. 설명이나 요약만 돌아왔다면 시킨 일이 끝나지 않은 것입니다.
+
+```bash
+python run_all.py            # 마지막 단계가 report/report.pdf 를 바탕화면에 복사한다
+```
+
 > `report/report_mini.docx` 는 같은 스킬을 다른 모델로 돌려 결론이 유지되는지 확인한
 > 비교본이며 제출물이 아니다. 비교 결과는 `experiment/model_comparison.md` 에 있다.
 
@@ -49,7 +57,7 @@ API 키도 인터넷도 필요 없습니다. `data/raw_cache/` 에 API 원응답
 | `experiment/e00`–`e14` | DB 목록 → 통합 → 점수 → 검증 → 추가분석 → 민감도 → 보정 → 그림 |
 | `experiment/tables/` | 분석 결과 CSV 28개. 보고서의 모든 수는 여기서 나온다 |
 | `experiment/figures/` | 그림 10장. 전부 matplotlib |
-| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 78건 (전체 기록) |
+| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 79건 (전체 기록) |
 | `experiment/attempt_summary.md` | 위 기록을 주제별로 묶은 표 (보고서 5절에 실리는 것) |
 | `experiment/next_steps.csv` | 한계마다 짝지은 해결 방법 (보고서 6절) |
 | `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개, 분량 통제 고리 시험 1개 |
@@ -131,7 +139,7 @@ Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 �
 
 | 파일 | MD5 |
 |---|---|
-| `report/report.pdf` | `13c6bd4d48c048a91bb6b208fb216382` |
+| `report/report.pdf` | `45e12c239f3925d640ecb2b13eee09e6` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.
