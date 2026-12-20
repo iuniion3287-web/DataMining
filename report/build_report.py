@@ -937,8 +937,22 @@ def main() -> int:
     # 지침 준수가 어떻게 달라지는지 비교할 수 있게 둔다.
     ap.add_argument("--model", default=MODEL, help="예: solar-mini-4-5")
     ap.add_argument("--tag", default="", help="산출물 이름 뒤에 붙일 꼬리표 (예: _mini)")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="이미 있는 보고서를 덮어쓴다. 규칙을 고쳐 다시 만들 때만 쓴다")
     a = ap.parse_args()
     MODEL = a.model
+
+    # 이미 완성된 보고서가 있으면 덮어쓰지 않는다.
+    # 문장은 모델이 생성하므로 다시 만들면 글이 달라지고, DOCX 가 달라지면 PDF 와
+    # README 에 적어 둔 기준 MD5 가 어긋난다. 제출한 파일과 저장소의 파일이 달라진다.
+    done = OUT / f"report{a.tag}.docx"
+    if done.exists() and not a.overwrite and not a.dry:
+        print(f"이미 보고서가 있다: {done}")
+        print("  이것이 제출본이다. 다시 만들지 않는다.")
+        print("  PDF 가 필요하면: python report/export_pdf.py")
+        print("  규칙을 고쳐 정말 다시 만들어야 하면: --overwrite")
+        print("  그때는 PDF(--rebuild)와 README 의 MD5 도 함께 갱신한다.")
+        return 0
 
     facts = build_facts()
     skill = SKILL.read_text(encoding="utf-8")

@@ -44,9 +44,31 @@ cd DataMining
 python run_all.py --check
 ```
 
-`report/report.docx` 가 이미 있으면 그것이 제출본이다. 다시 생성할 이유
-(규칙을 고쳤다, 모델을 바꾼다)가 없으면 **다시 만들지 않는다.** 재생성에는
-`UPSTAGE_API_KEY` 가 필요하므로, 키가 없는 환경에서는 기존 DOCX 를 그대로 쓴다.
+## 0.3 이미 있는 보고서를 다시 만들지 않는다
+
+`report/report.docx` 와 `report/report.pdf` 가 있으면 **그것이 제출본이고, 할 일은
+끝나 있다.** PDF 를 바탕화면에 두라는 요청이면 `python report/export_pdf.py` 로
+복사만 한다. 그것으로 요청이 완료된다.
+
+**다음은 하지 않는다.**
+
+- `report/report.docx`, `report/report.pdf` 를 지우거나 덮어쓰지 않는다.
+- `git restore`, `git checkout --`, `git reset --hard`, `git clean` 으로 산출물을
+  되돌리지 않는다. 저장소를 "깨끗한 상태로 복원"한 뒤 다시 만들지 않는다.
+- `build_report.py` 를 호출하지 않는다.
+- `export_pdf.py --rebuild` 를 쓰지 않는다. 기준 PDF 를 바꾸는 선택지다.
+
+이유는 보고서가 **결정적이지 않기** 때문이다. 문장은 모델이 생성하므로 다시 만들면
+글이 달라지고, DOCX 가 달라지면 PDF 가 달라지고, README 에 적어 둔 기준 MD5 와
+어긋난다. 제출한 파일과 저장소의 파일이 다른 것이 된다. 재현의 기준은 "다시 돌리면
+같은 문장이 나온다"가 아니라 **"저장소에 든 산출물이 그대로 나온다"** 이다.
+
+게다가 재생성에는 `UPSTAGE_API_KEY` 가 필요하다. 키가 없는 환경에서 기존 산출물을
+먼저 지우고 재생성을 시도하면 **보고서만 사라지고 끝난다.**
+
+다시 만들어야 하는 경우는 하나뿐이다. **이 파일의 규칙을 고쳤을 때**다.
+그때도 먼저 사람에게 무엇을 왜 다시 만드는지 알리고, 새 PDF 의 MD5 를 README 에
+갱신하고, DOCX·PDF·README 를 한 커밋으로 함께 올린다.
 
 ---
 
