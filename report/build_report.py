@@ -177,14 +177,26 @@ def build_facts() -> dict[str, str]:
         )
     # 열 이름은 validation_summary.csv 의 실제 머리글과 같아야 한다.
     # (예전에 없는 이름을 적어 두어 rho 와 p 가 표에서 조용히 빠졌다.)
+    _prim = next((r for r in val
+                  if r["analysis"] == "excluding antiseizure drugs"), {})
+    prim_auc_syn = _prim.get("auc_idf", "")
+    prim_auc_ant = _prim.get("auc_idf_antagonism", "")
     f["validation"] = (
         "Held-out validation. The shared-node score is built only from molecular "
         "databases; FAERS never enters it. 'spearman_rho_idf' correlates the score with "
         "the FAERS interaction signal Omega; 'auc_idf' is how well the score ranks the "
-        "pairs classified as synergy above the rest.\n"
+        "pairs classified as synergy above the rest, and 'auc_idf_antagonism' does the "
+        "same for the pairs classified as antagonism.\n"
         + table_md(val, ["analysis", "subset", "n_pairs", "spearman_rho_idf", "p_idf",
-                         "spearman_rho_count", "p_count", "auc_idf", "n_synergy",
+                         "auc_idf", "auc_idf_antagonism", "n_synergy",
                          "n_antagonism"], 8) + "\n"
+        "Both directions must be reported, and the contrast between them is the point. "
+        f"On the primary 163 pairs the score ranks synergy at chance "
+        f"(AUC {prim_auc_syn}) but ranks antagonism above chance (AUC {prim_auc_ant}). "
+        "Write these in words, as 'the AUC for synergy' and 'the AUC for antagonism'. "
+        "Never write a column name such as the ones in the table header. "
+        "A single AUC for synergy alone would hide which way the score points. State "
+        "both numbers; do not call the score predictive on the strength of the second.\n"
         "Read it in this order. On all 263 usable pairs the correlation is near zero "
         "(rho 0.0297, p 0.632). Removing the pairs that contain an antiseizure drug "
         "leaves 163 pairs and the correlation becomes negative (rho -0.1983, p 0.0112). "
@@ -373,7 +385,15 @@ def build_facts() -> dict[str, str]:
         "shows is why it fails: the score measures mechanistic similarity, and under a "
         "multiplicative-independence expectation similar mechanisms fall below rather than "
         "above that expectation. Do not describe the negative result as a success, and do "
-        "not soften it.")
+        "not soften it.\n"
+        "State the direction as well, because it is measured and it bounds the claim. The "
+        f"same score ranks the pairs classified as antagonism at "
+        f"{prim.get('auc_idf_antagonism','')}, above chance, on the same 163 pairs, and it "
+        "stays above chance in all five pharmacological-group subsets while the synergy "
+        "figure swings from 0.3048 to 0.8947 across them. So the score carries information "
+        "about the direction of an interaction and not about its danger. This is a weaker "
+        "claim than prediction, and it must be written as one: say what the score fails at "
+        "first, and this second.")
 
     # 약점 보강 3: 유형 분류에 다중비교 보정이 없었다. 163쌍을 각각 95% 구간으로
     # 판정하면 참값이 모두 0이어도 기대 거짓양성이 8.2쌍 나온다.
@@ -639,6 +659,42 @@ def spelled_numbers(txt: str) -> list[str]:
     return sorted({m.group(0) for m in _NUM_RE.finditer(txt)})
 
 
+# 모델에 맡기지 않고 확실하게 바꿀 수 있는 낱말들. eleven~ninety 는 수 말고 다른
+# 뜻이 없으므로 기계적으로 바꿔도 글이 상하지 않는다(one~ten 은 애초에 검사 대상이
+# 아니다). hundred·thousand·million 은 앞뒤 수와 묶여야 뜻이 정해지므로 남겨 두고,
+# 남으면 점검에서 걸리게 한다.
+_SIMPLE_NUMS = {
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+    "seventy": 70, "eighty": 80, "ninety": 90,
+}
+_ONES = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+         "six": 6, "seven": 7, "eight": 8, "nine": 9}
+_COMPOUND_RE = re.compile(
+    r"\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ]"
+    r"(one|two|three|four|five|six|seven|eight|nine)\b", re.I)
+_SIMPLE_RE = re.compile(rf"\b(?:{'|'.join(_SIMPLE_NUMS)})\b", re.I)
+
+
+def digitise_mechanical(txt: str) -> str:
+    """풀어 쓴 수를 숫자로 바꾼다. 모델을 부르지 않는다.
+
+    교정 패스가 여럿이라 뒤 패스가 앞 패스의 결과를 되돌린다. 숫자 변환을 먼저
+    돌려도 그 뒤의 다듬기나 다시 쓰기가 'Twelve public databases' 처럼 다시 풀어
+    쓸 수 있고, 모델에게 고치라고 해도 듣지 않는 일이 있었다. 마지막에 글자만 보고
+    기계적으로 바꾸면 그 되돌림이 남지 않는다.
+    """
+    # 큰 자릿수 낱말이 있으면 손대지 않는다. 'two hundred twenty-two' 의 뒷부분만
+    # 바꾸면 'two hundred 22' 가 되어 값이 망가진다. 그런 글은 모델에 맡기고,
+    # 그래도 남으면 점검에서 걸려 사람이 보게 둔다.
+    if re.search(r"\b(hundred|thousand|million)\b", txt, re.I):
+        return txt
+    out = _COMPOUND_RE.sub(
+        lambda m: str(_SIMPLE_NUMS[m.group(1).lower()] + _ONES[m.group(2).lower()]), txt)
+    return _SIMPLE_RE.sub(lambda m: str(_SIMPLE_NUMS[m.group(0).lower()]), out)
+
+
 def digitise(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
     """영어로 풀어 쓴 수를 아라비아 숫자로 바꾼다. 다른 글자는 건드리지 않는다."""
     sysmsg = ("You rewrite English prose so that every number is written as digits. "
@@ -764,9 +820,20 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
               "(5) Write every number as digits, never spelled out in words. "
               "Keep every number, statistic and identifier unchanged. Do not add, remove "
               "or reorder any fact, and do not merge sentences. Return the prose only.")
+    # 목표의 1.3배가 넘은 채로 두 패스를 지나면 '지워라'로는 안 줄어든다. 모델이
+    # 같은 길이를 되돌려주며 버티기 때문이다. 그때는 지우라고 하지 말고 **목표
+    # 길이로 다시 쓰라**고 한다. 길이를 맞춰 새로 쓰는 쪽을 이 모델이 더 잘한다.
+    rewrite_sys = (
+        "You rewrite one section of an English scientific report to a given length. "
+        "Write at most the number of words the instruction gives. Keep the argument and "
+        "the numbers that carry it; a reader finds the rest in the tables beside the "
+        "text. Never introduce a number, substance name or claim that is not already in "
+        "the text you are given. No sentence may exceed 25 words, no paragraph may "
+        "exceed 3 sentences, and every number is written as digits. Return the prose "
+        "only.")
     out = txt
     origin_nums = _numbers(txt)
-    for _ in range(tries):
+    for attempt in range(tries):
         bad = style_problems(out, known)
         longs = long_sentences(out)
         spelled = spelled_numbers(out)
@@ -794,11 +861,22 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
         if spelled:
             what.append("numbers written as words: " + ", ".join(spelled)
                         + " (write them as digits)")
-        cand = strip_echo(call_solar(
-            sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key), heading)
+        # 두 패스를 지나도 1.3배 위에 있으면 '지워라'를 접고 '다시 써라'로 바꾼다.
+        rewriting = attempt >= 2 and over and n > target * 1.3
+        if rewriting:
+            print(f"[{target}단어로 다시 쓰기]", end=" ")
+            cand = strip_echo(call_solar(
+                rewrite_sys,
+                f"Rewrite the section '{heading}' in at most {target} words.\n\n" + out,
+                api_key), heading)
+        else:
+            cand = strip_echo(call_solar(
+                sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out,
+                api_key), heading)
         cn = len(cand.split())
         grew = cn > n * 1.05 + 8
-        shrank_too_far = cn < step * 0.8
+        # 다시 쓰기는 길이를 맞추는 것이 목적이므로 목표보다 짧아도 받아들인다.
+        shrank_too_far = cn < (target * 0.6 if rewriting else step * 0.8)
         # 줄이면서 없던 수를 지어내지 않았는지 본다. 수를 빼는 것은 규칙대로이고,
         # 새로 생긴 수는 환각이다.
         invented = _numbers(cand) - origin_nums
@@ -918,12 +996,34 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
     사람이 보고서를 손대지 않는다는 규칙은 그대로 지켜진다.
     행 수나 번호가 달라지면 번역을 버리고 그 행은 그대로 둔다.
     """
+    # 번역할 것은 글이 든 칸뿐이다. 번호·건수·상태는 모델에 보내지 않고 여기서 옮긴다.
+    # 모델에게 알려 준 열 이름이 ATTEMPT_COLS 와 달랐던 탓에 값이 한 칸씩 밀려,
+    # 건수 칸에 '완료' 가 들어가고 보고서에 한글 2자가 남은 적이 있다. 보낼 열을
+    # ATTEMPT_COLS 에서 만들면 두 목록이 어긋날 수 없다.
+    TEXT_COLS = [c for c in ATTEMPT_COLS if c not in ("n", "count", "status")]
+    # 상태 값은 정해진 몇 가지뿐이므로 모델에 맡기지 않고 여기서 옮긴다. 다만
+    # 목록에 없는 값이 오면 한글이 그대로 보고서에 실린다. 실제로 '미완·예정' 이
+    # 목록에 없어 한글 4자가 남은 적이 있다. 그래서 모르는 값은 그냥 두지 않고
+    # 멈춘다. 기록에 새 상태를 쓰려면 이 표에 함께 적는다.
+    STATUS_EN = {"완료": "done", "예정": "planned",
+                 "미완·예정": "not done, planned",
+                 "미완(한계로 기록)": "not done, recorded as a limitation"}
+
+    def status_en(v: str) -> str:
+        v = (v or "").strip()
+        if not v or not _re.search(r"[가-힣]", v):
+            return v
+        if v not in STATUS_EN:
+            raise SystemExit(
+                f"시도 기록의 상태 값 '{v}' 가 STATUS_EN 에 없다. "
+                "보고서에 한글이 실리므로 멈춘다. build_report.py 의 표에 추가한다.")
+        return STATUS_EN[v]
+    keys = ", ".join(f'"{c}": ...' for c in TEXT_COLS)
     sysmsg = ("You translate a Korean engineering log into English. "
               "Translate each cell. Keep every number, identifier, file path, p-value, "
               "statistic and English term exactly as written. Do not summarise, merge or "
-              "drop a row. 'status' is 완료 -> done, 예정 -> planned. "
-              "Return JSON only: {\"rows\": [{\"n\": ..., \"attempt\": ..., \"result\": ..., "
-              "\"learned\": ..., \"fix\": ..., \"count\": ..., \"status\": ...}, ...]}")
+              "drop a cell. "
+              f"Return JSON only: {{\"rows\": [{{{keys}}}]}}")
     import re as _re
 
     known = _known_substances()
@@ -935,17 +1035,21 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
     out: list[dict] = []
     # 한 행씩 보낸다. 묶어 보내면 한 행이라도 틀릴 때 묶음 전체를 버리게 된다.
     for r in rows:
-        best = r
+        # 번역하지 않는 칸은 원본에서 그대로 가져온다. 모델이 건드릴 수 없다.
+        kept = {"n": r["n"], "count": r.get("count", ""),
+                "status": status_en(r.get("status", ""))}
+        best = {**r, **kept}
         for _ in range(2):
-            txt = call_solar(sysmsg, "Translate this row.\n" +
-                             json.dumps({"rows": [r]}, ensure_ascii=False), api_key)
+            txt = call_solar(sysmsg, "Translate these cells.\n" + json.dumps(
+                {"rows": [{c: r.get(c, "") for c in TEXT_COLS}]},
+                ensure_ascii=False), api_key)
             try:
                 got = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])["rows"][0]
             except Exception:  # noqa: BLE001
                 continue
-            if str(got.get("n")) != r["n"]:
-                continue
-            cand = {c: str(got.get(c, "")) for c in ATTEMPT_COLS}
+            if not all(str(got.get(c, "")).strip() for c in TEXT_COLS):
+                continue          # 빈 칸이 생기면 번역이 아니라 요약이다
+            cand = {**kept, **{c: str(got.get(c, "")) for c in TEXT_COLS}}
             if korean(json.dumps(cand, ensure_ascii=False)) == 0:
                 best = cand
                 break
@@ -957,16 +1061,15 @@ def translate_attempts(rows: list[dict], api_key: str) -> list[dict]:
                         "Keep every number, identifier, file path and English term exactly. "
                         "Return the English text only, with no quotes around it.")
             fixed = dict(best)
-            for c in ("theme", "problem", "learned", "fix"):
+            for c in TEXT_COLS:
                 if korean(fixed.get(c, "")):
                     fixed[c] = call_solar(cell_sys, fixed[c], api_key).strip().strip('"')
-            fixed["status"] = {"완료": "done", "예정": "planned"}.get(
-                fixed.get("status", ""), fixed.get("status", ""))
+            fixed.update(kept)
             best = fixed
             print(f"[{r['n']}번 칸 단위 번역{' 실패' if korean(json.dumps(best, ensure_ascii=False)) else ''}]",
                   end=" ")
         # 번역된 칸도 본문과 같은 문체 규칙을 지켜야 한다.
-        for c in ("theme", "problem", "learned", "fix"):
+        for c in TEXT_COLS:
             for _ in range(2):
                 bad = style_problems(best.get(c, ""), known)
                 if not bad:
@@ -1038,6 +1141,9 @@ def main() -> int:
         "HARD RULES:\n"
         "- Use ONLY numbers that appear in the facts. Never invent a number, a p-value, a "
         "substance name or a citation.\n"
+        "- Never write a column name, field name or file name from the facts. Those are "
+        "identifiers for the build, not words for a reader. Write what the column means: "
+        "'the AUC for antagonism', not the header above that number.\n"
         "- Write plain English prose. No markdown headings, no bullet lists unless asked, "
         "no bold.\n"
         "- Paragraphs of at most 3 sentences. Sentences of at most 25 words.\n"
@@ -1095,6 +1201,9 @@ def main() -> int:
         before_long = long_paragraphs(txt)
         txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
         txt = strip_echo(txt, heading)         # 마지막으로 한 번 더 본다
+        # 교정 패스들이 수를 다시 풀어 쓴 것을 마지막에 기계적으로 되돌린다.
+        # 모델에게 맡기면 듣지 않는 일이 있어 'Twelve' 가 제출 직전까지 남았다.
+        txt = digitise_mechanical(txt)
         written[key_name] = txt
         log["sections"].append({"section": heading, "target_words": words,
                                 "returned_words": len(txt.split()),

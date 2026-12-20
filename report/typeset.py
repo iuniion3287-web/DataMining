@@ -350,13 +350,18 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
              "Left: the shared-node score computed from molecular databases against the FAERS "
              "interaction signal Ω. Right: how well each score ranks the pairs that FAERS "
              "classifies as synergy.", 6.4)
+    # AUC 를 두 방향 모두 싣는다. 상승작용 쪽만 실으면 0.50 하나만 남아 '점수에
+    # 아무 정보가 없다'로 읽히는데, 같은 점수가 길항 쪽은 우연 위로 가려낸다.
     b.table(val, [("analysis", "Analysis"), ("n_pairs", "Pairs"),
-                  ("spearman_rho_idf", "ρ (weighted)"), ("p_idf", "p"),
-                  ("spearman_rho_count", "ρ (count)"),
+                  ("spearman_rho_idf", "ρ"), ("p_idf", "p"),
+                  ("auc_idf", "AUC synergy"), ("auc_idf_antagonism", "AUC antagonism"),
                   ("n_synergy", "Synergy"), ("n_antagonism", "Antagonism")],
             "Agreement between the molecular score and the held-out FAERS signal, before and "
-            "after removing pairs that contain a drug with an antiseizure indication.",
-            limit=8, widths=[1.7, 0.6, 0.9, 0.8, 0.9, 0.7, 0.9])
+            "after removing pairs that contain a drug with an antiseizure indication. The "
+            "two AUC columns rank the same score against the two directions of interaction; "
+            "the unweighted variant of ρ is in the CSV.",
+            limit=8, fontsize=7.5,
+            widths=[1.7, 0.5, 0.7, 0.65, 0.8, 0.9, 0.6, 0.65])
 
     b.heading("3.5 Interaction type", 10)
     b.body(sec.get("s3e", ""))

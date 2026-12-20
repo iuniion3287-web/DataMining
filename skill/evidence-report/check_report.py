@@ -226,6 +226,20 @@ def main() -> int:
         fails.append(f"본문이 표·그림 번호를 직접 적었다 ({', '.join(numrefs[:5])}). "
                      "번호는 조판기가 매기므로 본문에서는 쓰지 않는다.")
 
+    # 4-c 내부 식별자. 사실 묶음의 표 머리글은 조판용 이름이지 읽는 사람의 낱말이
+    # 아니다. 본문이 'auc_idf 0.5009' 라고 적은 적이 있다. 경로·URL 안의 이름은
+    # 참고문헌이나 자료 안내로 쓰이므로 뺀다.
+    ident_re = re.compile(r"(?<![/._\w])[a-z]+(?:_[a-z0-9]+)+(?![\w./])")
+    idents = sorted({m.group(0) for p in body_paras if "http" not in p
+                     for m in ident_re.finditer(p)})
+    print(f"  internal identifiers     {len(idents):>4}        "
+          f"{'OK' if not idents else 'FAIL'}")
+    if idents:
+        print(f"      {', '.join(idents[:8])}")
+        fails.append(
+            f"본문에 내부 식별자가 섞였다 ({', '.join(idents[:5])}). 열 이름이 아니라 "
+            "그 열이 뜻하는 바를 낱말로 쓴다. 사실 묶음의 지시를 고친다.")
+
     # 5-a 영어로 풀어 쓴 수. 'two hundred twenty-two' 가 'twenty-two' 로 바뀐 적이 있다.
     # one~ten 은 일상 표현이라 막지 않는다. 표 칸과 캡션은 제외한다(본문 규칙).
     num_re = re.compile(

@@ -169,11 +169,17 @@ def main() -> None:
             return {"analysis": label, "subset": note, "n_pairs": len(subset),
                     "spearman_rho_idf": "", "p_idf": "", "spearman_rho_count": "",
                     "p_count": "", "auc_idf": "", "auc_count": "",
+                    "auc_idf_antagonism": "",
                     "n_synergy": "", "n_antagonism": ""}
         sidf = [float(r["shared_idf"]) for r in subset]
         scnt = [float(r["shared_count"]) for r in subset]
         om = [float(r["omega"]) for r in subset]
         lab = [1 if r["interaction_type"] == "synergy" else 0 for r in subset]
+        # 상승작용만 재면 점수의 방향을 놓친다. Ω 의 기대값은 곱셈적 독립이므로
+        # 같은 기전으로 듣는 두 약은 용량 가산으로 합쳐져 곱셈 척도에서 아래로 간다.
+        # 공통 노드 점수가 재는 것이 기전 유사성이라면, 점수가 가려내는 쪽은
+        # 상승작용이 아니라 길항이다. 두 방향을 모두 적어 비교할 수 있게 한다.
+        lab_ant = [1 if r["interaction_type"] == "antagonism" else 0 for r in subset]
         r1, p1 = spearmanr(sidf, om)
         r2, p2 = spearmanr(scnt, om)
         d = {"analysis": label, "subset": note, "n_pairs": len(subset),
@@ -181,10 +187,12 @@ def main() -> None:
              "spearman_rho_count": round(float(r2), 4), "p_count": f"{p2:.3g}",
              "auc_idf": round(auc(sidf, lab), 4) if sum(lab) else "",
              "auc_count": round(auc(scnt, lab), 4) if sum(lab) else "",
+             "auc_idf_antagonism": (round(auc(sidf, lab_ant), 4)
+                                    if sum(lab_ant) else ""),
              "n_synergy": sum(lab),
              "n_antagonism": sum(1 for r in subset if r["interaction_type"] == "antagonism")}
         print(f"    {label:34} n={d['n_pairs']:4}  rho(idf)={d['spearman_rho_idf']:+.3f} "
-              f"(p={d['p_idf']})  rho(count)={d['spearman_rho_count']:+.3f}")
+              f"(p={d['p_idf']})  AUC syn={d['auc_idf']} ant={d['auc_idf_antagonism']}")
         return d
 
     use = [r for r in out if r["usable"] == "yes" and r["shared_idf"] != ""]

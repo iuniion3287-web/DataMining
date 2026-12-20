@@ -131,7 +131,7 @@ Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 �
 
 | 파일 | MD5 |
 |---|---|
-| `report/report.pdf` | `6da9a2cde86a5c7be07b4a08bdc0c86f` |
+| `report/report.pdf` | `13c6bd4d48c048a91bb6b208fb216382` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.

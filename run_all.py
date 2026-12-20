@@ -17,10 +17,25 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+# 출력은 UTF-8 로 쓴다. 한국어 Windows 의 기본 출력 인코딩은 cp949 이고, 거기에는
+# 줄표(—)가 없다. 터미널에 그냥 찍을 때는 Python 이 콘솔 API 를 쓰므로 드러나지
+# 않지만, 결과를 파일이나 파이프로 넘기는 순간 UnicodeEncodeError 로 죽는다.
+# 채점자가 `python run_all.py > log.txt` 로 돌리면 첫 단계에서 멈춘다.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+# 자식 단계들도 같은 글자를 찍으므로 함께 맞춘다. setdefault 로는 모자란다.
+# 변수가 빈 값으로 설정돼 있으면 setdefault 가 덮지 않아, 자식이 다시 cp949 로 쓴다.
+if not os.environ.get("PYTHONIOENCODING"):
+    os.environ["PYTHONIOENCODING"] = "utf-8"
 
 ROOT = Path(__file__).resolve().parent
 
