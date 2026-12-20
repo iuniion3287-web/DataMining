@@ -487,8 +487,15 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             widths=[1.05, 1.05, 0.9, 0.95, 0.65, 0.4, 1.3])
 
     b.heading("5 Attempts, mistakes and improvements")
-    b.note("Grouped from the full log in experiment/attempt_log.md, which holds all 61 "
-           "records. Work not carried out is marked as such rather than dropped.")
+    # 기록 건수는 파일에서 센다. 손으로 적으면 기록이 늘어도 따라가지 못한다.
+    # 실제로 보고서가 61건, README 가 71건이라고 적는 동안 로그는 76행이었다.
+    log_total = sum(
+        1 for ln in (ROOT / "experiment" / "attempt_log.md")
+        .read_text(encoding="utf-8").splitlines()
+        if ln.startswith("| ") and ln[2:].split("|")[0].strip().isdigit())
+    b.note(f"Grouped from the full log in experiment/attempt_log.md, which holds all "
+           f"{log_total} records. Work not carried out is marked as such rather than "
+           "dropped.")
     # 영문 보고서이므로, 한국어 원본이 아니라 build_report.py 가 옮긴 영문 행을 쓴다.
     log_rows = json.loads(sec.get("attempts_table") or "[]")
     b.table(log_rows, [("n", "#"), ("theme", "Theme"), ("problem", "What went wrong"),

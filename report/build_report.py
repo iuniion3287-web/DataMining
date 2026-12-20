@@ -747,10 +747,13 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
     들어오고, 금지 표현을 고치면 문장이 다시 길어졌다. 제약을 한 요청에 모아
     둘 다 만족하는 글을 받는다.
 
-    **분량은 한 번에 다 깎지 않고 단계로 깎는다.** 목표의 두 배인 절에게 한 번에
-    절반을 지우라고 하면 과하게 줄여 돌아오고, 그 후보는 거부된다. 거부가 곧
-    포기이던 탓에 목표를 1.95배 넘긴 절이 그대로 통과한 일이 있다. 그래서 한
-    패스에 22% 까지만 줄이게 하고, 거부된 뒤에도 남은 시도를 이어서 쓴다.
+    **분량 규칙은 거부가 곧 포기이면 지켜지지 않는다.** 후보 하나가 나빴다는
+    이유로 원문이 그대로 통과해, 목표를 1.95배 넘긴 절이 실린 적이 있다. 그래서
+    거부한 뒤에도 남은 시도를 이어서 쓴다.
+
+    **거부 기준의 바닥은 목표에 둔다.** 한때 단계 목표(원문의 78%)를 바닥으로
+    삼았더니, 목표까지 제대로 줄인 후보가 바닥보다 짧다는 이유로 거부됐다.
+    줄이는 것이 목적인 고리가 잘 줄인 후보를 버리면 수렴할 길이 없다.
     """
     sysmsg = ("You revise English scientific prose under five constraints at once. "
               "(1) No sentence may exceed 25 words; split long ones. "
@@ -771,19 +774,23 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
         over = target and n > target * 1.15
         if not bad and not longs and not over and not spelled:
             return out
-        # 한 패스에 22% 까지만 줄이게 한다. 목표까지 남은 거리가 그보다 멀면
-        # 이번 패스의 목표를 중간에 둔다. 다음 패스가 이어서 줄인다.
-        step = max(target, int(n * 0.78)) if over else target
+        # 목표를 그대로 요구한다. 한 패스에 다 못 줄이면 다음 패스가 이어서 줄인다.
+        # 단계 목표를 거부 기준의 바닥으로 쓰면 안 된다. 바닥이 목표보다 높아져,
+        # 목표까지 제대로 줄인 후보가 '과하게 줄었다'로 거부된다.
+        step = target
         what = []
         if bad:
             what.append("banned words or misspellings: " + "; ".join(bad))
         if longs:
             what.append(f"{len(longs)} sentences exceed 25 words")
         if over:
-            what.append(f"the section is {n} words and must come down to about {step} "
-                        f"words in this pass, so cut roughly {n - step} words of facts "
-                        f"that the tables already show. Keep the numbers that carry the "
-                        f"argument and drop the restated rows")
+            what.append(f"the section is {n} words and must come down to {step} words, "
+                        f"so DELETE roughly {n - step} words. Delete whole sentences that "
+                        f"restate rows of the tables, and sentences that repeat a point "
+                        f"already made. Never shorten by merging sentences or by packing "
+                        f"more clauses into one. Keep the few numbers that carry the "
+                        f"argument; a reader finds the rest in the tables. Returning the "
+                        f"same length again is a failure")
         if spelled:
             what.append("numbers written as words: " + ", ".join(spelled)
                         + " (write them as digits)")

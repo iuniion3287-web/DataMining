@@ -14,7 +14,7 @@
 
 ## 보고서를 읽으시려면 — 설치도 명령도 필요 없습니다
 
-### ▶ [**report/report.pdf**](report/report.pdf) ◀ 를 누르시면 이 화면에서 바로 열립니다 (영문 17쪽)
+### ▶ [**report/report.pdf**](report/report.pdf) ◀ 를 누르시면 이 화면에서 바로 열립니다 (영문 16쪽)
 
 GitHub 가 PDF 를 브라우저에서 그대로 보여 줍니다. 내려받지 않으셔도 되고,
 Word 도 파이썬도 필요 없습니다. **채점에 필요한 것은 이 파일 하나입니다.**
@@ -49,14 +49,14 @@ API 키도 인터넷도 필요 없습니다. `data/raw_cache/` 에 API 원응답
 | `experiment/e00`–`e14` | DB 목록 → 통합 → 점수 → 검증 → 추가분석 → 민감도 → 보정 → 그림 |
 | `experiment/tables/` | 분석 결과 CSV 28개. 보고서의 모든 수는 여기서 나온다 |
 | `experiment/figures/` | 그림 10장. 전부 matplotlib |
-| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 71건 (전체 기록) |
+| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 78건 (전체 기록) |
 | `experiment/attempt_summary.md` | 위 기록을 주제별로 묶은 표 (보고서 5절에 실리는 것) |
 | `experiment/next_steps.csv` | 한계마다 짝지은 해결 방법 (보고서 6절) |
 | `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개, 분량 통제 고리 시험 1개 |
-| **`report/report.docx`** | **최종 제출 보고서 (영문 17쪽)** |
+| **`report/report.docx`** | **최종 제출 보고서 (영문 16쪽)** |
 | `report/report_mini.docx` | 같은 스킬을 Solar Mini 4.5 로 돌린 비교본. **제출물이 아니다** |
 | `report/build_report.py`, `typeset.py` | 보고서 생성·조판 스크립트 |
-| **`report/report.pdf`** | **같은 보고서의 PDF.** 쪽 나눔이 고정되어 어느 환경에서나 17쪽이다 |
+| **`report/report.pdf`** | **같은 보고서의 PDF.** 쪽 나눔이 고정되어 어느 환경에서나 16쪽이다 |
 | `report/export_pdf.py` | 위 PDF 를 바탕화면에 복사한다. `run_all.py` 의 마지막 단계 |
 
 ---
@@ -131,7 +131,7 @@ Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 �
 
 | 파일 | MD5 |
 |---|---|
-| `report/report.pdf` | `a7736aa042195060ee204262439fc1ae` |
+| `report/report.pdf` | `6da9a2cde86a5c7be07b4a08bdc0c86f` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.
