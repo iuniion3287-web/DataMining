@@ -446,6 +446,18 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
 
     b.heading("4 Extra analyses")
     b.body(sec.get("s4", ""))
+    # 본문은 이 검정의 방향만 적고 수치는 표로 넘긴다(사실 묶음이 그렇게 지시한다).
+    # 그러므로 표를 여기 두어야 효과크기와 p 값이 보고서에 실제로 실린다.
+    b.table(rd(TAB / "extra_psych_test.csv"),
+            [("grouping", "Grouping"), ("pairs_with", "Pairs"),
+             ("pct_with", "Synergy %"), ("pairs_without", "Pairs (not)"),
+             ("pct_without", "Synergy % (not)"), ("odds_ratio", "OR"),
+             ("fisher_p", "Fisher p")],
+            "Shared psychiatric disease against interaction type, with the CTD evidence "
+            "field split. 'Synergy %' is the share of that group classified as synergy. "
+            "Neither row reaches p 0.05, so these are directions, not claims.",
+            limit=4, fontsize=7.5,
+            widths=[2.0, 0.6, 0.75, 0.75, 0.9, 0.55, 0.7])
     b.figure("fig7_extra_analyses.png",
              "Left: shared psychiatric disease nodes against the main shared-node score. "
              "Right: which pharmacogene makes each substance's response differ between "

@@ -462,7 +462,8 @@ def build_facts() -> dict[str, str]:
     pcov = rd(TAB / "extra_pgx_coverage.csv")
     ptest2 = rd(TAB / "extra_pgx_test.csv")
     f["extra_deep"] = (
-        "Both tables are SHOWN AS TABLES in the report; do not restate their rows.\n"
+        "All three tables below are SHOWN AS TABLES in the report (psychiatric test, "
+        "pharmacogene kinds, genotype-dependent pairs); do not restate their rows.\n"
         "Both extra analyses were counted at too coarse a grain at first, and splitting "
         "them changes what they mean.\n"
         "Psychiatric overlap. CTD records why a chemical is linked to a disease: "

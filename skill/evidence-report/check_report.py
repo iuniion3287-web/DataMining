@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import csv
 import re
 import sys
 from pathlib import Path
@@ -270,7 +271,30 @@ def main() -> int:
         fails.append("URL 이 하나도 없다. 참고문헌에 출처 URL 을 넣는다.")
     print(f"  URLs present             {'OK' if 'http' in low else 'FAIL'}")
 
-    # 7 영문 여부
+    # 7 검정 결과가 보고서에 실렸는가
+    # 본문은 표가 보여주는 수를 되풀이하지 않는다는 규칙(6절)이 있으므로, 그 표를
+    # 조판하지 않으면 효과크기와 p 값이 본문에도 표에도 없이 사라진다. 실제로
+    # 정신질환 검정의 OR 과 p 가 그렇게 빠진 적이 있다. 그래서 검정 표의 값이
+    # 보고서 어딘가에 실제로 나타나는지 본다.
+    flat = re.sub(r"[\s,]+", " ", text)
+    missing: list[str] = []
+    for tpath in sorted((ROOT / "experiment" / "tables").glob("*_test.csv")):
+        rows = list(csv.DictReader(
+            tpath.read_text(encoding="utf-8-sig").splitlines()))
+        for row in rows:
+            for col in ("odds_ratio", "fisher_p"):
+                v = (row.get(col) or "").strip()
+                if v and v not in flat:
+                    missing.append(f"{tpath.name}:{col}={v}")
+    print(f"  test results in report   {'OK' if not missing else 'FAIL'}"
+          f"        ({len(missing)} missing)")
+    if missing:
+        fails.append(
+            f"검정 결과 {len(missing)}개가 보고서에 없다 ({', '.join(missing[:4])}). "
+            "그 표를 typeset.py 의 해당 절에 조판하거나, 본문에 수를 쓰도록 "
+            "사실 묶음의 지시를 고친다.")
+
+    # 8 영문 여부
     # 역따옴표 안은 파일명·식별자다. 수업 자료 파일명(INCB_PubChem_대조표.xlsx)처럼
     # 한국어 이름을 그대로 적어야 추적이 되므로 영문 여부 점검에서 뺀다.
     # 역따옴표를 **문단·표칸마다 따로** 지운다. 이어붙인 글 전체에 한 번에 적용하면
