@@ -128,6 +128,10 @@ class Builder:
                 for rr in pp.runs:
                     rr.bold = True
                     rr.font.size = Pt(fontsize)
+        # 쪽을 넘기는 표는 다음 쪽에서 머리글이 사라져 어느 열인지 알 수 없게 된다.
+        # 24행짜리 조합 표가 그랬다. 머리글 행을 쪽마다 되풀이하게 한다.
+        hdr = t.rows[0]._tr.get_or_add_trPr()
+        hdr.append(OxmlElement("w:tblHeader"))
         for row in rows[:limit]:
             cells = t.add_row().cells
             for i, k in enumerate(keys):
@@ -152,6 +156,14 @@ class Builder:
         for ri, row in enumerate(t.rows):
             trPr = row._tr.get_or_add_trPr()
             trPr.append(OxmlElement("w:cantSplit"))
+            # 행이 많은 표는 한 줄씩 건너 옅게 칠한다. 아홉 열짜리 표에서 눈이
+            # 행을 놓치면 옆 행의 값을 읽게 되므로, 줄을 따라가게 돕는다.
+            if ri and len(t.rows) > 8 and ri % 2 == 0:
+                shd = OxmlElement("w:shd")
+                shd.set(qn("w:val"), "clear")
+                shd.set(qn("w:fill"), "F2F4F7")
+                for c in row.cells:
+                    c._tc.get_or_add_tcPr().append(shd.__copy__())
             for i, c in enumerate(row.cells):
                 for pp in c.paragraphs:
                     pp.paragraph_format.space_after = Pt(0.5)
@@ -414,8 +426,13 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "q": mult_by.get(k, {}).get("q_value_BH", "-"),
             "keeps": "yes" if mult_by.get(k, {}).get("type_BH") == "synergy" else "no",
         })
+    # Ω 와 그 신뢰구간은 한 칸에 함께 적는다. 아홉 열을 7pt 로 욱여넣으면 줄바꿈이
+    # 늘어 행이 높아지고, 눈이 두 칸을 오가야 한 값을 읽게 된다. 값과 구간은
+    # 떼어 놓을 이유가 없는 한 쌍이므로 "1.62 (1.49-1.75)" 한 칸으로 둔다.
+    for r in out_rows:
+        r["omega_ci"] = f"{r['omega']} {r['ci']}" if r.get("ci") else str(r.get("omega", ""))
     b.table(out_rows, [("pair", "Combination"), ("group_pair", "Pairing"),
-                       ("omega", "Ω"), ("ci", "95% interval"),
+                       ("omega_ci", "Ω (95% interval)"),
                        ("n_AB_event", "Co-reports"), ("q", "q (BH)"),
                        ("keeps", "Survives"), ("rank", "Mol. rank"),
                        ("enz", "Shared enzyme")],
@@ -424,8 +441,8 @@ def typeset(sec: dict[str, str], facts: dict[str, str], out: Path,
             "the pair is still synergy after that correction, so each row can be judged on "
             "its own. 'Mol. rank' is the pair's position among 861 pairs; a synergy signal "
             "does not require a high rank.",
-            limit=24, fontsize=7.0,
-            widths=[1.65, 1.0, 0.45, 0.9, 0.55, 0.6, 0.5, 0.5, 0.65])
+            limit=24, fontsize=7.5,
+            widths=[1.7, 1.0, 1.25, 0.6, 0.6, 0.55, 0.55, 0.7])
 
     b.heading("4 Extra analyses")
     b.body(sec.get("s4", ""))
