@@ -734,13 +734,23 @@ def split_long(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
     return out
 
 
+def _numbers(t: str) -> set[str]:
+    """글에 든 수 토큰. 줄일 때 없던 수가 새로 생기지 않았는지 보는 데 쓴다."""
+    return set(re.findall(r"\d+(?:\.\d+)?(?:e[+-]?\d+)?", t.lower()))
+
+
 def polish(txt: str, heading: str, api_key: str, known: set[str],
-           target: int = 0, tries: int = 3) -> str:
-    """문장 길이·금지 표현·물질명 철자를 **한 번에** 고친다.
+           target: int = 0, tries: int = 5) -> str:
+    """문장 길이·금지 표현·물질명 철자·분량을 **한 번에** 고친다.
 
     따로 돌리면 서로를 되돌린다. 문장을 끊으면 표현이 바뀌어 금지 표현이 다시
     들어오고, 금지 표현을 고치면 문장이 다시 길어졌다. 제약을 한 요청에 모아
     둘 다 만족하는 글을 받는다.
+
+    **분량은 한 번에 다 깎지 않고 단계로 깎는다.** 목표의 두 배인 절에게 한 번에
+    절반을 지우라고 하면 과하게 줄여 돌아오고, 그 후보는 거부된다. 거부가 곧
+    포기이던 탓에 목표를 1.95배 넘긴 절이 그대로 통과한 일이 있다. 그래서 한
+    패스에 22% 까지만 줄이게 하고, 거부된 뒤에도 남은 시도를 이어서 쓴다.
     """
     sysmsg = ("You revise English scientific prose under five constraints at once. "
               "(1) No sentence may exceed 25 words; split long ones. "
@@ -752,6 +762,7 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
               "Keep every number, statistic and identifier unchanged. Do not add, remove "
               "or reorder any fact, and do not merge sentences. Return the prose only.")
     out = txt
+    origin_nums = _numbers(txt)
     for _ in range(tries):
         bad = style_problems(out, known)
         longs = long_sentences(out)
@@ -760,28 +771,44 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
         over = target and n > target * 1.15
         if not bad and not longs and not over and not spelled:
             return out
+        # 한 패스에 22% 까지만 줄이게 한다. 목표까지 남은 거리가 그보다 멀면
+        # 이번 패스의 목표를 중간에 둔다. 다음 패스가 이어서 줄인다.
+        step = max(target, int(n * 0.78)) if over else target
         what = []
         if bad:
             what.append("banned words or misspellings: " + "; ".join(bad))
         if longs:
             what.append(f"{len(longs)} sentences exceed 25 words")
         if over:
-            what.append(f"the section is {n} words and must be about {target}, so cut "
-                        f"roughly {n - target} words of restated table rows")
+            what.append(f"the section is {n} words and must come down to about {step} "
+                        f"words in this pass, so cut roughly {n - step} words of facts "
+                        f"that the tables already show. Keep the numbers that carry the "
+                        f"argument and drop the restated rows")
         if spelled:
             what.append("numbers written as words: " + ", ".join(spelled)
                         + " (write them as digits)")
         cand = strip_echo(call_solar(
             sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key), heading)
-        grew = len(cand.split()) > len(out.split()) * 1.2 + 12
-        shrank_too_far = target and len(cand.split()) < target * 0.6
-        if ECHO_PAT.search(cand) or grew or shrank_too_far:
-            print("[다듬기 거부: 글이 바뀌었다]", end=" ")
-            return out
+        cn = len(cand.split())
+        grew = cn > n * 1.05 + 8
+        shrank_too_far = cn < step * 0.8
+        # 줄이면서 없던 수를 지어내지 않았는지 본다. 수를 빼는 것은 규칙대로이고,
+        # 새로 생긴 수는 환각이다.
+        invented = _numbers(cand) - origin_nums
+        if ECHO_PAT.search(cand) or grew or shrank_too_far or invented:
+            why = ("절 제목이 섞였다" if ECHO_PAT.search(cand) else
+                   f"{n}→{cn} 단어로 늘었다" if grew else
+                   f"없던 수가 생겼다 {sorted(invented)[:3]}" if invented else
+                   f"{n}→{cn} 단어로 과하게 줄었다")
+            # 거부해도 포기하지 않는다. 남은 시도로 다시 요청한다.
+            print(f"[다듬기 거부: {why}]", end=" ")
+            continue
         out = cand
     rest = style_problems(out, known) + spelled_numbers(out)
     if rest:
         print(f"[다듬기 실패: {'; '.join(rest)}]", end=" ")
+    if target and len(out.split()) > target * 1.15:
+        print(f"[분량 미달성: {len(out.split())} 단어 / 목표 {target}]", end=" ")
     return out
 
 

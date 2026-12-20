@@ -52,7 +52,7 @@ API 키도 인터넷도 필요 없습니다. `data/raw_cache/` 에 API 원응답
 | `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 71건 (전체 기록) |
 | `experiment/attempt_summary.md` | 위 기록을 주제별로 묶은 표 (보고서 5절에 실리는 것) |
 | `experiment/next_steps.csv` | 한계마다 짝지은 해결 방법 (보고서 6절) |
-| `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개 |
+| `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개, 분량 통제 고리 시험 1개 |
 | **`report/report.docx`** | **최종 제출 보고서 (영문 17쪽)** |
 | `report/report_mini.docx` | 같은 스킬을 Solar Mini 4.5 로 돌린 비교본. **제출물이 아니다** |
 | `report/build_report.py`, `typeset.py` | 보고서 생성·조판 스크립트 |
@@ -116,6 +116,7 @@ CSV 에서 사실 묶음을 만들어 적는다. 보고서의 각 수가 어느 
 ```bash
 python skill/evidence-report/check_evidence.py                      # 작성 전 근거 점검
 python skill/evidence-report/check_report.py report/report.docx     # 쪽수·문체·필수 절
+python skill/evidence-report/test_polish.py                         # 분량 통제 고리 (키 불필요)
 ```
 
 `run_all.py` 는 마지막에 `report/report.pdf` 를 바탕화면에 복사한다. 변환하지 않고
