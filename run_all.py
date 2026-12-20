@@ -87,6 +87,41 @@ def run(path: Path, title: str) -> bool:
     return ok
 
 
+def provenance() -> None:
+    """어느 판본으로 돌리는지 먼저 밝힌다.
+
+    예전에 받아 둔 폴더에서 돌리면 그때의 보고서가 그대로 나온다. 파일이 나왔으니
+    성공으로 보이지만 내용이 옛것이다. 실제로 일곱 커밋 뒤처진 폴더에서 돌아가
+    17쪽 PDF 가 바탕화면에 놓이고, 그날 추가한 수치 두 개가 빠진 일이 있었다.
+    해시와 뒤처진 정도를 먼저 찍어 두면 그 사실이 로그 첫 줄에 남는다.
+    """
+    def git(*args: str) -> str:
+        try:
+            # 커밋 메시지가 한국어다. 인코딩을 적지 않으면 cp949 로 읽어 깨진다.
+            r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace",
+                               timeout=20)
+            return r.stdout.strip() if r.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            return ""
+
+    head = git("log", "-1", "--format=%h %ad %s", "--date=format:%Y-%m-%d %H:%M")
+    if not head:
+        print("판본: git 저장소가 아니다(내려받은 압축본일 수 있다). "
+              "최신인지 확인할 수 없으므로 report/report.pdf 의 MD5 를 "
+              "README 의 값과 대조한다.")
+        return
+    print(f"판본: {head}")
+    git("fetch", "--quiet", "origin")
+    behind = git("rev-list", "--count", "HEAD..origin/main")
+    if behind and behind != "0":
+        print(f"  ! 이 폴더는 원격보다 {behind}개 커밋 뒤처져 있다. "
+              "지금 돌리면 옛 판본의 보고서가 나온다.")
+        print("  ! 먼저 'git pull' 하거나 새 폴더에 다시 clone 한다.")
+    elif behind == "0":
+        print("  원격과 같다.")
+
+
 def check() -> int:
     print("입력 파일 점검")
     missing = []
@@ -119,6 +154,8 @@ def main() -> int:
                     help="raw_cache 를 무시하고 API 를 다시 호출한다")
     a = ap.parse_args()
 
+    provenance()
+    print()
     if a.check:
         return check()
     if check() != 0:

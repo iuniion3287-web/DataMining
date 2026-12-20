@@ -57,7 +57,7 @@ API 키도 인터넷도 필요 없습니다. `data/raw_cache/` 에 API 원응답
 | `experiment/e00`–`e14` | DB 목록 → 통합 → 점수 → 검증 → 추가분석 → 민감도 → 보정 → 그림 |
 | `experiment/tables/` | 분석 결과 CSV 28개. 보고서의 모든 수는 여기서 나온다 |
 | `experiment/figures/` | 그림 10장. 전부 matplotlib |
-| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 79건 (전체 기록) |
+| `experiment/attempt_log.md` | 시도·실수·배운 점·개선 기록 80건 (전체 기록) |
 | `experiment/attempt_summary.md` | 위 기록을 주제별로 묶은 표 (보고서 5절에 실리는 것) |
 | `experiment/next_steps.csv` | 한계마다 짝지은 해결 방법 (보고서 6절) |
 | `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개, 분량 통제 고리 시험 1개 |
@@ -139,7 +139,7 @@ Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 �
 
 | 파일 | MD5 |
 |---|---|
-| `report/report.pdf` | `45e12c239f3925d640ecb2b13eee09e6` |
+| `report/report.pdf` | `b80e1f88a317a58a8daac56402e577e6` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.
