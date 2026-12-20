@@ -200,6 +200,20 @@ def main() -> int:
         fails.append(f"생성 지시문이 보고서에 섞였다 ({len(echoes)}건). "
                      "교정 패스의 출력에서 지시문 줄을 떼어낸다.")
 
+    # 4-a-2 같은 줄이 잇달아 두 번 찍힌 경우.
+    # 조판기가 절 제목을 달고 본문도 제목으로 시작하면 제목이 두 번 보인다.
+    # 3.6 절이 그렇게 나갔다. 생성 직후 한 번만 떼고 이후 교정 패스를 다시 보지
+    # 않은 것이 원인이었으므로, 결과물에서도 잰다.
+    dups = [paras[i][:70] for i in range(1, len(paras))
+            if paras[i].strip() and paras[i].strip() == paras[i - 1].strip()]
+    print(f"  repeated paragraphs      {len(dups):>4}        "
+          f"{'OK' if not dups else 'FAIL'}")
+    for e in dups[:3]:
+        print(f"      {e}…")
+    if dups:
+        fails.append(f"같은 문단이 잇달아 두 번 ({len(dups)}건). 본문이 절 제목으로 "
+                     "시작하지 않는지 본다. strip_echo 에 heading 을 넘긴다.")
+
     # 4-b 본문의 번호 참조. 표·그림 번호는 조판기가 매기므로 생성 모델은 알 수 없다.
     # 전에는 본문이 "Table 3" 이라 썼는데 실제로는 Table 6 이었다.
     numrefs = sorted({m.group(0) for p in body_paras

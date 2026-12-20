@@ -582,15 +582,35 @@ ECHO_PAT = re.compile(
     r"Translate (this|these) row|^Section '", re.M)
 
 
-def strip_echo(txt: str) -> str:
-    """모델이 지시문을 글 앞에 되돌려주는 일이 있다. 그 줄을 떼어낸다.
+def strip_echo(txt: str, heading: str = "") -> str:
+    """모델이 지시문이나 절 제목을 글 앞에 되돌려주는 일이 있다. 그 줄을 떼어낸다.
 
     한 번은 1절이 "Section '1 Databases...'. Spelled-out numbers found: 40, 14, ..."
     로 시작한 채 보고서에 그대로 실렸다. 교정 패스의 입력 문구가 출력에 섞인 것이다.
+
+    절 제목도 같은 경우다. 조판 단계가 제목을 따로 달기 때문에, 본문이 제목으로
+    시작하면 보고서에 제목이 두 번 찍힌다. 실제로 3.6 절에서 그렇게 나갔다.
+    원인은 제목 제거를 첫 생성 직후 한 번만 했고, 그 뒤의 교정 패스(digitise,
+    polish, reflow)가 제목을 다시 붙여도 다시 보지 않은 것이다. 풀어 쓴 수가
+    새던 것과 같은 구조다. 그래서 heading 을 받아 교정 패스마다 함께 떼어낸다.
     """
     lines = txt.splitlines()
-    while lines and (not lines[0].strip() or ECHO_PAT.search(lines[0])):
-        lines.pop(0)
+    wanted = set()
+    if heading:
+        h = heading.strip().lower()
+        wanted = {h, h.rstrip("."), h.split(" ", 1)[-1], h.split(" ", 1)[-1].rstrip(".")}
+    while lines:
+        head = lines[0].strip()
+        if not head:
+            lines.pop(0)
+            continue
+        if ECHO_PAT.search(lines[0]):
+            lines.pop(0)
+            continue
+        if wanted and head.lower().rstrip(".").lstrip("#").strip() in wanted:
+            lines.pop(0)
+            continue
+        break
     return "\n".join(lines).strip()
 
 
@@ -633,7 +653,7 @@ def digitise(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
             return out
         cand = strip_echo(call_solar(
             sysmsg, f"Section '{heading}'. Spelled-out numbers found: "
-                    f"{', '.join(bad)}.\n\n{out}", api_key))
+                    f"{', '.join(bad)}.\n\n{out}", api_key), heading)
         if ECHO_PAT.search(cand):
             print("[숫자 변환 거부: 지시문이 섞였다]", end=" ")
             return out
@@ -667,7 +687,7 @@ def fix_style(txt: str, heading: str, api_key: str, known: set[str],
             f"Section '{heading}'. Fix these problems: {'; '.join(bad)}. "
             "Replace each banned word with a plain word that carries the same meaning.\n\n"
             + out, api_key)
-        cand = strip_echo(cand)
+        cand = strip_echo(cand, heading)
         if ECHO_PAT.search(cand):
             print("[문체 교정 거부: 지시문이 섞였다]", end=" ")
             return out
@@ -704,7 +724,7 @@ def split_long(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
         cand = strip_echo(call_solar(
             sysmsg,
             f"Section '{heading}'. {len(bad)} sentences exceed 25 words. Split them.\n\n"
-            + out, api_key))
+            + out, api_key), heading)
         if ECHO_PAT.search(cand) or abs(len(cand.split()) - len(out.split())) > max(
                 10, len(out.split()) * 0.15):
             print("[문장 분할 거부: 글이 바뀌었다]", end=" ")
@@ -751,7 +771,7 @@ def polish(txt: str, heading: str, api_key: str, known: set[str],
             what.append("numbers written as words: " + ", ".join(spelled)
                         + " (write them as digits)")
         cand = strip_echo(call_solar(
-            sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key))
+            sysmsg, f"Section '{heading}'. Fix {' and '.join(what)}.\n\n" + out, api_key), heading)
         grew = len(cand.split()) > len(out.split()) * 1.2 + 12
         shrank_too_far = target and len(cand.split()) < target * 0.6
         if ECHO_PAT.search(cand) or grew or shrank_too_far:
@@ -790,7 +810,7 @@ def reflow(txt: str, heading: str, api_key: str, tries: int = 2) -> str:
         cand = call_solar(sysmsg,
                           f"Reformat this section ('{heading}') into paragraphs of at most "
                           f"3 sentences. Change no words.\n\n{out}", api_key)
-        cand = strip_echo(cand)
+        cand = strip_echo(cand, heading)
         if sents(cand) != before:      # 내용이 바뀌었으면 쓰지 않고 기계 분할로 간다
             print("[reflow 거부: 문장이 바뀌었다]", end=" ")
             out = txt
@@ -1024,12 +1044,9 @@ def main() -> int:
                 f"=== FACTS YOU MAY USE ===\n{ctx}")
         print(f"  {MODEL} -> {heading} ...", end=" ", flush=True)
         txt = call_solar(system, user, key)
-        # 모델이 절 제목을 한 줄 더 붙이는 경우가 있다. 조판에서 제목은 따로 넣는다.
-        first, _, rest = txt.partition("\n")
-        if first.strip().lower().rstrip(".") in {heading.lower(),
-                                                 heading.split(" ", 1)[-1].lower()}:
-            txt = rest.strip()
-        txt = strip_echo(txt)
+        # 절 제목 제거는 strip_echo 가 맡는다. 교정 패스마다 다시 돌므로
+        # 뒤 패스가 제목을 되붙여도 남지 않는다.
+        txt = strip_echo(txt, heading)
         before_num = spelled_numbers(txt)
         txt = digitise(txt, heading, key)      # 수를 먼저 고치고
         # 분량·문장 길이·금지 표현·철자를 한 요청에 모아 고친다.
@@ -1037,6 +1054,7 @@ def main() -> int:
         txt = polish(txt, heading, key, known_subs, target=words)
         before_long = long_paragraphs(txt)
         txt = reflow(txt, heading, key)        # 그 다음 문단을 나눈다
+        txt = strip_echo(txt, heading)         # 마지막으로 한 번 더 본다
         written[key_name] = txt
         log["sections"].append({"section": heading, "target_words": words,
                                 "returned_words": len(txt.split()),

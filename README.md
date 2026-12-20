@@ -12,7 +12,7 @@
 
 ---
 
-> **제출 보고서는 `report/report.docx` 하나다.** (영문 16쪽)
+> **제출 보고서는 `report/report.docx` 하나다.** (영문 17쪽)
 > `report/report_mini.docx` 는 같은 스킬을 다른 모델로 돌려 결론이 유지되는지 확인한
 > 비교본이며 제출물이 아니다. 비교 결과는 `experiment/model_comparison.md` 에 있다.
 
@@ -33,10 +33,10 @@
 | `experiment/attempt_summary.md` | 위 기록을 주제별로 묶은 표 (보고서 5절에 실리는 것) |
 | `experiment/next_steps.csv` | 한계마다 짝지은 해결 방법 (보고서 6절) |
 | `skill/evidence-report/` | 보고서 작성 지침 `SKILL.md` 와 자동 점검 스크립트 2개 |
-| **`report/report.docx`** | **최종 제출 보고서 (영문 16쪽)** |
+| **`report/report.docx`** | **최종 제출 보고서 (영문 17쪽)** |
 | `report/report_mini.docx` | 같은 스킬을 Solar Mini 4.5 로 돌린 비교본. **제출물이 아니다** |
 | `report/build_report.py`, `typeset.py` | 보고서 생성·조판 스크립트 |
-| **`report/report.pdf`** | **같은 보고서의 PDF.** 쪽 나눔이 고정되어 어느 환경에서나 16쪽이다 |
+| **`report/report.pdf`** | **같은 보고서의 PDF.** 쪽 나눔이 고정되어 어느 환경에서나 17쪽이다 |
 | `report/export_pdf.py` | 위 PDF 를 바탕화면에 복사한다. `run_all.py` 의 마지막 단계 |
 
 ---
@@ -74,7 +74,7 @@ Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 �
 
 | 파일 | MD5 |
 |---|---|
-| `report/report.pdf` | `a6deb211c5fc35718041d32498f532e1` |
+| `report/report.pdf` | `42c12b15a0f1fafe00505884f753d6ac` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.
