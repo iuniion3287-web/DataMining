@@ -5,6 +5,11 @@
     python run_all.py --analysis   # 수집을 건너뛰고 분석과 그림만
     python run_all.py --report     # 보고서까지 생성 (Solar Pro4, UPSTAGE_API_KEY 필요)
     python run_all.py --refresh    # data/raw_cache 를 무시하고 API 를 다시 호출
+    python run_all.py --no-pdf     # 바탕화면 PDF 내보내기를 건너뛴다
+
+마지막에 report/report.docx 를 PDF 로 바꿔 바탕화면에 둔다. API 키가 없어 보고서를
+다시 생성할 수 없는 환경에서도 저장소에 들어 있는 DOCX 를 그대로 변환하므로 동작한다.
+변환기가 없으면 알리고 넘어갈 뿐, 재현 결과를 실패로 처리하지 않는다.
 
 수집 단계는 data/raw_cache/ 의 원응답을 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않으므로,
 인터넷이 없거나 채점 시점에 외부 API 가 응답하지 않아도 같은 결과가 재현된다.
@@ -93,6 +98,8 @@ def main() -> int:
     ap.add_argument("--analysis", action="store_true")
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--no-pdf", action="store_true",
+                    help="바탕화면 PDF 내보내기를 건너뛴다")
     ap.add_argument("--refresh", action="store_true",
                     help="raw_cache 를 무시하고 API 를 다시 호출한다")
     a = ap.parse_args()
@@ -121,6 +128,10 @@ def main() -> int:
     if a.report:
         if not run(ROOT / "report" / "build_report.py", "Solar Pro4 로 영문 보고서 생성"):
             failed.append("build_report")
+
+    if not a.no_pdf and not a.collect:
+        # 변환기가 없는 환경이 있으므로 실패해도 failed 에 넣지 않는다.
+        run(ROOT / "report" / "export_pdf.py", "보고서를 PDF 로 내보내 바탕화면에 저장")
 
     print("\n" + "=" * 70)
     if failed:

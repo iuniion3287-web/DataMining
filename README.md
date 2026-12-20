@@ -36,6 +36,7 @@
 | **`report/report.docx`** | **최종 제출 보고서 (영문 16쪽)** |
 | `report/report_mini.docx` | 같은 스킬을 Solar Mini 4.5 로 돌린 비교본. **제출물이 아니다** |
 | `report/build_report.py`, `typeset.py` | 보고서 생성·조판 스크립트 |
+| `report/export_pdf.py` | 보고서를 PDF 로 바꿔 바탕화면에 저장. `run_all.py` 의 마지막 단계 |
 
 ---
 
@@ -57,7 +58,12 @@ pip install -r requirements.txt
 python run_all.py --check      # 입력 파일 점검
 python run_all.py              # 수집(캐시 사용) → 분석 → 그림
 python run_all.py --report     # 보고서까지 생성 (UPSTAGE_API_KEY 필요)
+python report/export_pdf.py    # report.docx → 바탕화면에 PDF
 ```
+
+`run_all.py` 는 마지막에 보고서를 PDF 로 내보내 바탕화면에 둔다. API 키가 없어
+보고서를 다시 생성할 수 없는 환경에서도 저장소에 들어 있는 DOCX 를 그대로 변환한다.
+건너뛰려면 `--no-pdf`.
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.
