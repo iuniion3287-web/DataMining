@@ -1,17 +1,26 @@
-"""report/report.docx 를 PDF 로 내보낸다.
+"""제출 보고서를 PDF 로 바탕화면에 내보낸다.
 
-보고서를 다시 생성할 수 없는 환경(.env 없음)에서도 동작한다.
-저장소에 들어 있는 report/report.docx 를 그대로 변환하기 때문이다.
+**저장소에 들어 있는 `report/report.pdf` 를 그대로 복사하는 것이 기본 동작이다.**
+변환하지 않는다. 누가 어디서 실행해도 바이트까지 같은 파일이 나와야 하기 때문이다.
 
-기본 저장 위치는 바탕화면이다. 채점자가 저장소만 받아 실행해도
-열어 볼 파일이 바탕화면에 바로 생기게 하려는 것이다.
-바탕화면을 찾지 못하면 report/ 아래에 둔다.
+DOCX 를 그때그때 변환하면 같은 파일이 나오지 않는다. 실제로 확인한 것이다.
+- 같은 PC 에서 같은 Word 로 두 번 변환해도 바이트가 다르다. PDF 안에 변환 시각과
+  문서 ID 가 박히기 때문이다(2,225,564 바이트 중 182 바이트).
+- Word 가 없는 PC 는 LibreOffice 로 넘어가는데, 조판 엔진이 다르므로 쪽 나눔이
+  달라질 수 있다. 실측한 16쪽이 16쪽이라는 보장이 사라진다.
+- `docx2pdf` 도 결국 Word 를 부르므로 Word 없는 환경에서는 소용이 없다.
+
+그래서 완성된 PDF 를 저장소에 함께 넣어 두고, 여기서는 복사만 한다.
+변환기가 하나도 없는 환경에서도 동작하고, 결과가 환경에 좌우되지 않는다.
+
+저장소의 PDF 가 없을 때만 DOCX 를 변환한다(Word -> LibreOffice -> docx2pdf).
+그 경우에는 쪽 나눔이 다를 수 있다고 알린다.
 
     python report/export_pdf.py
     python report/export_pdf.py --out "D:/어딘가/보고서.pdf"
+    python report/export_pdf.py --rebuild    # DOCX 에서 다시 변환하고 PDF 를 갱신한다
 
-변환기는 Word -> LibreOffice -> docx2pdf 순으로 찾는다.
-하나도 없으면 1 을 돌려주고 끝낸다. 파이프라인을 멈추지 않는다.
+바탕화면을 찾지 못하면 report/ 아래에 둔다.
 """
 from __future__ import annotations
 
@@ -24,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOCX = ROOT / "report" / "report.docx"
+MASTER_PDF = ROOT / "report" / "report.pdf"
 DEFAULT_NAME = "데마_정채윤.pdf"
 
 
@@ -95,16 +105,22 @@ def by_docx2pdf(src: Path, dst: Path) -> bool:
     return dst.exists()
 
 
+def md5(p: Path) -> str:
+    import hashlib
+    h = hashlib.md5()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docx", default=str(DEFAULT_DOCX))
     ap.add_argument("--out", default=None, help="PDF 경로. 생략하면 바탕화면")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="저장소의 PDF 를 쓰지 않고 DOCX 에서 다시 변환한다")
     a = ap.parse_args()
-
-    src = Path(a.docx).resolve()
-    if not src.exists():
-        print(f"보고서가 없다: {src}")
-        return 1
 
     if a.out:
         dst = Path(a.out).resolve()
@@ -113,10 +129,29 @@ def main() -> int:
         dst = base / DEFAULT_NAME
     dst.parent.mkdir(parents=True, exist_ok=True)
 
+    # 기본 경로: 저장소에 든 완성 PDF 를 그대로 복사한다. 환경에 좌우되지 않는다.
+    if MASTER_PDF.exists() and not a.rebuild:
+        shutil.copyfile(MASTER_PDF, dst)
+        print(f"PDF 저장: {dst}  ({dst.stat().st_size:,} bytes)")
+        print(f"  report/report.pdf 를 그대로 복사했다. MD5 {md5(dst)}")
+        print("  어느 환경에서 실행해도 같은 파일이다. 변환기가 필요 없다.")
+        return 0
+
+    src = Path(a.docx).resolve()
+    if not src.exists():
+        print(f"보고서가 없다: {src}")
+        return 1
+
     for fn in (by_word, by_soffice, by_docx2pdf):
         if fn(src, dst):
-            size = dst.stat().st_size
-            print(f"PDF 저장: {dst}  ({size:,} bytes)")
+            print(f"PDF 저장: {dst}  ({dst.stat().st_size:,} bytes)")
+            print(f"  DOCX 에서 변환했다. MD5 {md5(dst)}")
+            if a.rebuild:
+                shutil.copyfile(dst, MASTER_PDF)
+                print(f"  report/report.pdf 도 갱신했다. 이 파일을 저장소에 커밋한다.")
+            else:
+                print("  주의: 저장소에 report/report.pdf 가 없어 변환했다.")
+                print("  변환기에 따라 쪽 나눔이 달라질 수 있다. --rebuild 로 기준 PDF 를 만들어 커밋한다.")
             return 0
 
     print("PDF 변환기를 찾지 못했다. Word, LibreOffice, docx2pdf 중 하나가 필요하다.")

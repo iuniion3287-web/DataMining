@@ -36,7 +36,8 @@
 | **`report/report.docx`** | **최종 제출 보고서 (영문 16쪽)** |
 | `report/report_mini.docx` | 같은 스킬을 Solar Mini 4.5 로 돌린 비교본. **제출물이 아니다** |
 | `report/build_report.py`, `typeset.py` | 보고서 생성·조판 스크립트 |
-| `report/export_pdf.py` | 보고서를 PDF 로 바꿔 바탕화면에 저장. `run_all.py` 의 마지막 단계 |
+| **`report/report.pdf`** | **같은 보고서의 PDF.** 쪽 나눔이 고정되어 어느 환경에서나 16쪽이다 |
+| `report/export_pdf.py` | 위 PDF 를 바탕화면에 복사한다. `run_all.py` 의 마지막 단계 |
 
 ---
 
@@ -58,12 +59,22 @@ pip install -r requirements.txt
 python run_all.py --check      # 입력 파일 점검
 python run_all.py              # 수집(캐시 사용) → 분석 → 그림
 python run_all.py --report     # 보고서까지 생성 (UPSTAGE_API_KEY 필요)
-python report/export_pdf.py    # report.docx → 바탕화면에 PDF
+python report/export_pdf.py    # report.pdf → 바탕화면에 복사
 ```
 
-`run_all.py` 는 마지막에 보고서를 PDF 로 내보내 바탕화면에 둔다. API 키가 없어
-보고서를 다시 생성할 수 없는 환경에서도 저장소에 들어 있는 DOCX 를 그대로 변환한다.
-건너뛰려면 `--no-pdf`.
+`run_all.py` 는 마지막에 `report/report.pdf` 를 바탕화면에 복사한다. 변환하지 않고
+복사하므로 **누가 어디서 실행해도 바이트까지 같은 파일**이 나오고, Word 나 LibreOffice
+가 없어도 된다. 건너뛰려면 `--no-pdf`.
+
+DOCX 를 그때그때 변환하지 않는 이유는 그러면 같은 파일이 나오지 않기 때문이다.
+같은 PC 에서 같은 Word 로 두 번 변환해도 변환 시각과 문서 ID 가 박혀 바이트가 다르고,
+Word 가 없는 PC 는 LibreOffice 로 조판하므로 쪽 나눔이 달라질 수 있다.
+
+    기준 PDF 자체를 다시 만들려면  python report/export_pdf.py --rebuild
+
+| 파일 | MD5 |
+|---|---|
+| `report/report.pdf` | `a6deb211c5fc35718041d32498f532e1` |
 
 수집 단계는 `data/raw_cache/` 를 먼저 본다. 캐시가 있으면 네트워크를 쓰지 않는다.
 **새로 내려받으려면** `python run_all.py --refresh`.

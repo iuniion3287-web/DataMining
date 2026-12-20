@@ -262,11 +262,16 @@ References                              저자·연도·URL
 # 8. 출력과 완료 점검
 
 - 보고서(DOCX)와 생성 스크립트를 `report/` 에 저장한다.
-- **DOCX 와 함께 PDF 를 바탕화면에 내보낸다.** `python report/export_pdf.py` 가
-  `report/report.docx` 를 변환한다. `run_all.py` 의 마지막 단계이기도 하다.
+- **완성된 PDF 를 DOCX 와 함께 저장소에 넣는다**(`report/report.pdf`).
   DOCX 는 여는 쪽의 글꼴과 Word 판에 따라 쪽 나눔이 달라지지만 PDF 는 고정되므로,
-  실측한 16쪽이 읽는 쪽에서도 16쪽이다. 변환기(Word·LibreOffice·docx2pdf)가 없는
-  환경이 있으므로 실패해도 재현 결과를 실패로 처리하지 않고 알리고 넘어간다.
+  실측한 쪽수가 읽는 쪽에서도 같은 쪽수다.
+- **PDF 를 실행 시점에 변환하지 않는다. 저장소의 PDF 를 복사한다**
+  (`python report/export_pdf.py`, `run_all.py` 의 마지막 단계).
+  변환하면 재현이 깨진다. 같은 PC 에서 같은 Word 로 두 번 변환해도 변환 시각과 문서
+  ID 가 박혀 바이트가 다르고(2,225,564 중 182), Word 가 없는 PC 는 LibreOffice 로
+  조판하므로 쪽 나눔이 달라질 수 있다. 복사하면 변환기 없이도 되고 결과가 환경에
+  좌우되지 않는다. 기준 PDF 를 다시 만들 때만 `--rebuild` 를 쓰고 그것을 커밋한다.
+  기준 PDF 의 MD5 를 README 에 적어 채점자가 받은 파일과 대조할 수 있게 한다.
 - **보고서 첫 쪽에 실제 작성에 쓴 모델명을 적는다.** 사람이 손으로 적지 않고
   `report/generation_log.json` 의 `model` 값을 읽어 넣는다. 모델을 바꾸면 표기도 따라간다.
 - 마지막 답변에 **완료 점검표**를 붙인다. 필수 6개 각각이 보고서의 어느 절에 있는지,
