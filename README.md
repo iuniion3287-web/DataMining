@@ -76,12 +76,37 @@ python report/export_pdf.py    # PDF 만 다시 바탕화면에 복사
 돌고 나면 `experiment/tables/` 의 표 28개가 다시 만들어진다. 보고서에 실린 수는
 모두 이 표에서 나오므로, 표가 같으면 보고서의 수가 맞는 것이다.
 
-**보고서는 다시 생성되지 않는다.** `--report` 를 주어도 `report/report.docx` 가 이미
-있으면 멈추고 알린다. 문장은 모델이 쓰므로 다시 만들면 글이 달라지고, 그러면 제출한
-파일과 저장소의 파일이 다른 것이 되기 때문이다. 재현의 기준은 "다시 돌리면 같은
-문장이 나온다"가 아니라 **"저장소에 든 산출물이 그대로 나온다"** 이다.
+### 2) 보고서를 실제로 다시 만들어 보는 방법
 
-### 2) 스킬이 보고서를 어떻게 만들었는지 보는 방법
+```bash
+# .env 에 UPSTAGE_API_KEY 를 넣은 뒤 (.env.example 참고)
+python report/build_report.py
+```
+
+스킬의 규칙대로 사실 묶음을 만들고 Solar 에 절별로 넘겨 받은 글을 조판한다.
+**제출본은 덮이지 않는다.** `report/report.docx` 가 이미 있으면 새로 만든 것을
+`report/report_rebuild.docx` 로 따로 둔다. 둘을 나란히 두고 대조할 수 있다.
+
+```bash
+python skill/evidence-report/check_report.py report/report_rebuild.docx
+```
+
+재현되었다는 것은 **글이 같다는 뜻이 아니다.** 문장은 모델이 쓰므로 매번 달라진다.
+상위 후보 조합, 근거의 방향, 핵심 결론, 필수 내용 6가지, 분량이 유지되면 재현된
+것이다. 기준은 SKILL.md 9절에 있다. 실제로 Solar Pro 4 와 Solar Mini 4.5 로 각각
+만들어 핵심 결론 10개 항목이 모두 일치하는 것을 확인했다
+(`experiment/model_comparison.md`).
+
+**키가 없으면** 모델 호출 직전까지만 돌려 볼 수 있다.
+
+```bash
+python report/build_report.py --dry      # -> report/facts_dump.md (약 79 KB)
+```
+
+CSV 에서 사실 묶음을 만들어 적는다. 보고서의 각 수가 어느 표에서 왔는지가
+여기서 드러난다. 빠진 것은 모델 호출뿐이다.
+
+### 3) 스킬이 보고서를 어떻게 만들었는지 보는 방법
 
 `skill/evidence-report/SKILL.md` 가 작성 규칙이고, `report/build_report.py` 가 그
 규칙대로 사실 묶음을 만들어 모델에 넘기고 받은 글을 조판한다. 생성 기록은

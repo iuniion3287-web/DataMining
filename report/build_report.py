@@ -958,21 +958,26 @@ def main() -> int:
     ap.add_argument("--model", default=MODEL, help="예: solar-mini-4-5")
     ap.add_argument("--tag", default="", help="산출물 이름 뒤에 붙일 꼬리표 (예: _mini)")
     ap.add_argument("--overwrite", action="store_true",
-                    help="이미 있는 보고서를 덮어쓴다. 규칙을 고쳐 다시 만들 때만 쓴다")
+                    help="제출본 자체를 덮어쓴다. 규칙을 고쳐 제출본을 바꿀 때만 쓴다")
     a = ap.parse_args()
     MODEL = a.model
 
-    # 이미 완성된 보고서가 있으면 덮어쓰지 않는다.
-    # 문장은 모델이 생성하므로 다시 만들면 글이 달라지고, DOCX 가 달라지면 PDF 와
-    # README 에 적어 둔 기준 MD5 가 어긋난다. 제출한 파일과 저장소의 파일이 달라진다.
-    done = OUT / f"report{a.tag}.docx"
-    if done.exists() and not a.overwrite and not a.dry:
-        print(f"이미 보고서가 있다: {done}")
-        print("  이것이 제출본이다. 다시 만들지 않는다.")
-        print("  PDF 가 필요하면: python report/export_pdf.py")
-        print("  규칙을 고쳐 정말 다시 만들어야 하면: --overwrite")
-        print("  그때는 PDF(--rebuild)와 README 의 MD5 도 함께 갱신한다.")
-        return 0
+    # 보고서를 다시 만드는 것은 정상이다. 스킬이 자료에서 보고서를 만들어 낸다는 것이
+    # 이 저장소가 보여야 할 것이므로, 다시 만들어 보는 길을 막으면 보여 줄 것이 없다.
+    #
+    # 다만 제출본을 덮지는 않는다. 문장은 모델이 생성하므로 다시 만들면 글이 달라지고,
+    # 제출한 파일과 저장소의 파일이 다른 것이 된다. 그래서 제출본이 이미 있으면
+    # 새로 만든 것을 report{tag}_rebuild.docx 로 따로 둔다. 둘을 나란히 두면
+    # SKILL.md 9절의 재현 기준(상위 조합·근거 방향·핵심 결론이 유지되는가)을
+    # 그대로 대조할 수 있다. 제출본을 정말 바꿀 때만 --overwrite 를 쓴다.
+    tag = a.tag
+    submitted = OUT / f"report{tag}.docx"
+    if submitted.exists() and not a.overwrite and not a.dry:
+        tag = f"{tag}_rebuild"
+        print(f"제출본이 이미 있다: {submitted.name}")
+        print(f"  덮지 않는다. 새로 만드는 것은 report{tag}.docx 로 둔다.")
+        print(f"  다 만든 뒤 두 파일을 대조한다. 기준은 SKILL.md 9절에 있다.")
+        print(f"  제출본 자체를 바꾸려면: --overwrite")
 
     facts = build_facts()
     skill = SKILL.read_text(encoding="utf-8")
@@ -1080,14 +1085,21 @@ def main() -> int:
                            "korean_chars_left": left}
     print(f"{len(attempts_en)} rows, 한글 {left}자 남음")
 
-    (OUT / f"sections{a.tag}.json").write_text(json.dumps(written, ensure_ascii=False, indent=2),
+    (OUT / f"sections{tag}.json").write_text(json.dumps(written, ensure_ascii=False, indent=2),
                                        encoding="utf-8")
-    (OUT / f"generation_log{a.tag}.json").write_text(json.dumps(log, ensure_ascii=False, indent=2),
+    (OUT / f"generation_log{tag}.json").write_text(json.dumps(log, ensure_ascii=False, indent=2),
                                              encoding="utf-8")
-    print(f"  wrote report/sections.json and report/generation_log.json")
+    print(f"  wrote report/sections{tag}.json and report/generation_log{tag}.json")
 
     from typeset import typeset          # noqa: E402
-    typeset(written, facts, OUT / f"report{a.tag}.docx", log)
+    typeset(written, facts, OUT / f"report{tag}.docx", log)
+
+    if tag != a.tag:
+        print()
+        print(f"제출본은 report{a.tag}.docx 그대로다. 새로 만든 것은 report{tag}.docx 다.")
+        print(f"  대조: python skill/evidence-report/check_report.py report/report{tag}.docx")
+        print(f"  재현 기준은 SKILL.md 9절. 글은 달라도 상위 조합·근거 방향·핵심 결론이")
+        print(f"  유지되면 재현된 것이다.")
     return 0
 
 

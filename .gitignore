@@ -12,3 +12,10 @@ Thumbs.db
 
 # 에이전트 작업 상태 파일 (제출물 아님)
 .omc/
+
+# 재현 삼아 다시 만든 보고서. 제출본(report/report.docx)과 대조하는 용도이고
+# 그 자체는 제출물이 아니므로 커밋하지 않는다. 채점자가 돌려도 저장소가 더럽혀지지 않는다.
+report/report_rebuild.docx
+report/report_rebuild.pdf
+report/sections_rebuild.json
+report/generation_log_rebuild.json
