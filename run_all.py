@@ -27,9 +27,12 @@ from pathlib import Path
 # 줄표(—)가 없다. 터미널에 그냥 찍을 때는 Python 이 콘솔 API 를 쓰므로 드러나지
 # 않지만, 결과를 파일이나 파이프로 넘기는 순간 UnicodeEncodeError 로 죽는다.
 # 채점자가 `python run_all.py > log.txt` 로 돌리면 첫 단계에서 멈춘다.
+# line_buffering 도 함께 켠다. 출력을 파일로 넘기면 이 스크립트의 출력은 버퍼에
+# 쌓이고 자식 단계들은 곧장 파일에 쓰므로, 순서가 뒤집혀 맨 앞에 찍어야 할 판본
+# 경고가 로그 뒤쪽에 묻힌다. 실제로 581줄짜리 로그의 487번째 줄에 있었다.
 for _stream in (sys.stdout, sys.stderr):
     try:
-        _stream.reconfigure(encoding="utf-8")
+        _stream.reconfigure(encoding="utf-8", line_buffering=True)
     except (AttributeError, ValueError):
         pass
 # 자식 단계들도 같은 글자를 찍으므로 함께 맞춘다. setdefault 로는 모자란다.
