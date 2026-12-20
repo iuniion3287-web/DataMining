@@ -12,9 +12,29 @@
 
 ---
 
-> **제출 보고서는 `report/report.docx` 하나다.** (영문 17쪽)
+## 보고서를 읽으시려면 — 설치도 명령도 필요 없습니다
+
+### ▶ [**report/report.pdf**](report/report.pdf) ◀ 를 누르시면 이 화면에서 바로 열립니다 (영문 17쪽)
+
+GitHub 가 PDF 를 브라우저에서 그대로 보여 줍니다. 내려받지 않으셔도 되고,
+Word 도 파이썬도 필요 없습니다. **채점에 필요한 것은 이 파일 하나입니다.**
+
+`report/report.docx` 는 같은 보고서의 Word 판본입니다. 내용은 같습니다.
+
 > `report/report_mini.docx` 는 같은 스킬을 다른 모델로 돌려 결론이 유지되는지 확인한
 > 비교본이며 제출물이 아니다. 비교 결과는 `experiment/model_comparison.md` 에 있다.
+
+## 결과를 직접 재현해 보시려면 — 두 줄입니다
+
+```bash
+git clone https://github.com/iuniion3287-web/DataMining.git && cd DataMining
+python run_all.py
+```
+
+API 키도 인터넷도 필요 없습니다. `data/raw_cache/` 에 API 원응답을 넣어 두었기
+때문입니다. 26개 단계가 돌아 `experiment/tables/` 의 결과 표 28개를 다시 만들고,
+보고서 PDF 를 바탕화면에 복사합니다. 보고서를 다시 생성하지는 않습니다.
+이미 저장소에 든 것이 제출본이기 때문입니다.
 
 ## 구성
 
@@ -43,23 +63,34 @@
 
 ## 재현하기
 
-### 1) 채점자가 에이전트에 맡기는 방법
-
-1. 이 저장소의 GitHub 링크를 코딩 에이전트에 전달한다.
-2. 이렇게 요청한다:
-   > "README.md 와 skill/evidence-report/SKILL.md 를 읽고, 스킬에 따라 영문 보고서를 작성하라.
-   > 근거를 추적할 수 없는 결과는 추가하지 마라."
-3. 새로 만든 보고서를 `report/report.docx` 와 비교한다. 비교 기준은 SKILL.md 9절에 있다.
-
-### 2) 직접 실행하는 방법
+### 1) 숫자가 맞는지 확인하는 방법 (권장)
 
 ```bash
 pip install -r requirements.txt
 
 python run_all.py --check      # 입력 파일 점검
-python run_all.py              # 수집(캐시 사용) → 분석 → 그림
-python run_all.py --report     # 보고서까지 생성 (UPSTAGE_API_KEY 필요)
-python report/export_pdf.py    # report.pdf → 바탕화면에 복사
+python run_all.py              # 수집(캐시 사용) → 분석 → 그림 → 바탕화면에 PDF
+python report/export_pdf.py    # PDF 만 다시 바탕화면에 복사
+```
+
+돌고 나면 `experiment/tables/` 의 표 28개가 다시 만들어진다. 보고서에 실린 수는
+모두 이 표에서 나오므로, 표가 같으면 보고서의 수가 맞는 것이다.
+
+**보고서는 다시 생성되지 않는다.** `--report` 를 주어도 `report/report.docx` 가 이미
+있으면 멈추고 알린다. 문장은 모델이 쓰므로 다시 만들면 글이 달라지고, 그러면 제출한
+파일과 저장소의 파일이 다른 것이 되기 때문이다. 재현의 기준은 "다시 돌리면 같은
+문장이 나온다"가 아니라 **"저장소에 든 산출물이 그대로 나온다"** 이다.
+
+### 2) 스킬이 보고서를 어떻게 만들었는지 보는 방법
+
+`skill/evidence-report/SKILL.md` 가 작성 규칙이고, `report/build_report.py` 가 그
+규칙대로 사실 묶음을 만들어 모델에 넘기고 받은 글을 조판한다. 생성 기록은
+`report/generation_log.json` 에, 절별 원문은 `report/sections.json` 에 있다.
+점검 결과는 아래로 다시 볼 수 있다.
+
+```bash
+python skill/evidence-report/check_evidence.py                      # 작성 전 근거 점검
+python skill/evidence-report/check_report.py report/report.docx     # 쪽수·문체·필수 절
 ```
 
 `run_all.py` 는 마지막에 `report/report.pdf` 를 바탕화면에 복사한다. 변환하지 않고
